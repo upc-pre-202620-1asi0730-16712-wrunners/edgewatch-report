@@ -20,7 +20,6 @@ Docente: Sanchez Seña, Alberto Wilmer
 | U20241B962 | Navarro Aldoradin | Carolina Celeste  |
 | U202315628 | Alvarez Falen     | Esteban Valentino |
 | U202425159 | Catacora Tupa     | Jhon Deyner       |
-| U20221B734 | Vasquez Laos      | Sebastian Andrews |
 
 
 *Noviembre, 2026*
@@ -36,12 +35,12 @@ Docente: Sanchez Seña, Alberto Wilmer
 |---|---|---|---|
 | 0.1.0 | 2026-09-02 | Navarro Aldoradin, Carolina Celeste | Primera versión del informe: carátula, estructura y tabla de contenidos. Capítulo I: descripción, misión y visión de la startup, árbol de problemas, antecedentes y Lean UX Process (problem statement, assumptions e hypothesis statements). |
 | 0.2.0 | 2026-09-03 | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino | Segmentos objetivo, perfiles de integrantes, competidores, análisis competitivo y estrategias y tácticas frente a competidores. |
-| 0.3.0 | 2026-09-08 | Catacora Tupa, Jhon Deyner / Vasquez Laos, Sebastian Andrews | Needfinding (User Personas, User Task Matrix, User Journey Maps y Empathy Maps), perfiles de integrantes y primera versión de Style Guidelines e Information Architecture. |
+| 0.3.0 | 2026-09-08 | Catacora Tupa, Jhon Deyner | Needfinding (User Personas, User Task Matrix, User Journey Maps y Empathy Maps), perfiles de integrantes y primera versión de Style Guidelines e Information Architecture. |
 | 0.4.0 | 2026-09-09 | Navarro Aldoradin, Carolina Celeste | Student Outcome, Big Picture EventStorming, Ubiquitous Language, diseño de entrevistas, User Stories e Impact Mapping. |
 | 0.5.0 | 2026-09-10 | Catacora Tupa, Jhon Deyner / Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino | Wireframe y mock-up del Landing Page, Product Backlog (tabla y Trello) e imágenes de Impact Mapping. |
 | 0.6.0 | 2026-09-16 | Catacora Tupa, Jhon Deyner | Software Configuration Management, wireframes y mock-ups de la Web Application. |
-| 0.7.0 | 2026-09-17 | Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner / Vasquez Laos, Sebastian Andrews | Capítulo V: Sprint 1 (Landing Page), registro de entrevistas y revisión de imágenes y traducciones. |
-| 1.0.0 | 2026-09-18 | Navarro Aldoradin, Carolina Celeste / Vasquez Laos, Sebastian Andrews | Diagramas de clases y de base de datos, registro de entrevistas y actualización del Student Outcome. Versión entregada en AV1 (release 1.0.0). |
+| 0.7.0 | 2026-09-17 | Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner | Capítulo V: Sprint 1 (Landing Page), registro de entrevistas y revisión de imágenes y traducciones. |
+| 1.0.0 | 2026-09-18 | Navarro Aldoradin, Carolina Celeste | Diagramas de clases y de base de datos, registro de entrevistas y actualización del Student Outcome. Versión entregada en AV1 (release 1.0.0). |
 | 1.1.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Corrección de formato Markdown, Sprint 2 (Web Application) y perfil de integrante. |
 | 1.2.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Revisión de cumplimiento con el enunciado para TB1: registro de versiones, Student Outcome con la estructura del Anexo A, técnica 5W2H, Lean UX Canvas, análisis SWOT, análisis de entrevistas, introducciones y explicaciones de los artefactos de los Capítulos II y IV, Component Diagram de la Web Application, corrección de la configuración real de los productos en el Capítulo V, Leadership-and-Collaboration Matrix por Sprint, recomendaciones y anexo de videos. |
 | 1.3.0 | 2026-11-11 | Catacora Tupa, Jhon Deyner | Sprint 3 (REST API, conexión de la Web Application y Reporting), diseño de entrevistas de validación y estructura de la evaluación heurística. |
@@ -56,7 +55,7 @@ El URL del repositorio para el Project Report en la organización de GitHub es e
 
 El informe se elabora de forma colaborativa en Markdown, aplicando GitFlow: cada sección se desarrolla en una rama `feature/*` que se integra en `develop` mediante merge o Pull Request, y cada entrega se publica en `main` a través de una rama `release/*` etiquetada con Semantic Versioning. Los mensajes de commit siguen Conventional Commits (`feat(chapter-ii): ...`, `docs(chapter-v): ...`).
 
-**AV1 (release 1.0.0).** El equipo distribuyó los capítulos según la Leadership-and-Collaboration Matrix del Sprint 1. Carolina Navarro elaboró la estructura del informe, el Capítulo I, el Big Picture EventStorming, el Ubiquitous Language, las User Stories, el Impact Mapping, el Product Backlog y los diagramas de clases y de base de datos. Jhon Catacora desarrolló el Needfinding, las Style Guidelines, la Information Architecture, los diseños de UI y la configuración de software. Esteban Alvarez trabajó los perfiles, las imágenes de Impact Mapping y el Sprint 1. Sebastian Vasquez registró las entrevistas y actualizó el Student Outcome.
+**AV1 (release 1.0.0).** El equipo distribuyó los capítulos según la Leadership-and-Collaboration Matrix del Sprint 1. Carolina Navarro elaboró la estructura del informe, el Capítulo I, el Big Picture EventStorming, el Ubiquitous Language, las User Stories, el Impact Mapping, el Product Backlog y los diagramas de clases y de base de datos. Jhon Catacora desarrolló el Needfinding, las Style Guidelines, la Information Architecture, los diseños de UI y la configuración de software. Esteban Alvarez trabajó los perfiles, las imágenes de Impact Mapping y el Sprint 1.
 
 **TB1.** Se corrigió el formato del informe, se agregó el Sprint 2 dedicado a la Web Application y se revisó el cumplimiento de cada sección con el enunciado del trabajo final, integrando los cambios en `develop` mediante los Pull Requests #13, #14 y #15.
 
@@ -71,7 +70,6 @@ Aportes registrados en la rama `develop` del repositorio del informe (commits y 
 | Navarro Aldoradin, Carolina Celeste | genixmvp | 57 | 13 | 70 |
 | Catacora Tupa, Jhon Deyner | JhonDCT | 14 | 12 | 26 |
 | Alvarez Falen, Esteban Valentino | Valentino10113 | 6 | 3 | 9 |
-| Vasquez Laos, Sebastian Andrews | unity20012006-cell | 6 | 1 | 7 |
 
 Aportes en los repositorios de software (rama `develop`, commits sin merges / merges):
 
@@ -80,7 +78,6 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 | Navarro Aldoradin, Carolina Celeste | 4 / 4 | 75 / 19 | 29 / 9 |
 | Catacora Tupa, Jhon Deyner | 56 / 7 | 86 / 16 | 95 / 15 |
 | Alvarez Falen, Esteban Valentino | — | 9 / 4 | 44 / 12 |
-| Vasquez Laos, Sebastian Andrews | — | 13 / 4 | 10 / 3 |
 
 <div style="page-break-after: always"></div>
 
@@ -223,8 +220,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
 | Criterio específico | Acciones realizadas | Conclusiones |
 |---|---|---|
-| Trabaja en equipo para proporcionar liderazgo en forma conjunta | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Lideró los aspectos de Product Owner y Scrum Master del Sprint 1: priorización del Product Backlog y conducción de las ceremonias Scrum.<br>- Facilitó la sesión de Big Picture EventStorming y la definición del Ubiquitous Language.<br>*TB1*<br>- Configuró la base de la Web Application (proyecto Vue, Fake API, navegación e internacionalización) sobre la que trabajó el resto del Sprint 2.<br>*AV2*<br>- Lideró la arquitectura de la REST API (Shared Kernel, eventos de dominio, Fault Diagnosis y Reporting), la conexión de la Web Application con la plataforma y el despliegue de ambos productos en Azure.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lideró los aspectos de Desarrollo Frontend y DevOps del Sprint 1: implementación y despliegue del Landing Page en GitHub Pages.<br>*TB1*<br>- Lideró la implementación de la Web Application en el Sprint 2 (IAM, Billing, Equipment y Process Monitoring) y la revisión e integración de los Pull Requests en `develop`.<br>*AV2*<br>- Lideró los bounded contexts Traceability, IAM y Process Monitoring de la REST API y documentó el Sprint 3 y las entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Lideró los aspectos de Aseguramiento de Calidad y Documentación Técnica del Sprint 1, coordinando la consolidación del informe.<br>*AV2*<br>- Lideró el bounded context Equipment de la REST API y el análisis de sesión de la Web Application, y coordinó la auditoría de dependencias.<br><br>**Vasquez Laos, Sebastian Andrews**<br>*AV1*<br>- Lideró el aspecto de Desarrollo Backend y Servicios API, definiendo la arquitectura de la REST API en ASP.NET Core.<br>*AV2*<br>- Lideró los gráficos de tendencia, el dashboard de operaciones y las migraciones de Reporting en la REST API.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Lideró el aspecto de Gestión de Base de Datos y Persistencia, a cargo del modelo relacional en MySQL. | - El equipo distribuyó el liderazgo por aspectos (Leadership-and-Collaboration Matrix), de modo que cada integrante condujo al menos un frente del proyecto en cada Sprint.<br>- El liderazgo compartido permitió avanzar en paralelo sobre el informe, el Landing Page y la Web Application sin depender de una sola persona.<br>- La rotación de colaboradores entre aspectos facilitó que todos los integrantes conocieran el dominio HVOF y el ubiquitous language del producto. |
-| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Startup Profile, Solution Profile, antecedentes y problemática.<br>- Diseño de entrevistas, User Stories, Impact Mapping y Product Backlog en Trello.<br>- Diagramas de clases y de base de datos.<br>*TB1*<br>- Configuración inicial, navegación e internacionalización de la Web Application.<br>*AV2*<br>- Shared Kernel, Fault Diagnosis y Reporting de la REST API; tema de marca, Quick Start, reportes PDF y releases de la Web Application; despliegue en Azure; secciones About del Landing Page; revisión del informe para AV2.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lean UX Assumptions, segmentos objetivo, registro de entrevistas y User Personas.<br>- Organization, Labeling, Searching y Navigation Systems; wireframes y mock-ups.<br>- Software Configuration Management.<br>*TB1*<br>- Sprint 2 de la Web Application (US01–US09, US19, US21–US24) y su documentación en el informe.<br>- Corrección de formato del informe y revisión de cumplimiento con el enunciado.<br>*AV2*<br>- IAM (JWT), Traceability y Process Monitoring de la REST API; casos de falla y Quick Start en la Web Application; Sprint 3 y diseño de entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Descripción de la startup, perfiles, Lean UX Problem Statements y análisis competitivo.<br>- Style Guidelines y SEO Tags and Meta Tags.<br>- Sprint Planning 1.<br>*AV2*<br>- Equipment (sistemas HVOF y recetas) de la REST API; análisis de sesión y actualización de dependencias de la Web Application.<br><br>**Vasquez Laos, Sebastian Andrews**<br>*AV1*<br>- Lean UX Hypothesis Statements, diseño, registro y análisis de entrevistas.<br>- Design-Level EventStorming y diagramas C4.<br>*AV2*<br>- Edición de equipos y migraciones de Reporting en la REST API; gráficos de tendencia y dashboard de operaciones en la Web Application.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Estrategias y tácticas frente a competidores, User Task Matrix, User Journey Mapping y Empathy Mapping.<br>- Landing Page UI Design, Web Applications UX/UI Design y Sprint Backlog 1. | - El equipo estableció metas por Sprint mediante Sprint Goals y las descompuso en tareas con responsables y estimaciones en el Sprint Backlog.<br>- El uso de GitFlow, Pull Requests y Conventional Commits creó un entorno de trabajo transparente, donde cada aporte queda registrado y revisado.<br>- La meta de AV1 (Landing Page implementado y desplegado) se cumplió dentro del plazo, y para TB1 se completó la primera versión de la Web Application definida en el Sprint Goal 2.<br>- En AV2 el equipo cumplió el Sprint Goal 3: REST API con seis bounded contexts desplegada en Azure App Service, Web Application conectada a ella y desplegada, y Landing Page alineado visualmente con la aplicación, además de los videos About-the-Product y About-the-Team. |
+| Trabaja en equipo para proporcionar liderazgo en forma conjunta | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Lideró los aspectos de Product Owner y Scrum Master del Sprint 1: priorización del Product Backlog y conducción de las ceremonias Scrum.<br>- Facilitó la sesión de Big Picture EventStorming y la definición del Ubiquitous Language.<br>*TB1*<br>- Configuró la base de la Web Application (proyecto Vue, Fake API, navegación e internacionalización) sobre la que trabajó el resto del Sprint 2.<br>*AV2*<br>- Lideró la arquitectura de la REST API (Shared Kernel, eventos de dominio, Fault Diagnosis y Reporting), la conexión de la Web Application con la plataforma y el despliegue de ambos productos en Azure.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lideró los aspectos de Desarrollo Frontend y DevOps del Sprint 1: implementación y despliegue del Landing Page en GitHub Pages.<br>*TB1*<br>- Lideró la implementación de la Web Application en el Sprint 2 (IAM, Billing, Equipment y Process Monitoring) y la revisión e integración de los Pull Requests en `develop`.<br>*AV2*<br>- Lideró los bounded contexts Traceability, IAM y Process Monitoring de la REST API y documentó el Sprint 3 y las entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Lideró los aspectos de Aseguramiento de Calidad y Documentación Técnica del Sprint 1, coordinando la consolidación del informe.<br>*AV2*<br>- Lideró el bounded context Equipment de la REST API y el análisis de sesión de la Web Application, y coordinó la auditoría de dependencias. | - El equipo distribuyó el liderazgo por aspectos (Leadership-and-Collaboration Matrix), de modo que cada integrante condujo al menos un frente del proyecto en cada Sprint.<br>- El liderazgo compartido permitió avanzar en paralelo sobre el informe, el Landing Page y la Web Application sin depender de una sola persona.<br>- La rotación de colaboradores entre aspectos facilitó que todos los integrantes conocieran el dominio HVOF y el ubiquitous language del producto. |
+| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Startup Profile, Solution Profile, antecedentes y problemática.<br>- Diseño de entrevistas, User Stories, Impact Mapping y Product Backlog en Trello.<br>- Diagramas de clases y de base de datos.<br>*TB1*<br>- Configuración inicial, navegación e internacionalización de la Web Application.<br>*AV2*<br>- Shared Kernel, Fault Diagnosis y Reporting de la REST API; tema de marca, Quick Start, reportes PDF y releases de la Web Application; despliegue en Azure; secciones About del Landing Page; revisión del informe para AV2.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lean UX Assumptions, segmentos objetivo, registro de entrevistas y User Personas.<br>- Organization, Labeling, Searching y Navigation Systems; wireframes y mock-ups.<br>- Software Configuration Management.<br>*TB1*<br>- Sprint 2 de la Web Application (US01–US09, US19, US21–US24) y su documentación en el informe.<br>- Corrección de formato del informe y revisión de cumplimiento con el enunciado.<br>*AV2*<br>- IAM (JWT), Traceability y Process Monitoring de la REST API; casos de falla y Quick Start en la Web Application; Sprint 3 y diseño de entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Descripción de la startup, perfiles, Lean UX Problem Statements y análisis competitivo.<br>- Style Guidelines y SEO Tags and Meta Tags.<br>- Sprint Planning 1.<br>*AV2*<br>- Equipment (sistemas HVOF y recetas) de la REST API; análisis de sesión y actualización de dependencias de la Web Application. | - El equipo estableció metas por Sprint mediante Sprint Goals y las descompuso en tareas con responsables y estimaciones en el Sprint Backlog.<br>- El uso de GitFlow, Pull Requests y Conventional Commits creó un entorno de trabajo transparente, donde cada aporte queda registrado y revisado.<br>- La meta de AV1 (Landing Page implementado y desplegado) se cumplió dentro del plazo, y para TB1 se completó la primera versión de la Web Application definida en el Sprint Goal 2.<br>- En AV2 el equipo cumplió el Sprint Goal 3: REST API con seis bounded contexts desplegada en Azure App Service, Web Application conectada a ella y desplegada, y Landing Page alineado visualmente con la aplicación, además de los videos About-the-Product y About-the-Team. |
 
 # Capítulo I: Introducción
 ## 1.1. Startup Profile
@@ -245,7 +242,6 @@ Ser la plataforma de referencia en Latinoamérica para el monitoreo y la trazabi
 | <img src="assets/img/chapter-i/startup-profile/carolina-navarro.jpeg" width="150"> | Carolina Celeste Navarro Aldoradin | U20241B962 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Cuento con conocimiento del lenguaje Java, C#, C++, Javascript, Python y Ladder. Asimismo, cuento con experiencia en proyectos de integración, monitoreo e IoT en entornos industriales. |
 | <img src="assets/img/chapter-i/startup-profile/Esteban-alvarez.png" width="150"> | Esteban Valentino Alvarez Falen | U202315628 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy un estudiante de la carrera de Ingeniería de Software, estoy en la universidad UPC. No cuento con experiencia laboral en programas, sin embargo a lo largo de mi carrera estoy realizando proyectos para mejorar en código, trabajo en equipo y organización de proyectos. Soy una persona que le gusta pensar en soluciones y encontrar motivaciones para innovar e implementar. |
 | <img src="assets/img/chapter-i/startup-profile/jhon-catacora.jpeg" width="150"> | Jhon Deyner Catacora Tupa | U202425159 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy estudiante de Ingeniería de Software con interés en el desarrollo web frontend. Cuento con conocimientos en JavaScript, HTML5, CSS3 y Vue 3, y en el uso de Git con Gitflow para el trabajo colaborativo. Me interesa construir interfaces claras y bien organizadas, aplicando buenas prácticas de diseño de software. |
-|  | Sebastian Andrews Vasquez Laos | U20221B734 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy estudiante de la carrera de Ingeniería de Software en la Universidad Peruana de Ciencias Aplicadas. Cuento con conocimientos en programación, desarrollo de software y resolución de problemas adquiridos durante mi formación académica. Me interesa el trabajo en equipo, el aprendizaje continuo y la aplicación de la tecnología para desarrollar soluciones innovadoras y eficientes que generen valor en distintos entornos. |
 
 ## 1.2. Solution Profile
 
@@ -556,9 +552,7 @@ A continuación se presenta el Lean UX Canvas (versión 2, Jeff Gothelf) elabora
 
 <img src="assets/img/chapter-i/lean-ux/lean-ux-canvas.png" alt="Lean UX Canvas de EdgeWatch" width="100%">
 
-
-
-## 1.3. Segmentos objetivo.
+## 1.3. Segmentos objetivo
 
 EdgeWatch se dirige a organizaciones que **operan** un proceso de recubrimiento térmico HVOF, no a quienes consumen sus resultados. Esta distinción es determinante: las empresas mineras son las que exigen la garantía de vida útil y las que sufren el costo de una falla prematura, pero no operan equipos HVOF ni serían las usuarias directas de la plataforma. Actúan como la fuente de presión contractual que motiva la adquisición del producto, no como segmento de usuario. En consecuencia, se han definido dos segmentos objetivo diferenciados por el **tipo de operación** que realizan y no por su tamaño, ya que es el tipo de operación—servicio a terceros frente a operación interna, el que genera necesidades y motivaciones de compra distintas.
 
@@ -661,13 +655,11 @@ Ambos segmentos comparten el núcleo funcional de la plataforma: ingesta de tele
 
 # Capítulo II: Requirements Elicitation & Analysis
 
-En este capítulo se presenta el análisis de la competencia y el proceso de Needfinding: el diseño, registro y análisis de las entrevistas a los segmentos objetivo, y los artefactos construidos a partir de ellas (User Personas, User Task Matrix, User Journey Maps y Empathy Maps), junto con el Big Picture EventStorming y el Ubiquitous Language del dominio.
-
-## 2.1. Competidores.
+## 2.1. Competidores
 
 El dominio del monitoreo de procesos de recubrimiento térmico presenta una particularidad competitiva relevante: **no existe actualmente un producto de software SaaS que cubra de extremo a extremo la trazabilidad del proceso HVOF vinculada a la orden de trabajo y al desempeño en campo del componente**. La oferta existente se concentra en dos extremos del espectro. Por un lado, fabricantes de sensórica industrial especializada que resuelven la medición del proceso con hardware propietario de alto costo, sin capa de gestión ni trazabilidad documental. Por otro, plataformas genéricas de MES, QMS y CMMS que resuelven la trazabilidad y la gestión de mantenimiento, pero desconocen por completo el dominio del thermal spray y no interpretan sus parámetros ni sus modos de falla.
 
-EdgeWatch se ubica deliberadamente en el espacio intermedio. Por ello, el análisis considera dos competidores directos —empresas que ofrecen monitoreo específico de procesos de thermal spray, y un competidor indirecto, plataforma de trazabilidad industrial genérica con oferta parcialmente similar—, conforme a lo establecido en el enunciado del proyecto.
+EdgeWatch se ubica deliberadamente en el espacio intermedio. Por ello, el análisis considera dos competidores directos empresas que ofrecen monitoreo específico de procesos de thermal spray, y un competidor indirecto, plataforma de trazabilidad industrial genérica con oferta parcialmente similar.
 
 | # | Competidor | Tipo | Origen | Naturaleza de la oferta |
 |---|---|---|---|---|
@@ -677,7 +669,7 @@ EdgeWatch se ubica deliberadamente en el espacio intermedio. Por ello, el análi
 
 
 
-### 2.1.1. Análisis competitivo.
+### 2.1.1. Análisis competitivo
 
 #### Competitive Analysis Landscape
 
@@ -722,7 +714,7 @@ A partir del landscape anterior se identifican las fortalezas, debilidades, opor
 
 | Fortalezas | Debilidades |
 |---|---|
-| - Marca global con soporte en toda la cadena (equipo, consumible y parámetro).<br>- Integración nativa con su propio equipo. | - Software vinculado a su parque de equipos.<br>- Costo elevado y sin acceso web abierto. |
+| - Marca global con soporte en toda la cadena (equipo, consumible y parámetro). <br>- Integración nativa con su propio equipo. | - Software vinculado a su parque de equipos.<br>- Costo elevado y sin acceso web abierto. |
 | **Oportunidades** | **Amenazas** |
 | - Extender su software a servicios de monitoreo por suscripción. | - Talleres con parque mixto de equipos que prefieren soluciones neutrales. |
 
@@ -758,9 +750,7 @@ A partir del análisis anterior, WebRunners establece cuatro estrategias con sus
 
 Ante la falta de trayectoria de la startup, la táctica consiste en apoyarse en evidencia técnica verificable, casos reales de diagnóstico, en lugar de en referencias comerciales inexistentes. Ante la sensibilidad de las empresas respecto de sus parámetros de proceso, se incorporarán desde el inicio términos y condiciones explícitos sobre titularidad y confidencialidad de los datos, expuestos en el footer del Landing Page y de la aplicación. Ante la resistencia cultural al registro digital, el diseño priorizará una curva de aprendizaje mínima y flujos que reduzcan el número de pasos frente al registro manual actual.
 
-## 2.2. Entrevistas.
-
-Esta sección presenta el proceso de investigación primaria realizado con representantes de los dos segmentos objetivo definidos en la sección 1.3: Recuperation Supplier y Asset Owner. Las entrevistas constituyen la fuente de información a partir de la cual se construyen los User Personas, el User Task Matrix, los User Journey Maps y los Empathy Maps del proceso de Needfinding (sección 2.3), y permiten contrastar los assumptions e hypothesis statements formulados en el Lean UX Process (sección 1.2.2) con el comportamiento real de los segmentos.
+## 2.2. Entrevistas
 
 ### 2.2.1. Diseño de entrevistas.
 
@@ -980,9 +970,7 @@ Entrevistado #7
 | **Objetivos identificados** | - Mejorar la organización de la información de mantenimiento.<br>- Acceder rápidamente al historial de componentes recuperados.<br>- Facilitar el seguimiento de proveedores y reparaciones.<br>- Optimizar la toma de decisiones en situaciones críticas.<br>- Reducir tiempos de búsqueda y análisis de información. |
 | **Herramientas utilizadas** | Laptop, teléfono móvil, Google Chrome, SAP, Excel, Microsoft Teams, correo corporativo y WhatsApp. |
 
-
-
-### 2.2.3. Análisis de entrevistas.
+### 2.2.3. Análisis de entrevistas
 
 El análisis se realizó sobre las siete entrevistas registradas en la sección 2.2.2: cuatro del segmento Recuperation Supplier (entrevistados #1 a #4) y tres del segmento Asset Owner (entrevistados #5 a #7). Los porcentajes se calculan sobre el total de entrevistados de cada segmento.
 
@@ -1016,13 +1004,9 @@ El análisis se realizó sobre las siete entrevistas registradas en la sección 
 
 **Hallazgos comunes.** En ambos segmentos la totalidad de entrevistados señala que la información necesaria para analizar fallas y sustentar decisiones está repartida entre SAP, correos, carpetas compartidas y registros históricos, lo que confirma el assumption central de pérdida de trazabilidad (1.2.2.2). También en ambos segmentos el 100 % trabaja desde laptop con Google Chrome y se comunica por Microsoft Teams y WhatsApp, lo que respalda una Web Application responsive con alertas consultables desde el móvil. La diferencia principal está en el foco: el segmento Recuperation Supplier necesita consolidar información para sustentar su trabajo, mientras que el segmento Asset Owner necesita comparar el desempeño de sus proveedores y de los componentes recuperados. Estas características son la base de los User Personas de la sección 2.3.1.
 
-## 2.3. Needfinding.
+## 2.3. Needfinding
 
-En esta sección se presentan los artefactos resultantes del análisis de la información recolectada en las entrevistas: User Personas, User Task Matrix, User Journey Maps y Empathy Maps, seguidos del Big Picture EventStorming y el Ubiquitous Language.
-
-### 2.3.1. User Personas.
-
-Se elaboró una ficha de User Persona por cada segmento objetivo. Rosa Miranda representa al segmento de empresas de servicio especializado en recubrimiento HVOF y Jorge Salinas, al segmento de plantas industriales con línea de recubrimiento in-house. Sus características demográficas, dispositivos, herramientas y canales digitales provienen del análisis de entrevistas (2.2.3): ambos trabajan desde laptop y móvil, usan SAP, Excel y Microsoft Teams, y comparten la frustración por la información dispersa. Sus objetivos y frustraciones también recogen lo identificado en el análisis competitivo (2.1.1): ninguna de las alternativas actuales les permite vincular el dato de proceso con la orden de trabajo y con el desempeño en campo.
+### 2.3.1. User Personas
 
 #### Ficha de User Persona 1 — Segmento 1: Empresas de servicio especializado en recubrimiento HVOF
 
@@ -1034,9 +1018,7 @@ Se elaboró una ficha de User Persona por cada segmento objetivo. Rosa Miranda r
 
 <img src="./assets/img/chapter-ii/neefinding/User_Persona-Jorge_Salinas_Paredes.png" alt="Jorge Salinas Paredes" width="80%">
 
-### 2.3.2. User Task Matrix.
-
-El User Task Matrix considera los dos segmentos objetivo, representados por sus User Personas: Rosa Miranda (Segmento 1, empresas de servicio especializado en recubrimiento HVOF) y Jorge Salinas (Segmento 2, plantas industriales con línea de recubrimiento in-house). Las tareas listadas son las que cada persona realiza hoy para cumplir sus objetivos, independientemente de la existencia de EdgeWatch, y se valoran según su frecuencia e importancia.
+### 2.3.2. User Task Matrix
 
 | Tarea | Rosa — Frecuencia | Rosa — Importancia | Jorge — Frecuencia | Jorge — Importancia |
 |---|---|---|---|---|
@@ -1057,7 +1039,7 @@ El User Task Matrix considera los dos segmentos objetivo, representados por sus 
 
 **Diferencias.** Rosa realiza con alta frecuencia tareas orientadas a documentar y sustentar el proceso ante un tercero externo (el cliente minero), mientras que Jorge realiza con alta frecuencia tareas orientadas a diagnosticar y decidir sobre el propio equipo, sin que un cliente externo participe en esa decisión. Esta diferencia es consistente con la distinción establecida en la sección 1.3 entre el recubrimiento como negocio principal (Segmento 1) y como proceso de soporte al mantenimiento (Segmento 2).
 
-### 2.3.3. User Journey Mapping.
+### 2.3.3. User Journey Mapping
 
 Se elaboró un User Journey Map As-Is por cada User Persona, que representa la situación actual sin la solución. El journey de Rosa Miranda recorre desde que el cliente minero solicita evidencia de que un lote fue recubierto dentro de tolerancias hasta que ella entrega el reporte reconstruido manualmente. El journey de Jorge Salinas recorre desde que el operador reporta una parada no programada del equipo HVOF hasta que la falla se resuelve y la solución se documenta de manera informal. En ambos casos se identifican las acciones, pensamientos, emociones y puntos de dolor de cada fase.
 
@@ -1079,9 +1061,7 @@ Se elaboró un User Journey Map As-Is por cada User Persona, que representa la s
 | Intervención | Interviene el componente señalado y verifica la operación | "Vamos a ver si esto realmente era el problema" | Incertidumbre | Sin correlación automática, la intervención es prueba y error |
 | Registro y aprendizaje | Documenta la solución de forma informal | "Espero acordarme la próxima vez que pase esto" | Resignación | El aprendizaje no queda registrado ni es consultable por otros |
 
-### 2.3.4. Empathy Mapping.
-
-Para elaborar los Empathy Maps, el equipo colocó al centro a cada User Persona y ubicó en cada cuadrante las observaciones de sus integrantes, obtenidas de las entrevistas y del User Journey Map correspondiente. Las preguntas guía fueron: ¿con quién estamos empatizando?, ¿qué necesita hacer?, ¿qué dice?, ¿qué ve?, ¿qué hace?, ¿qué escucha? y ¿cómo se siente y qué piensa? Finalmente, se identificaron sus pains (¿qué le preocupa?) y gains (¿qué puede ayudar a resolver sus problemas? y ¿qué puede convencerlo de que somos la alternativa correcta?).
+### 2.3.4. Empathy Mapping
 
 #### Empathy Map — Rosa Miranda (Segmento 1)
 
@@ -1091,7 +1071,7 @@ Para elaborar los Empathy Maps, el equipo colocó al centro a cada User Persona 
 
 <img src="./assets/img/chapter-ii/neefinding/Empathy_Map-Jorge_Salinas_Paredes.png" alt="Jorge Salinas Paredes" width="80%">
 
-## 2.4. Big Picture Event Storming.
+## 2.4. Big Picture Event Storming
 
 En esta sección se introduce y resume el proceso realizado por nuestro equipo, presentando las evidencias y explicaciones de las etapas del Big Picture Event Storming. En una sesión colaborativa, nuestro equipo se enfocó en entender el dominio del negocio en general, plasmando los eventos significativos y sus relaciones. Es una primera aproximación visual de alto nivel que explora el landscape del negocio, identificando procesos clave, exponiendo potenciales problemas u oportunidades del procesos de recuperación de componentes mediante recubrimiento HVOF, desde la recepción de la pieza del cliente hasta la evaluación de su desempeño en campo. La sesión siguió la guía paso a paso del Event Storming Journal (Bourgau, 2022) y fue documentada con diagramas Mermaid, alternativa permitida por el enunciado del proyecto para Diagram-as-Code. Se conservó la convención de colores del método: naranja para Domain Events, amarillo para Actors, azul para External Systems y rosado para Problems (hotspots).
 
@@ -3074,7 +3054,7 @@ Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del 
 | Hora | 8:00 PM |
 | Lugar | Reunión virtual vía Google Meet |
 | Preparado por | Navarro Aldoradin, Carolina Celeste |
-| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner / Vasquez Laos, Sebastian Andrews |
+| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
 | **Resumen del Sprint n-1 Review** | No aplica. Es el primer Sprint. |
 | **Resumen de la Retrospectiva del Sprint n-1** | No aplica. Al ser el primer Sprint, el equipo no cuenta con una retrospectiva previa. |
 | **Sprint Goal & User Stories** | |
@@ -3104,22 +3084,21 @@ A continuación, se detalla la asignación de roles, responsabilidades, líderes
 | Aspecto / Rol | Descripción de Responsabilidades | Líder (Aspect Leader) | Colaboradores (Collaborators) |
 |---|---|---|---|
 | **Product Owner & Gestión de Requisitos** | Definición y refinamiento del Product Backlog y Sprint Backlog, especificación de historias de usuario con criterios de aceptación Gherkin y priorización del alcance de cara a los segmentos Recuperation Supplier y Asset Owner. | Navarro Aldoradin, Carolina Celeste | Alvarez Falen, Esteban Valentino<br>Catacora Tupa, Jhon Deyner |
-| **Scrum Master & Gestión Ágil** | Facilitación y conducción de las ceremonias Scrum (Planning, Daily Stand-ups, Review y Retrospectiva), remoción de impedimentos operativos y monitoreo de la velocidad del equipo (19 Story Points planificados para el Sprint 1). | Navarro Aldoradin, Carolina Celeste | Vasquez Laos, Sebastian Andrews |
-| **Desarrollo Frontend & UI/UX** | Diseño e implementación de la interfaz del Landing Page (Vue 3, HTML5 semántico, CSS3 moderno), estructuración de layout responsivo multidispositivo, interactividad de componentes y sistema de internacionalización (i18n inglés/español). | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino<br>Vasquez Laos, Sebastian Andrews |
-| **Desarrollo Backend & Servicios API** | Arquitectura del servicio REST API en ASP.NET Core (.NET 8), definición de contratos y endpoints en Swagger/OpenAPI, diseño de la ingesta de telemetría y desarrollo de la integración con el servicio externo de newsletter vía Mailchimp (TS18). | Vasquez Laos, Sebastian Andrews | Navarro Aldoradin, Carolina Celeste |
-| **Gestión de Base de Datos y Persistencia** | Modelado lógico y físico de la base de datos relacional en MySQL 8.0, gestión de migraciones mediante Entity Framework Core (Pomelo), aplicación de convenciones snake_case y optimización de persistencia para trazabilidad y telemetría. | Vasquez Laos, Sebastian Andrews | Navarro Aldoradin, Carolina Celeste |
-| **DevOps, SCM & Despliegue Continuo** | Administración del repositorio central y flujos de trabajo en Gitflow, definición de políticas de ramas y revisión de Pull Requests, orquestación de pipelines de CI/CD con GitHub Actions y gestión de despliegues en Firebase Hosting y Azure. | Catacora Tupa, Jhon Deyner | Vasquez Laos, Sebastian Andrews<br>Alvarez Falen, Esteban Valentino |
-| **Aseguramiento de Calidad (QA) & Accesibilidad** | Planificación de casos de prueba funcional, verificación cross-browser y responsive, y aseguramiento de estándares de accesibilidad digital WCAG 2.1 nivel AA (roles ARIA, contraste cromático, etiquetado descriptivo y navegación por teclado). | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner<br>Vasquez Laos, Sebastian Andrews |
-| **Documentación Técnica & Trazabilidad** | Redacción y mantenimiento del Project Report según los estándares académicos de la UPC, trazabilidad de evidencias de sprint, diagramación arquitectónica en Mermaid y consolidación bibliográfica bajo normas APA. | Alvarez Falen, Esteban Valentino | Navarro Aldoradin, Carolina Celeste<br>Vasquez Laos, Sebastian Andrews |
+| **Scrum Master & Gestión Ágil** | Facilitación y conducción de las ceremonias Scrum (Planning, Daily Stand-ups, Review y Retrospectiva), remoción de impedimentos operativos y monitoreo de la velocidad del equipo (19 Story Points planificados para el Sprint 1). | Navarro Aldoradin, Carolina Celeste | — |
+| **Desarrollo Frontend & UI/UX** | Diseño e implementación de la interfaz del Landing Page (Vue 3, HTML5 semántico, CSS3 moderno), estructuración de layout responsivo multidispositivo, interactividad de componentes y sistema de internacionalización (i18n inglés/español). | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **Desarrollo Backend & Servicios API** | Arquitectura del servicio REST API en ASP.NET Core (.NET 8), definición de contratos y endpoints en Swagger/OpenAPI, diseño de la ingesta de telemetría y desarrollo de la integración con el servicio externo de newsletter vía Mailchimp (TS18). | Navarro Aldoradin, Carolina Celeste | — |
+| **Gestión de Base de Datos y Persistencia** | Modelado lógico y físico de la base de datos relacional en MySQL 8.0, gestión de migraciones mediante Entity Framework Core (Pomelo), aplicación de convenciones snake_case y optimización de persistencia para trazabilidad y telemetría. | Navarro Aldoradin, Carolina Celeste | — |
+| **DevOps, SCM & Despliegue Continuo** | Administración del repositorio central y flujos de trabajo en Gitflow, definición de políticas de ramas y revisión de Pull Requests, orquestación de pipelines de CI/CD con GitHub Actions y gestión de despliegues en Firebase Hosting y Azure. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **Aseguramiento de Calidad (QA) & Accesibilidad** | Planificación de casos de prueba funcional, verificación cross-browser y responsive, y aseguramiento de estándares de accesibilidad digital WCAG 2.1 nivel AA (roles ARIA, contraste cromático, etiquetado descriptivo y navegación por teclado). | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
+| **Documentación Técnica & Trazabilidad** | Redacción y mantenimiento del Project Report según los estándares académicos de la UPC, trazabilidad de evidencias de sprint, diagramación arquitectónica en Mermaid y consolidación bibliográfica bajo normas APA. | Alvarez Falen, Esteban Valentino | Navarro Aldoradin, Carolina Celeste |
 
 **Leadership-and-Collaboration Matrix (LACX) del Sprint 1** (L: Leader, C: Collaborator)
 
 | Team Member (Last Name, First Name) | GitHub Username | Product Owner & Requisitos | Scrum Master | Frontend & UI/UX | Backend & API | Base de Datos | DevOps & SCM | QA & Accesibilidad | Documentación |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Navarro Aldoradin, Carolina Celeste | genixmvp | L | L | — | C | C | — | — | C |
+| Navarro Aldoradin, Carolina Celeste | genixmvp | L | L | — | L | L | — | — | C |
 | Alvarez Falen, Esteban Valentino | Valentino10113 | C | — | C | — | — | C | L | L |
 | Catacora Tupa, Jhon Deyner | JhonDCT | C | — | L | — | — | L | C | — |
-| Vasquez Laos, Sebastian Andrews | unity20012006-cell | — | C | C | L | L | C | C | C |
 
 #### 5.2.1.3. Sprint Backlog 1.
 
@@ -3230,7 +3209,7 @@ Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del 
 | Hora | 8:00 PM |
 | Lugar | Reunión virtual vía Google Meet |
 | Preparado por | Navarro Aldoradin, Carolina Celeste |
-| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner / Vasquez Laos, Sebastian Andrews |
+| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
 | **Resumen del Sprint n-1 Review** | En el Sprint 1 se implementó y desplegó en GitHub Pages la primera versión del Landing Page (`edgewatch-website`), con las secciones de propuesta de valor, información por segmento, call-to-action segmentado y cambio de idioma (US44 a US48), integradas en develop mediante tres Pull Requests y publicadas como versión v1.0.0. |
 | **Resumen de la Retrospectiva del Sprint n-1** | El equipo acordó mantener el modelo Gitflow, los Pull Requests por funcionalidad y el estándar Conventional Commits, que facilitaron la revisión y la trazabilidad de los cambios. Como punto de mejora, se decidió nombrar cada rama feature según la User Story que implementa y referenciar el ID de la historia en el título del Pull Request. |
 | **Sprint Goal & User Stories** | |
@@ -3267,22 +3246,21 @@ Para el Sprint 2 el equipo WebRunners mantuvo la distribución matricial de role
 | Aspecto / Rol | Descripción de Responsabilidades | Líder (Aspect Leader) | Colaboradores (Collaborators) |
 |---|---|---|---|
 | **Product Owner & Gestión de Requisitos** | Selección de las User Stories del Sprint 2 según el orden del Product Backlog, refinamiento de criterios de aceptación de los bounded contexts IAM, Billing, Equipment, Traceability y Process Monitoring, y delimitación del alcance frente a los contextos que se abordarán en Sprints posteriores. | Navarro Aldoradin, Carolina Celeste | Alvarez Falen, Esteban Valentino<br>Catacora Tupa, Jhon Deyner |
-| **Scrum Master & Gestión Ágil** | Facilitación de las ceremonias Scrum del Sprint 2, seguimiento del avance de las ramas feature y remoción de impedimentos, con monitoreo de la velocidad del equipo (54 Story Points planificados). | Navarro Aldoradin, Carolina Celeste | Vasquez Laos, Sebastian Andrews |
+| **Scrum Master & Gestión Ágil** | Facilitación de las ceremonias Scrum del Sprint 2, seguimiento del avance de las ramas feature y remoción de impedimentos, con monitoreo de la velocidad del equipo (54 Story Points planificados). | Navarro Aldoradin, Carolina Celeste | — |
 | **Desarrollo Frontend & UI/UX** | Implementación de la Web Application en Vue 3 + Vite con PrimeVue y PrimeFlex, estructura por bounded context y capas DDD, stores de Pinia, enrutamiento con guards por rol e internacionalización inglés/español con Vue I18n. | Catacora Tupa, Jhon Deyner | Navarro Aldoradin, Carolina Celeste<br>Alvarez Falen, Esteban Valentino |
-| **Desarrollo Backend & Servicios API** | Definición de los recursos y rutas `/api/v1` que consume la Web Application, mantenimiento de la Fake API en json-server como contrato provisional y alineamiento de sus recursos con la futura REST API en ASP.NET Core. | Vasquez Laos, Sebastian Andrews | Catacora Tupa, Jhon Deyner |
-| **Gestión de Base de Datos y Persistencia** | Elaboración de los datos de prueba de la Fake API (organizaciones, usuarios, roles, planes, sistemas HVOF, recetas, sesiones y lecturas) consistentes con el modelo relacional de 4.8.1. | Vasquez Laos, Sebastian Andrews | Navarro Aldoradin, Carolina Celeste |
-| **DevOps, SCM & Despliegue Continuo** | Administración del repositorio `edgewatch-webapp` con Gitflow, una rama feature por User Story, revisión y fusión de Pull Requests hacia develop y configuración de variables de entorno por ambiente. | Catacora Tupa, Jhon Deyner | Vasquez Laos, Sebastian Andrews<br>Alvarez Falen, Esteban Valentino |
-| **Aseguramiento de Calidad (QA) & Accesibilidad** | Verificación funcional de los flujos de registro, inicio de sesión, configuración de celdas y sesiones de rociado, pruebas de acceso por rol y revisión de contraste y legibilidad de la interfaz. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner<br>Vasquez Laos, Sebastian Andrews |
-| **Documentación Técnica & Trazabilidad** | Actualización del Project Report con la evidencia del Sprint 2, trazabilidad entre User Stories, ramas, commits y Pull Requests, y registro de los endpoints consumidos por la Web Application. | Alvarez Falen, Esteban Valentino | Navarro Aldoradin, Carolina Celeste<br>Vasquez Laos, Sebastian Andrews |
+| **Desarrollo Backend & Servicios API** | Definición de los recursos y rutas `/api/v1` que consume la Web Application, mantenimiento de la Fake API en json-server como contrato provisional y alineamiento de sus recursos con la futura REST API en ASP.NET Core. | Catacora Tupa, Jhon Deyner | — |
+| **Gestión de Base de Datos y Persistencia** | Elaboración de los datos de prueba de la Fake API (organizaciones, usuarios, roles, planes, sistemas HVOF, recetas, sesiones y lecturas) consistentes con el modelo relacional de 4.8.1. | Navarro Aldoradin, Carolina Celeste | — |
+| **DevOps, SCM & Despliegue Continuo** | Administración del repositorio `edgewatch-webapp` con Gitflow, una rama feature por User Story, revisión y fusión de Pull Requests hacia develop y configuración de variables de entorno por ambiente. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **Aseguramiento de Calidad (QA) & Accesibilidad** | Verificación funcional de los flujos de registro, inicio de sesión, configuración de celdas y sesiones de rociado, pruebas de acceso por rol y revisión de contraste y legibilidad de la interfaz. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
+| **Documentación Técnica & Trazabilidad** | Actualización del Project Report con la evidencia del Sprint 2, trazabilidad entre User Stories, ramas, commits y Pull Requests, y registro de los endpoints consumidos por la Web Application. | Alvarez Falen, Esteban Valentino | Navarro Aldoradin, Carolina Celeste |
 
 **Leadership-and-Collaboration Matrix (LACX) del Sprint 2** (L: Leader, C: Collaborator)
 
 | Team Member (Last Name, First Name) | GitHub Username | Product Owner & Requisitos | Scrum Master | Frontend & UI/UX | Backend & API | Base de Datos | DevOps & SCM | QA & Accesibilidad | Documentación |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Navarro Aldoradin, Carolina Celeste | genixmvp | L | L | C | — | C | — | — | C |
+| Navarro Aldoradin, Carolina Celeste | genixmvp | L | L | C | — | L | — | — | C |
 | Alvarez Falen, Esteban Valentino | Valentino10113 | C | — | C | — | — | C | L | L |
-| Catacora Tupa, Jhon Deyner | JhonDCT | C | — | L | C | — | L | C | — |
-| Vasquez Laos, Sebastian Andrews | unity20012006-cell | — | C | — | L | L | C | C | C |
+| Catacora Tupa, Jhon Deyner | JhonDCT | C | — | L | L | — | L | C | — |
 
 #### 5.2.2.3. Sprint Backlog 2.
 
@@ -3563,7 +3541,7 @@ Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del 
 | Hora | 8:00 PM |
 | Lugar | Reunión virtual vía Google Meet |
 | Preparado por | Navarro Aldoradin, Carolina Celeste |
-| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner / Vasquez Laos, Sebastian Andrews |
+| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
 | **Resumen del Sprint n-1 Review** | En el Sprint 2 se implementó la versión v1.0.0 de la Web Application (`edgewatch-webapp`) en Vue 3, con los bounded contexts IAM, Billing, Equipment, Traceability y Process Monitoring (54 Story Points), integrados en develop mediante quince Pull Requests y desplegados en Firebase Hosting contra una Fake API publicada en Vercel. |
 | **Resumen de la Retrospectiva del Sprint n-1** | El equipo valoró la organización por bounded context y capas DDD, que facilitó dividir el trabajo por User Story, y la Fake API como contrato provisional del backend. Como puntos de mejora, se acordó distribuir las ramas feature entre todos los integrantes, implementar la REST API para dejar de depender de datos simulados y documentar cada endpoint con OpenAPI desde su primera versión. |
 | **Sprint Goal & User Stories** | |
@@ -3602,13 +3580,13 @@ Para el Sprint 3 el equipo WebRunners mantuvo la distribución matricial de role
 | Aspecto / Rol | Descripción de Responsabilidades | Líder (Aspect Leader) | Colaboradores (Collaborators) |
 |---|---|---|---|
 | **Product Owner & Gestión de Requisitos** | Selección de las User Stories y Technical Stories del Sprint 3 según el orden del Product Backlog, refinamiento de los criterios de aceptación de Fault Diagnosis y Reporting, y definición de las transiciones válidas de órdenes, recetas, sesiones y casos de falla. | Navarro Aldoradin, Carolina Celeste | Alvarez Falen, Esteban Valentino<br>Catacora Tupa, Jhon Deyner |
-| **Scrum Master & Gestión Ágil** | Facilitación de las ceremonias Scrum del Sprint 3, seguimiento de las ramas feature de los tres repositorios y remoción de impedimentos, con monitoreo de la velocidad del equipo (78 Story Points planificados). | Navarro Aldoradin, Carolina Celeste | Vasquez Laos, Sebastian Andrews |
-| **Desarrollo Frontend & UI/UX** | Conexión de la Web Application con la REST API (JWT, Problem Details localizados y sub-recursos anidados), vistas de Fault Diagnosis y Reporting, gráficos de tendencia, análisis de sesiones, dashboard de operaciones, Quick Start y tema visual de la marca EdgeWatch. | Catacora Tupa, Jhon Deyner | Navarro Aldoradin, Carolina Celeste<br>Alvarez Falen, Esteban Valentino<br>Vasquez Laos, Sebastian Andrews |
-| **Desarrollo Backend & Servicios API** | Implementación de la REST API en ASP.NET Core: Shared Kernel con eventos de dominio, aggregates, command y query services, facades entre bounded contexts, controladores REST con Problem Details localizados y documentación OpenAPI. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner<br>Navarro Aldoradin, Carolina Celeste<br>Vasquez Laos, Sebastian Andrews |
-| **Gestión de Base de Datos y Persistencia** | Configuración de Entity Framework Core con MySQL, convención snake_case, auditoría de entidades, identificadores fuertemente tipados y migraciones de cada bounded context, aplicadas automáticamente al iniciar la API. | Vasquez Laos, Sebastian Andrews | Catacora Tupa, Jhon Deyner<br>Alvarez Falen, Esteban Valentino |
+| **Scrum Master & Gestión Ágil** | Facilitación de las ceremonias Scrum del Sprint 3, seguimiento de las ramas feature de los tres repositorios y remoción de impedimentos, con monitoreo de la velocidad del equipo (78 Story Points planificados). | Navarro Aldoradin, Carolina Celeste | — |
+| **Desarrollo Frontend & UI/UX** | Conexión de la Web Application con la REST API (JWT, Problem Details localizados y sub-recursos anidados), vistas de Fault Diagnosis y Reporting, gráficos de tendencia, análisis de sesiones, dashboard de operaciones, Quick Start y tema visual de la marca EdgeWatch. | Catacora Tupa, Jhon Deyner | Navarro Aldoradin, Carolina Celeste<br>Alvarez Falen, Esteban Valentino |
+| **Desarrollo Backend & Servicios API** | Implementación de la REST API en ASP.NET Core: Shared Kernel con eventos de dominio, aggregates, command y query services, facades entre bounded contexts, controladores REST con Problem Details localizados y documentación OpenAPI. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner<br>Navarro Aldoradin, Carolina Celeste |
+| **Gestión de Base de Datos y Persistencia** | Configuración de Entity Framework Core con MySQL, convención snake_case, auditoría de entidades, identificadores fuertemente tipados y migraciones de cada bounded context, aplicadas automáticamente al iniciar la API. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
 | **DevOps, SCM & Despliegue Continuo** | Administración de los repositorios con Gitflow, una rama por funcionalidad, ramas `release/*` etiquetadas con Semantic Versioning y CHANGELOG, Dockerfile de la REST API, variables de entorno por ambiente y publicación del Landing Page. | Catacora Tupa, Jhon Deyner | Navarro Aldoradin, Carolina Celeste<br>Alvarez Falen, Esteban Valentino |
-| **Aseguramiento de Calidad (QA) & Accesibilidad** | Verificación de los endpoints desde Scalar y de los flujos de la Web Application contra la REST API, corrección de errores de navegación y del Quick Start, y actualización de dependencias con vulnerabilidades conocidas. | Alvarez Falen, Esteban Valentino | Vasquez Laos, Sebastian Andrews<br>Catacora Tupa, Jhon Deyner |
-| **Documentación Técnica & Trazabilidad** | README de la REST API y de la Web Application, actualización del Project Report con la evidencia del Sprint 3 y trazabilidad entre User Stories, ramas, commits y versiones publicadas. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner<br>Vasquez Laos, Sebastian Andrews |
+| **Aseguramiento de Calidad (QA) & Accesibilidad** | Verificación de los endpoints desde Scalar y de los flujos de la Web Application contra la REST API, corrección de errores de navegación y del Quick Start, y actualización de dependencias con vulnerabilidades conocidas. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
+| **Documentación Técnica & Trazabilidad** | README de la REST API y de la Web Application, actualización del Project Report con la evidencia del Sprint 3 y trazabilidad entre User Stories, ramas, commits y versiones publicadas. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
 
 **Leadership-and-Collaboration Matrix (LACX) del Sprint 3** (L: Leader, C: Collaborator)
 
@@ -3616,8 +3594,7 @@ Para el Sprint 3 el equipo WebRunners mantuvo la distribución matricial de role
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Navarro Aldoradin, Carolina Celeste | genixmvp | L | L | C | C | — | C | — | — |
 | Alvarez Falen, Esteban Valentino | Valentino10113 | C | — | C | L | C | C | L | L |
-| Catacora Tupa, Jhon Deyner | JhonDCT | C | — | L | C | C | L | C | C |
-| Vasquez Laos, Sebastian Andrews | unity20012006-cell | — | C | C | C | L | — | C | C |
+| Catacora Tupa, Jhon Deyner | JhonDCT | C | — | L | C | L | L | C | C |
 
 #### 5.2.3.3. Sprint Backlog 3.
 
@@ -3630,7 +3607,7 @@ El Sprint Backlog 3 desglosa las User Stories y Technical Stories priorizadas en
 | — | Base de la REST API | TSK-API-03 | Actualización del Shared Kernel | AggregateRoot con eventos de dominio y Cortex.Mediator, Result y Error, identificadores fuertemente tipados, behaviors de comandos, manejador global de excepciones, esquema Bearer en OpenAPI y Dockerfile. | 6h | Esteban Valentino Alvarez Falen | Done |
 | TS03 | Registro de celda HVOF | TSK-API-04 | Registro y consulta de sistemas HVOF | Aggregate HvofSystem, persistencia, migración `AddHvofSystems` y endpoints de registro y consulta. | 4h | Esteban Valentino Alvarez Falen | Done |
 | TS03 | Registro de celda HVOF | TSK-API-05 | Subsistemas, partes y controladores | Entidades y sub-recursos `/hvof-systems/{id}/subsystems`, `/parts` y `/controllers` con su persistencia y mensajes localizados. | 5h | Carolina Celeste Navarro Aldoradin | Done |
-| TS03 | Registro de celda HVOF | TSK-API-06 | Edición de equipos | Comandos y endpoints de actualización de sistemas, subsistemas, controladores, partes y recetas, y eliminación de partes. | 4h | Sebastian Andrews Vasquez Laos | Done |
+| TS03 | Registro de celda HVOF | TSK-API-06 | Edición de equipos | Comandos y endpoints de actualización de sistemas, subsistemas, controladores, partes y recetas, y eliminación de partes. | 4h | Esteban Valentino Alvarez Falen | Done |
 | TS04 | Configuración de rangos nominales | TSK-API-07 | Recetas con bandas de umbral | Aggregate Recipe con parámetros, aplicabilidades, bandas de umbral y ciclo DRAFT → ACTIVE → RETIRED, y facade de Equipment con snapshots de bandas. | 6h | Esteban Valentino Alvarez Falen | Done |
 | TS07 | Registro de componente | TSK-API-08 | Clientes y componentes recibidos | Aggregates Customer (con RUC) y RecoveredComponent, servicios, migraciones `AddCustomers` y `AddComponents`, y sus endpoints. | 6h | Jhon Deyner Catacora Tupa | Done |
 | TS08 | Registro de orden de recuperación | TSK-API-09 | Órdenes de recuperación | Aggregate Recuperation con sesiones vinculadas, validación de cliente y componente, migración `AddRecuperations` y endpoints. | 5h | Jhon Deyner Catacora Tupa | Done |
@@ -3645,16 +3622,16 @@ El Sprint Backlog 3 desglosa las User Stories y Technical Stories priorizadas en
 | US25 / US26 | Apertura automática y diagnóstico de fallas | TSK-API-18 | Casos de falla por reglas causa-efecto | Aggregates FaultRule y FaultCase, reglas por defecto por organización y apertura de casos desde el evento de lectura fuera de banda, con coincidencia de reglas y periodo de enfriamiento. | 6h | Carolina Celeste Navarro Aldoradin | Done |
 | US28 / US27 / TS12 / TS13 | Reglas y casos de falla | TSK-API-19 | Endpoints de Fault Diagnosis | Controladores de reglas (solo administradores) y de casos de falla con atención y resolución registrando al usuario. | 4h | Carolina Celeste Navarro Aldoradin | Done |
 | — | Migración de contextos | TSK-API-20 | Migración de Equipment, Process Monitoring y Fault Diagnosis | Migración `AddEquipmentProcessMonitoringAndFaultDiagnosis`. | 1h | Carolina Celeste Navarro Aldoradin | Done |
-| US35 / US36 | Certificado y reporte de sesión | TSK-API-21 | Bounded context Reporting | Aggregates ReportTemplate y GeneratedReport, plantillas estándar sembradas por organización, endpoints y migración `AddReporting`. | 6h | Sebastian Andrews Vasquez Laos | Done |
+| US35 / US36 | Certificado y reporte de sesión | TSK-API-21 | Bounded context Reporting | Aggregates ReportTemplate y GeneratedReport, plantillas estándar sembradas por organización, endpoints y migración `AddReporting`. | 6h | Carolina Celeste Navarro Aldoradin | Done |
 | — | Documentación y release | TSK-API-22 | README y releases de la REST API | README con bounded contexts, endpoints y configuración, CHANGELOG, normalización de finales de línea y versiones v1.0.0 y v1.0.1. | 2h | Jhon Deyner Catacora Tupa / Carolina Celeste Navarro Aldoradin | Done |
 | TS01 / TS02 / TS09 | Integración con la REST API | TSK-WA-38 | Conexión de la Web Application con la plataforma | Variables de entorno hacia la REST API, header Accept-Language, sub-recursos anidados, sesión con JWT, registro, asignación de roles, equipos y sesiones a través de la plataforma; Billing permanece en la Fake API. | 6h | Carolina Celeste Navarro Aldoradin | Done |
-| TS11 | Consulta de lecturas de una sesión | TSK-WA-39 | Gráficos de tendencia | Chart.js, tema con colores de banda, gráficos de tendencia por parámetro y de distribución por banda, y pestañas de tarjetas en vivo y tendencias. | 5h | Sebastian Andrews Vasquez Laos | Done |
+| TS11 | Consulta de lecturas de una sesión | TSK-WA-39 | Gráficos de tendencia | Chart.js, tema con colores de banda, gráficos de tendencia por parámetro y de distribución por banda, y pestañas de tarjetas en vivo y tendencias. | 5h | Jhon Deyner Catacora Tupa | Done |
 | TS11 | Consulta de lecturas de una sesión | TSK-WA-40 | Análisis de sesión | Vista de análisis con estadísticas, desviación normalizada frente a los umbrales y exportación CSV. | 5h | Esteban Valentino Alvarez Falen | Done |
 | US30 / US27 / US28 | Casos y reglas de falla | TSK-WA-41 | Vistas de Fault Diagnosis | Entidades, FaultDiagnosisApi, store, listado de casos con atención y resolución y listado de reglas con diálogo de creación y edición. | 5h | Jhon Deyner Catacora Tupa | Done |
-| — | Dashboard de operaciones | TSK-WA-42 | Dashboard para proveedores | KpiCard y gráficos de sesiones por día y de casos de falla por parámetro en la vista de inicio. | 4h | Sebastian Andrews Vasquez Laos | Done |
+| — | Dashboard de operaciones | TSK-WA-42 | Dashboard para proveedores | KpiCard y gráficos de sesiones por día y de casos de falla por parámetro en la vista de inicio. | 4h | Jhon Deyner Catacora Tupa | Done |
 | — | Tema de marca | TSK-WA-43 | Tema visual EdgeWatch | Preset de PrimeVue con la marca y barra lateral con navegación agrupada. | 3h | Carolina Celeste Navarro Aldoradin | Done |
 | — | Quick Start | TSK-WA-44 | Aprovisionamiento de planta demo | Servicio que crea sistema HVOF, subsistemas, receta, cliente, componente y orden, con checklist de la sesión y estado vacío del dashboard. | 4h | Jhon Deyner Catacora Tupa | Done |
-| — | Quick Start | TSK-WA-45 | Correcciones del Quick Start y la navegación | Navegación de la barra lateral, errores de la plataforma visibles, reutilización de órdenes abiertas y reintento del número de orden. | 3h | Esteban Valentino Alvarez Falen / Sebastian Andrews Vasquez Laos | Done |
+| — | Quick Start | TSK-WA-45 | Correcciones del Quick Start y la navegación | Navegación de la barra lateral, errores de la plataforma visibles, reutilización de órdenes abiertas y reintento del número de orden. | 3h | Esteban Valentino Alvarez Falen | Done |
 | US35 / US36 | Certificado y reporte de sesión | TSK-WA-46 | Reportes PDF | API y store de Reporting, constructor de plantillas con vista previa, generación de PDF con jsPDF desde la sesión y registro de reportes generados. | 6h | Carolina Celeste Navarro Aldoradin / Jhon Deyner Catacora Tupa | Done |
 | — | Seguridad y release | TSK-WA-47 | Dependencias, documentación y releases | Actualización de jsPDF y dependencias auditadas, README, licencia de PrimeUI y versiones v2.0.0 y v2.0.1. | 3h | Esteban Valentino Alvarez Falen / Carolina Celeste Navarro Aldoradin | Done |
 | — | Landing Page | TSK-LP-13 | Enlace de inicio de sesión | Botón de inicio de sesión en la navegación de escritorio y móvil que dirige a la Web Application, y versión v1.1.0. | 1h | Jhon Deyner Catacora Tupa | Done |
@@ -4056,8 +4033,6 @@ La siguiente tabla resume la actividad registrada en la rama develop de los tres
 | Catacora Tupa, Jhon Deyner | edgewatch-platform | refactor/shared-enum-helpers, feature/manage-customers, feature/manage-components, feature/manage-recuperations, feature/add-iam-bounded-context, feature/monitor-spray-sessions, feature/document-platform | 51 | 6 |
 | Catacora Tupa, Jhon Deyner | edgewatch-webapp | feature/browse-fault-cases, feature/add-quick-start, feature/generate-pdf-reports | 12 | 3 |
 | Catacora Tupa, Jhon Deyner | edgewatch-website | feature/intranet-sign-in, main | 2 | 1 |
-| Vasquez Laos, Sebastian Andrews | edgewatch-platform | feature/update-equipment, feature/add-reporting-bounded-context | 10 | 3 |
-| Vasquez Laos, Sebastian Andrews | edgewatch-webapp | feature/add-parameter-trend-charts, feature/add-operations-dashboard, fix/quick-start-recuperation-reuse, fix/quick-start-work-order-conflicts | 13 | 4 |
 
 El gráfico de aportes por integrante y repositorio al cierre del Sprint se presenta en la sección Project Report Collaboration Insights.
 
@@ -4334,7 +4309,7 @@ En el video About-the-Team cada integrante de WebRunners se presenta, describe s
 | **Título** | upc-pre-202620-1asi0730-16712-WebRunners-about-the-team |
 | **Link del video** | <https://youtu.be/4XBkfPlF6Lo> |
 | **Plataforma** | YouTube (enlace privado); el archivo .mp4 se incluye en el .zip de la entrega |
-| **Participantes** | Navarro Aldoradin, Carolina Celeste · Alvarez Falen, Esteban Valentino · Catacora Tupa, Jhon Deyner · Vasquez Laos, Sebastian Andrews |
+| **Participantes** | Navarro Aldoradin, Carolina Celeste · Alvarez Falen, Esteban Valentino · Catacora Tupa, Jhon Deyner |
 
 # Bibliografía
 
