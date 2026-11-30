@@ -233,7 +233,7 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 - [Video About-the-Team.](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
-  - [Anexo A. Videos de Exposiciones](#anexo-a-videos-de-exposiciones)
+  - [Anexo A. Videos del proyecto](#anexo-a-videos-del-proyecto)
   - [Anexo B. Enlaces importantes](#anexo-b-enlaces-importantes)
   - [Anexo C. Usuarios de prueba](#anexo-c-usuarios-de-prueba)
 
@@ -4501,15 +4501,15 @@ En el video About-the-Team cada integrante de WebRunners se presenta, describe s
 
 # Anexos
 
-## Anexo A. Videos de Exposiciones
+## Anexo A. Videos del proyecto
 
-Relación de los videos de exposición de cada entrega del proyecto, publicados en Microsoft Stream.
+Videos publicados del proyecto EdgeWatch.
 
-| Entrega | Título del video | Enlace |
+| Video | Título | Enlace |
 |---|---|---|
-| AV1 | upc-pre-202620-1asi0730-16712-WebRunners-expo-av1 | *(Agregar enlace de Microsoft Stream)* |
-| TB1 | upc-pre-202620-1asi0730-16712-WebRunners-expo-tb1 | *(Agregar enlace de Microsoft Stream)* |
-| AV2 | upc-pre-202620-1asi0730-16712-WebRunners-expo-av2 | *(Agregar enlace de Microsoft Stream)* |
+| About-the-Product (Microsoft Stream) | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b962_upc_edu_pe/IQCRdtGSNxgCS47XR81yWJ_pAf6X2zEz3qPl0emabcCybAc?e=i8riVI> |
+| About-the-Product (YouTube) | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product | <https://youtu.be/1fi9g1XMNAI> |
+| About-the-Team (YouTube) | upc-pre-202620-1asi0730-16712-WebRunners-about-the-team | <https://youtu.be/4XBkfPlF6Lo> |
 
 ## Anexo B. Enlaces importantes
 
