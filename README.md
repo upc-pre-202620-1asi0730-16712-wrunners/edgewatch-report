@@ -235,6 +235,7 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 - [Anexos](#anexos)
   - [Anexo A. Videos de Exposiciones](#anexo-a-videos-de-exposiciones)
   - [Anexo B. Enlaces importantes](#anexo-b-enlaces-importantes)
+  - [Anexo C. Usuarios de prueba](#anexo-c-usuarios-de-prueba)
 
 <div style="page-break-after: always"></div>
 
@@ -272,7 +273,6 @@ Ser la plataforma de referencia en Latinoamérica para el monitoreo y la trazabi
 | <img src="assets/img/chapter-i/startup-profile/carolina-navarro.jpeg" width="150"> | Carolina Celeste Navarro Aldoradin | U20241B962 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Cuento con conocimiento del lenguaje Java, C#, C++, Javascript, Python y Ladder. Asimismo, cuento con experiencia en proyectos de integración, monitoreo e IoT en entornos industriales. |
 | <img src="assets/img/chapter-i/startup-profile/Esteban-alvarez.png" width="150"> | Esteban Valentino Alvarez Falen | U202315628 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy un estudiante de la carrera de Ingeniería de Software, estoy en la universidad UPC. No cuento con experiencia laboral en programas, sin embargo a lo largo de mi carrera estoy realizando proyectos para mejorar en código, trabajo en equipo y organización de proyectos. Soy una persona que le gusta pensar en soluciones y encontrar motivaciones para innovar e implementar. |
 | <img src="assets/img/chapter-i/startup-profile/jhon-catacora.jpeg" width="150"> | Jhon Deyner Catacora Tupa | U202425159 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy estudiante de Ingeniería de Software con interés en el desarrollo web frontend. Cuento con conocimientos en JavaScript, HTML5, CSS3 y Vue 3, y en el uso de Git con Gitflow para el trabajo colaborativo. Me interesa construir interfaces claras y bien organizadas, aplicando buenas prácticas de diseño de software. |
-|  | Sebastian Andrews Vasquez Laos | U20221B734 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy estudiante de la carrera de Ingeniería de Software en la Universidad Peruana de Ciencias Aplicadas. Cuento con conocimientos en programación, desarrollo de software y resolución de problemas adquiridos durante mi formación académica. Me interesa el trabajo en equipo, el aprendizaje continuo y la aplicación de la tecnología para desarrollar soluciones innovadoras y eficientes que generen valor en distintos entornos. |
 
 ## 1.2. Solution Profile
 
@@ -4387,8 +4387,9 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 | Campo | Información |
 |---|---|
 | **Título** | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product |
-| **Link del video** | <https://youtu.be/Axl4rCu7W7E> |
-| **Plataforma** | YouTube (enlace privado); el archivo .mp4 se incluye en el .zip de la entrega |
+| **Link del video (Microsoft Stream)** | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b962_upc_edu_pe/IQCRdtGSNxgCS47XR81yWJ_pAf6X2zEz3qPl0emabcCybAc?e=i8riVI> |
+| **Link del video (YouTube)** | <https://youtu.be/1fi9g1XMNAI> |
+| **Plataforma** | Microsoft Stream y YouTube; el archivo .mp4 se incluye en el .zip de la entrega |
 | **Contenido** | Problema y segmentos · Landing Page · Dashboard y Quick Start · Sesión en vivo, análisis y casos de falla · Plantillas y certificado PDF |
 
 # Conclusiones
@@ -4522,5 +4523,15 @@ Relación de los videos de exposición de cada entrega del proyecto, publicados 
 | Landing Page desplegado | <https://upc-pre-202620-1asi0730-16712-wrunners.github.io/edgewatch-website/> |
 | Web Application desplegada | <https://edgewatch-webapp-gmbcexdpe0e8a2gv.eastus-01.azurewebsites.net> |
 | REST API desplegada (documentación) | <https://edgewatch-platform-hdebf3fhabbze2ep.eastus-01.azurewebsites.net/scalar> |
-| Video About-the-Product | <https://youtu.be/Axl4rCu7W7E> |
+| Video About-the-Product (Microsoft Stream) | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b962_upc_edu_pe/IQCRdtGSNxgCS47XR81yWJ_pAf6X2zEz3qPl0emabcCybAc?e=i8riVI> |
+| Video About-the-Product (YouTube) | <https://youtu.be/1fi9g1XMNAI> |
 | Video About-the-Team | <https://youtu.be/4XBkfPlF6Lo> |
+
+## Anexo C. Usuarios de prueba
+
+Usuarios para revisar la Web Application desplegada con cada segmento objetivo. Ambos tienen el rol de administrador de su organización, por lo que acceden a todas las funciones de su segmento.
+
+| Segmento | Correo | Contraseña | Qué puede revisar |
+|---|---|---|---|
+| Recuperation Supplier | recuperation.supplier@recuperation.com.pe | Reliant2026 | Sistemas HVOF, tags del controlador, recetas, clientes, componentes, recuperaciones, sesiones de rociado, casos de falla, alertas, plantillas, certificados y suscripción |
+| Asset Owner | asset.owner@asset.com.pe | Reliant2026 | Componentes recuperados por sus proveedores, retornos de campo, certificados de calidad, cumplimiento de PCR, alertas y suscripción |
