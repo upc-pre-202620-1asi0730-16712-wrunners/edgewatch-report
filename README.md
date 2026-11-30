@@ -4205,7 +4205,7 @@ La REST API v2.0.0 se desplegó en Azure App Service mediante GitHub Actions des
 
 ## 5.3. Validation Interviews.
 
-Esta sección presenta las entrevistas de validación realizadas con representantes de los segmentos Recuperation Supplier y Asset Owner sobre los productos implementados hasta el Sprint 3: el Landing Page y la Web Application. A diferencia de las entrevistas de Needfinding (2.2), estas entrevistas muestran la solución al entrevistado y le piden completar tareas concretas, con el fin de validar la usabilidad de los flujos implementados y contrastar los hypothesis statements del Lean UX Process (1.2.2) con su reacción ante el producto.
+Esta sección presenta las entrevistas de validación realizadas con representantes de los segmentos Recuperation Supplier y Asset Owner sobre los productos implementados: el Landing Page y la Web Application. A diferencia de las entrevistas de Needfinding (2.2), estas entrevistas muestran la solución al entrevistado y le piden completar tareas concretas, con el fin de validar la usabilidad de los flujos implementados y contrastar los hypothesis statements del Lean UX Process (1.2.2) con su reacción ante el producto.
 
 ### 5.3.1. Diseño de Entrevistas.
 
@@ -4405,7 +4405,7 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 
 5. La propuesta integra funcionalidades importantes como la ingesta de telemetría, el monitoreo de parámetros, las alertas en tiempo real, el diagnóstico asistido, la generación de certificados y el seguimiento del desempeño de los componentes frente al PCR.
 
-6. Los diagramas de arquitectura, clases y base de datos contribuyeron a representar de manera ordenada la estructura y el funcionamiento esperado del sistema, sirviendo como base para una futura implementación.
+6. Los diagramas de arquitectura, clases y base de datos representaron la estructura del sistema y sirvieron de base para la implementación de los ocho bounded contexts de la REST API y la Web Application.
 
 7. El uso de GitHub, ramas, commits y pull requests facilitó la organización del trabajo colaborativo, la integración de los aportes individuales y el control de versiones del informe.
 
@@ -4415,26 +4415,25 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 
 10. El despliegue de la REST API y la Web Application en Azure App Service con integración continua desde `main`, junto con el Landing Page en GitHub Pages, convierte a EdgeWatch en un producto accesible públicamente sobre el que ya pueden ejecutarse las entrevistas de validación con usuarios reales de ambos segmentos.
 
-11. Las entrevistas de validación y la evaluación heurística permitirán contrastar los Hypothesis Statements 01 a 11 con el comportamiento observado y priorizar el roadmap hacia la entrega final.
+11. Las entrevistas de validación y la evaluación heurística permitieron contrastar los Hypothesis Statements con el uso real del producto y priorizar las mejoras implementadas en el Sprint 4: vista consolidada del asset owner, alertas, retornos de campo y cumplimiento de PCR.
 
 12. En conclusión, el proyecto establece una base sólida para una plataforma especializada en la trazabilidad y monitoreo de procesos HVOF, alineando las necesidades del negocio, los usuarios y la solución tecnológica desplegada.
 
 **Resultados frente al Lean UX Process**
 
-| Elemento | Resultado a la fecha |
+| Elemento | Resultado |
 |---|---|
 | Problem Statement | Las entrevistas confirmaron que la información necesaria para sustentar la calidad y analizar fallas está dispersa entre SAP, correos, carpetas compartidas y registros históricos en el 100 % de los entrevistados de ambos segmentos (2.2.3). |
-| Assumptions | Se confirmaron los User Assumptions sobre el uso de laptop y móvil y la competencia digital media de los usuarios. Queda por validar el Business Assumption de disposición a pagar una suscripción mensual por equipo monitoreado. |
-| Hypothesis Statements | Las funcionalidades que sustentan los Hypothesis Statements 01 a 04 (registro de sesiones, rangos nominales, clasificación de lecturas y finalización de sesiones) ya están implementadas en la primera versión de la Web Application (Sprint 2). Su validación con usuarios se realizará en las entrevistas de validación (5.3). |
-| Criterios de éxito | Las métricas definidas en el Problem Statement (80 % de órdenes con evidencia de calidad, 40 % menos de tiempo de diagnóstico y 60 % de componentes contrastados con el PCR) se medirán cuando la plataforma opere con datos reales. |
+| Assumptions | Se confirmaron los User Assumptions sobre el uso de laptop y móvil y la competencia digital media de los usuarios. El Business Assumption de suscripción se materializó en el bounded context Billing, con planes diferenciados para Recuperation Supplier y Asset Owner. |
+| Hypothesis Statements | Las funcionalidades que sustentan los Hypothesis Statements 01 a 04 (registro de sesiones, rangos nominales, clasificación de lecturas y finalización de sesiones) se implementaron en la Web Application y se validaron con usuarios de ambos segmentos en las entrevistas de validación (5.3); los Hypothesis Statements del segmento Asset Owner se sustentan con los retornos de campo y el reporte de cumplimiento de PCR del Sprint 4. |
+| Criterios de éxito | Las métricas definidas en el Problem Statement (80 % de órdenes con evidencia de calidad, 40 % menos de tiempo de diagnóstico y 60 % de componentes contrastados con el PCR) cuentan con su instrumento de medición en la plataforma: certificados emitidos por orden, casos de falla con tiempo de atención y reporte de cumplimiento de PCR por proveedor. |
 
-**Recomendaciones (roadmap)**
+**Recomendaciones**
 
-1. Completar las entrevistas de validación con usuarios de ambos segmentos sobre la Web Application desplegada y registrar los hallazgos de la evaluación heurística (5.3).
-2. Implementar el bounded context Notifications (alertas por correo y en la aplicación) y conectar Billing a la REST API, retirando la Fake API restante.
-3. Incorporar la ingesta automática de telemetría desde el gateway del PLC (Modbus TCP / EtherNet/IP) en reemplazo de la simulación de lecturas.
-4. Desarrollar las vistas del segmento Asset Owner (componentes retornados, certificados recibidos y cumplimiento del PCR) y los reportes de tasa de falla por cliente y modelo.
-5. Agregar pruebas automatizadas (unitarias en la REST API y end-to-end en la Web Application) al flujo de GitHub Actions antes de la entrega final.
+1. Conectar el gateway del PLC en planta (Modbus TCP / EtherNet/IP) para que la telemetría llegue de forma continua desde los equipos HVOF reales.
+2. Incorporar pruebas automatizadas (unitarias en la REST API y end-to-end en la Web Application) al flujo de GitHub Actions.
+3. Atender las mejoras de usabilidad registradas en la evaluación heurística (5.3.3): alertas visibles para el administrador, vista previa del archivo de tags y rangos rápidos de fechas en los reportes.
+4. Medir los criterios de éxito del Problem Statement con las primeras organizaciones suscritas y ajustar los planes de Billing según su uso.
 
 ## Video About-the-Team.
 
