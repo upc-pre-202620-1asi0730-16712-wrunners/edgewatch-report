@@ -46,6 +46,7 @@ Docente: Sanchez Seña, Alberto Wilmer
 | 1.3.0 | 2026-11-11 | Catacora Tupa, Jhon Deyner | Sprint 3 (REST API, conexión de la Web Application y Reporting), diseño de entrevistas de validación y estructura de la evaluación heurística. |
 | 1.4.0 | 2026-11-13 | Navarro Aldoradin, Carolina Celeste | Revisión para AV2: fecha e integrantes, Collaboration Insights con gráfico de aportes, Student Outcome, Hypothesis Statements 10 y 11, imagen del Lean UX Canvas, imágenes del Big Picture EventStorming, Web Applications Prototyping, evidencia de despliegue en Azure, videos About-the-Product y About-the-Team, conclusiones y anexos de videos y enlaces. Versión entregada en AV2 (release 1.4.0). |
 | 1.5.0 | 2026-11-29 | Catacora Tupa, Jhon Deyner | Enlaces de los videos About-the-Product y About-the-Team; retiro de los integrantes que dejaron el equipo con reasignación de sus liderazgos y tareas; corrección de inconsistencias: versiones del stack (.NET 10, Scalar, MySql.EntityFrameworkCore, Node 22), despliegue de la Web Application en Azure App Service, alcance real del Sprint 1 (US49 y TS18 vuelven al Product Backlog), inicio de la documentación OpenAPI y conteo de Epics. |
+| 1.6.0 | 2026-11-30 | Catacora Tupa, Jhon Deyner | Sprint 4 (5.2.4): aislamiento de datos por organización y sub-recursos anidados en la REST API y la Web Application, con evidencia tomada de la rama `develop` de los repositorios. |
 
 <div style="page-break-after: always"></div>
 
@@ -194,6 +195,15 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 - [5.2.3.6. Services Documentation Evidence for Sprint Review.](#5236-services-documentation-evidence-for-sprint-review)
 - [5.2.3.7. Software Deployment Evidence for Sprint Review.](#5237-software-deployment-evidence-for-sprint-review)
 - [5.2.3.8. Team Collaboration Insights during Sprint.](#5238-team-collaboration-insights-during-sprint)
+- [5.2.4. Sprint 4](#524-sprint-4)
+- [5.2.4.1. Sprint Planning 4.](#5241-sprint-planning-4)
+- [5.2.4.2. Aspect Leaders and Collaborators.](#5242-aspect-leaders-and-collaborators)
+- [5.2.4.3. Sprint Backlog 4.](#5243-sprint-backlog-4)
+- [5.2.4.4. Development Evidence for Sprint Review.](#5244-development-evidence-for-sprint-review)
+- [5.2.4.5. Execution Evidence for Sprint Review.](#5245-execution-evidence-for-sprint-review)
+- [5.2.4.6. Services Documentation Evidence for Sprint Review.](#5246-services-documentation-evidence-for-sprint-review)
+- [5.2.4.7. Software Deployment Evidence for Sprint Review.](#5247-software-deployment-evidence-for-sprint-review)
+- [5.2.4.8. Team Collaboration Insights during Sprint.](#5248-team-collaboration-insights-during-sprint)
 - [5.3. Validation Interviews.](#53-validation-interviews)
 - [5.3.1. Diseño de Entrevistas.](#531-diseño-de-entrevistas)
 - [5.3.2. Registro de Entrevistas.](#532-registro-de-entrevistas)
@@ -4039,6 +4049,172 @@ La siguiente tabla resume la actividad registrada en la rama develop de los tres
 El gráfico de aportes por integrante y repositorio al cierre del Sprint se presenta en la sección Project Report Collaboration Insights.
 
 <img src="assets/img/collaboration-insights/contributions-av2.png" alt="Aportes por integrante durante el Sprint 3" width="100%">
+
+### 5.2.4. Sprint 4
+
+En este Sprint el equipo reforzó el aislamiento de datos entre organizaciones (*multi-tenancy*) en la REST API (`edgewatch-platform`) y en la Web Application (`edgewatch-webapp`). Hasta el Sprint 3, los listados de clientes, órdenes de recuperación, componentes, sesiones de rociado, sistemas HVOF, recetas y usuarios recibían el identificador de la organización o del recurso padre como parámetro de consulta (`?supplierOrganizationId=`, `?customerId=`, `?recuperationId=`, `?organizationId=`). En el Sprint 4 los listados de clientes, órdenes de recuperación y sesiones de rociado de la REST API resuelven la organización a partir del usuario autenticado en el token JWT, y los listados que dependen de un recurso padre se exponen como sub-recursos anidados (`/customers/{id}/components`, `/customers/{id}/recuperations`, `/recuperations/{id}/spray-sessions`). La Web Application se adaptó para consumir estos endpoints sin enviar el identificador de la organización.
+
+El trabajo se desarrolló en ramas `feature/*` integradas en `develop` el 2026-11-28. Al cierre de esta evidencia los cambios no se han publicado en `main`, por lo que las versiones desplegadas siguen siendo v1.0.1 de la REST API y v2.0.3 de la Web Application. El Landing Page (`edgewatch-website`) no tuvo cambios en este Sprint.
+
+#### 5.2.4.1. Sprint Planning 4.
+
+Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del Sprint 4.
+
+| Sprint # | Sprint 4 |
+|---|---|
+| **Sprint Planning Background** | |
+| Fecha | <!-- TODO: fecha de la reunión --> |
+| Hora | <!-- TODO --> |
+| Lugar | Reunión virtual vía Google Meet |
+| Preparado por | Navarro Aldoradin, Carolina Celeste |
+| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
+| **Resumen del Sprint n-1 Review** | En el Sprint 3 se implementó la REST API (`edgewatch-platform`) con los bounded contexts IAM, Equipment, Traceability, Process Monitoring, Fault Diagnosis y Reporting (78 Story Points), se conectó a ella la Web Application y se desplegaron los tres productos: la REST API (v1.0.1) y la Web Application (v2.0.3) en Azure App Service, y el Landing Page (v1.2.0) en GitHub Pages. |
+| **Resumen de la Retrospectiva del Sprint n-1** | <!-- TODO: acuerdos de la retrospectiva del Sprint 3 --> |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Nuestro enfoque está en asegurar que cada organización del segmento Recuperation Supplier consulte únicamente sus propios clientes, componentes, órdenes de recuperación, sesiones de rociado, sistemas HVOF, recetas y usuarios. Creemos que esto entrega confidencialidad y confianza en la plataforma a los Ingenieros de Calidad y Supervisores que comparten una misma instancia de EdgeWatch. Esto se confirmará cuando los listados de la REST API devuelvan solo los recursos de la organización del token y un recurso padre de otra organización responda 404. |
+| Sprint 4 Velocity | <!-- TODO --> |
+| Suma de Story Points | <!-- TODO --> |
+
+**Historias de usuario refinadas en el Sprint 4**
+
+Las historias del Sprint 4 ya se implementaron en el Sprint 3; en este Sprint se refinan sus endpoints de consulta para que dependan de la organización del usuario autenticado.
+
+| # Orden | User Story Id | Título | Cambio en el Sprint 4 |
+|---|---|---|---|
+| 1 | TS07 | Registro de componente | Componentes de un cliente como sub-recurso `/customers/{id}/components` |
+| 2 | TS08 | Registro de orden de recuperación | Órdenes de la organización del token y sub-recurso `/customers/{id}/recuperations` |
+| 3 | TS09 | Inicio de sesión de rociado | Sesiones de la organización del token y sub-recurso `/recuperations/{id}/spray-sessions` |
+| 4 | TS03 | Registro de celda HVOF | Consulta de sistemas HVOF de la organización |
+| 5 | TS04 | Configuración de rangos nominales | Consulta de recetas de un sistema HVOF |
+| 6 | US03 | Asignación de roles | Consulta de usuarios de la organización |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators.
+
+Para el Sprint 4 el equipo mantuvo la distribución de liderazgo del Sprint 3, enfocando las responsabilidades de cada aspecto en el refinamiento de los endpoints de consulta y su consumo desde la Web Application.
+
+| Aspecto / Rol | Descripción de Responsabilidades | Líder (Aspect Leader) | Colaboradores (Collaborators) |
+|---|---|---|---|
+| **Product Owner & Gestión de Requisitos** | Definición del alcance del Sprint 4 sobre el aislamiento de datos por organización y de los recursos anidados de Traceability y Process Monitoring. | Navarro Aldoradin, Carolina Celeste | Alvarez Falen, Esteban Valentino<br>Catacora Tupa, Jhon Deyner |
+| **Scrum Master & Gestión Ágil** | Facilitación de las ceremonias del Sprint 4 y seguimiento de las ramas feature de la REST API y la Web Application. | Navarro Aldoradin, Carolina Celeste | — |
+| **Desarrollo Frontend & UI/UX** | Adaptación de los clientes de API y stores de IAM, Equipment y Traceability para consumir los listados de la organización y los sub-recursos anidados. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **Desarrollo Backend & Servicios API** | Resolución de la organización desde el usuario autenticado en los listados, controladores de sub-recursos anidados y endpoints de consulta por organización. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
+| **Gestión de Base de Datos y Persistencia** | Reutilización de las consultas por organización y por recurso padre existentes, sin cambios en el esquema ni nuevas migraciones. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **DevOps, SCM & Despliegue Continuo** | Ramas `feature/*` por cambio, integración en `develop` mediante Pull Requests y merges, y preparación del siguiente release. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **Aseguramiento de Calidad (QA) & Accesibilidad** | Verificación de la compatibilidad entre los endpoints de la REST API y las llamadas de la Web Application en `develop`. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
+| **Documentación Técnica & Trazabilidad** | Actualización del README de la REST API y del Project Report con la evidencia del Sprint 4. | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
+
+**Leadership-and-Collaboration Matrix (LACX) del Sprint 4** (L: Leader, C: Collaborator)
+
+| Team Member (Last Name, First Name) | GitHub Username | Product Owner & Requisitos | Scrum Master | Frontend & UI/UX | Backend & API | Base de Datos | DevOps & SCM | QA & Accesibilidad | Documentación |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Navarro Aldoradin, Carolina Celeste | genixmvp | L | L | — | — | — | — | — | — |
+| Alvarez Falen, Esteban Valentino | Valentino10113 | C | — | C | L | C | C | L | L |
+| Catacora Tupa, Jhon Deyner | JhonDCT | C | — | L | C | L | L | C | C |
+
+#### 5.2.4.3. Sprint Backlog 4.
+
+El Sprint Backlog 4 desglosa el refinamiento de los endpoints de consulta en tareas de la REST API y de la Web Application. Cada tarea se desarrolló en una rama de su repositorio y se integró en `develop`.
+
+| UserStoryId | UserStoryTitle | Work-Item/TaskId | Work-Item/Task Title | Description | Estimation (Hours) | AssignedTo | Status (To-do / In-Process / To-Review / Done) |
+|---|---|---|---|---|:---:|---|:---:|
+| TS03 / TS04 / TS08 / US03 | Consultas por organización | TSK-API-24 | Endpoints de consulta por organización | Endpoints `POST /hvof-systems/by-organization`, `POST /recipes/by-hvof-system` y `POST /users/by-organization` con sus recursos de entrada (los de clientes y órdenes se reemplazaron en TSK-API-25). | 3h | Jhon Deyner Catacora Tupa | Done |
+| TS07 / TS08 | Registro de componente y de orden | TSK-API-25 | Colecciones de Traceability por organización | `GET /customers` y `GET /recuperations` resuelven la organización desde el token; nuevos sub-recursos `/customers/{id}/components` y `/customers/{id}/recuperations`. | 3h | Esteban Valentino Alvarez Falen | Done |
+| TS09 | Inicio de sesión de rociado | TSK-API-26 | Sesiones de rociado por organización | `GET /spray-sessions` lista solo las sesiones de la organización y el sub-recurso `/recuperations/{id}/spray-sessions` valida que la orden pertenezca a ella. | 2h | Esteban Valentino Alvarez Falen | Done |
+| TS08 | Registro de orden de recuperación | TSK-WA-48 | Órdenes de recuperación por organización | Clientes de API de IAM, Equipment y Traceability preparados para las consultas por organización. | 2h | Jhon Deyner Catacora Tupa | Done |
+| US03 | Gestión de roles de usuarios | TSK-WA-49 | Usuarios de la organización | La vista de usuarios llama a `GET /users` sin el parámetro `organizationId`. | 1h | Jhon Deyner Catacora Tupa | In-Process |
+| TS03 / TS04 | Registro de celda y rangos nominales | TSK-WA-50 | Sistemas HVOF y recetas anidadas | La vista de equipos llama a `GET /hvof-systems` sin `organizationId` y obtiene las recetas desde `GET /hvof-systems/{id}/recipes`. | 1h | Jhon Deyner Catacora Tupa | In-Process |
+| TS07 / TS08 | Registro de componente y de orden | TSK-WA-51 | Colecciones de Traceability anidadas | Clientes y órdenes de la organización del token, y componentes y órdenes de un cliente desde los sub-recursos anidados. | 1h | Esteban Valentino Alvarez Falen | Done |
+
+Las tareas TSK-WA-49 y TSK-WA-50 están integradas en `develop`, pero quedan en proceso porque la REST API aún no ofrece los endpoints que consumen (ver 5.2.4.5).
+
+#### 5.2.4.4. Development Evidence for Sprint Review.
+
+A continuación, se presenta el registro de la evidencia de desarrollo del Sprint 4 en los repositorios [`edgewatch-platform`](https://github.com/upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform) y [`edgewatch-webapp`](https://github.com/upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp), según la rama `develop` de cada uno.
+
+**REST API (`edgewatch-platform`)**
+
+| Repository | Branch | CommitId | Commit Message | Commit MessageBody (resumen) | Committed on |
+|---|---|---|---|---|:---:|
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform | feature/recuperations-by-organization | bf5ada0 | feat: create endpoint for handler query params | Endpoints `POST` de consulta por organización para sistemas HVOF, usuarios, clientes y órdenes de recuperación, y de recetas por sistema HVOF, con sus recursos de entrada. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform | develop | afaedd2 | Merge pull request #9 from upc-pre-202620-1asi0730-16712-wrunners/feature/recuperations-by-organization | Integración de los endpoints de consulta por organización en develop. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform | feature/nest-traceability-collections | 9a85739 | refactor(traceability): list customers and recuperations of the signed-in organization and nest components and recuperations under customers. | `GET /customers` y `GET /recuperations` usan la organización del token; nuevos controladores `CustomerComponentsController` y `CustomerRecuperationsController`. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform | develop | a5d985e | Merge branch 'feature/nest-traceability-collections' into develop | Integración de las colecciones anidadas de Traceability en develop. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform | feature/nest-spray-sessions-under-recuperations | 4ff2cb9 | refactor(process-monitoring): list spray sessions of the signed-in organization and expose them as a nested resource of recuperations. | `GET /spray-sessions` sin el parámetro `recuperationId` y nuevo `RecuperationSpraySessionsController` con verificación de la organización proveedora. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-platform | develop | b51a17a | Merge branch 'feature/nest-spray-sessions-under-recuperations' into develop | Integración de las sesiones de rociado anidadas en develop. | 2026-11-28 |
+
+**Web Application (`edgewatch-webapp`)**
+
+| Repository | Branch | CommitId | Commit Message | Commit MessageBody (resumen) | Committed on |
+|---|---|---|---|---|:---:|
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | feature/recuperations-by-organization | c6914ed | feat: recuperations by organization | Ajuste de los clientes de API de Equipment, IAM y Traceability para las consultas por organización. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | develop | e1b1430 | Merge pull request #21 from upc-pre-202620-1asi0730-16712-wrunners/feature/recuperations-by-organization | Integración de las consultas por organización en develop. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | feature/retrieve-users-of-signed-in-organization | 0a9f086 | refactor(iam): list the users of the signed-in organization without the organizationId query parameter. | El store de IAM obtiene los usuarios con `GET /users` sin enviar `organizationId`. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | develop | ce9af75 | Merge pull request #22 from upc-pre-202620-1asi0730-16712-wrunners/feature/retrieve-users-of-signed-in-organization | Integración del listado de usuarios de la organización en develop. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | feature/nest-recipes-under-hvof-systems | 127feae | refactor(equipment): list HVOF systems of the signed-in organization and read recipes from the nested resource. | El store de Equipment obtiene los sistemas HVOF con `GET /hvof-systems` y las recetas con `GET /hvof-systems/{id}/recipes`. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | develop | e78dfe0 | Merge pull request #23 from upc-pre-202620-1asi0730-16712-wrunners/feature/nest-recipes-under-hvof-systems | Integración de los sistemas HVOF y recetas anidadas en develop. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | feature/nest-traceability-collections | ba99f19 | refactor(traceability): list customers and recuperations of the signed-in organization and read customer components and recuperations from the nested resources. | El store de Traceability consume `GET /customers`, `GET /recuperations` y los sub-recursos `/customers/{id}/components` y `/customers/{id}/recuperations`. | 2026-11-28 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-webapp | develop | 647e24d | Merge branch 'feature/nest-traceability-collections' into develop | Integración de las colecciones anidadas de Traceability en develop. | 2026-11-28 |
+
+La rama `feature/recuperations-by-organization` de la Web Application conserva un commit posterior al Pull Request #21 (`cbebd7c refactor: handler query params`) que no se ha integrado en `develop`.
+
+#### 5.2.4.5. Execution Evidence for Sprint Review.
+
+A continuación, se documenta la evidencia de ejecución del Sprint 4, validada con la REST API de la rama `develop` ejecutada localmente contra MySQL y la Web Application conectada a ella:
+
+| ID | User Story | Evidencia en REST API y Web Application |
+|:---:|---|---|
+| **TS07** | Registro de componente | `GET /api/v1/customers/{customerId}/components` lista los componentes de un cliente y responde 404 si el cliente no existe. La Web Application carga los componentes del cliente desde este sub-recurso. |
+| **TS08** | Registro de orden de recuperación | `GET /api/v1/recuperations` y `GET /api/v1/customers` devuelven solo los recursos de la organización del token, sin parámetros de consulta; `GET /api/v1/customers/{customerId}/recuperations` lista las órdenes de un cliente y responde 404 si el cliente no existe. |
+| **TS09** | Inicio de sesión de rociado | `GET /api/v1/spray-sessions` devuelve las sesiones de la organización del token y `GET /api/v1/recuperations/{recuperationId}/spray-sessions` las de una orden; si la orden pertenece a otra organización responde 404. |
+| **TS03 / TS04 / US03** | Sistemas HVOF, recetas y usuarios | **Pendiente.** La Web Application llama a `GET /api/v1/hvof-systems` y `GET /api/v1/users` sin `organizationId`, pero en la REST API estos endpoints todavía exigen ese parámetro (responden 400 `InvalidOrganizationId`), y el sub-recurso `GET /api/v1/hvof-systems/{id}/recipes` aún no existe. La REST API ofrece en su lugar `POST /hvof-systems/by-organization`, `POST /recipes/by-hvof-system` y `POST /users/by-organization`. Ambos repositorios deben alinearse antes del release. |
+| **Pendiente** | Aislamiento completo por organización | Los sub-recursos `/customers/{id}/components` y `/customers/{id}/recuperations` solo validan que el cliente exista, no que pertenezca a la organización del token; `GET /api/v1/components` lista los componentes de todas las organizaciones, y `POST /hvof-systems/by-organization` y `POST /recipes/by-hvof-system` no comparan la organización indicada con la del token (solo `POST /users/by-organization` lo hace y responde 403). Estos casos deben corregirse para cumplir el objetivo del Sprint. |
+
+<!-- Capturas sugeridas: assets/img/chapter-v/sprint-4/... -->
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review.
+
+Los endpoints nuevos y modificados del Sprint 4 se documentan con OpenAPI y Scalar, igual que en el Sprint 3. Como los cambios aún no se publican en `main`, la documentación se consulta en la ejecución local de la rama `develop` (`http://localhost:5262/scalar`).
+
+| Bounded Context | Endpoint | Método | Acción | Respuestas | User Stories |
+|---|---|:---:|---|---|---|
+| Traceability | `/api/v1/customers` | GET | Listar los clientes de la organización del token (sin `supplierOrganizationId`) | 200, 401 | TS07 |
+| Traceability | `/api/v1/customers/{customerId}/components` | GET | Listar los componentes de un cliente | 200, 401, 404 | TS07 |
+| Traceability | `/api/v1/customers/{customerId}/recuperations` | GET | Listar las órdenes de recuperación de un cliente | 200, 401, 404 | TS08 |
+| Traceability | `/api/v1/recuperations` | GET | Listar las órdenes de la organización del token (sin `supplierOrganizationId` ni `customerId`) | 200, 401 | TS08 |
+| Traceability | `/api/v1/components` | GET | Listar los componentes (sin el filtro `customerId`) | 200, 401 | TS07 |
+| Process Monitoring | `/api/v1/spray-sessions` | GET | Listar las sesiones de la organización del token (sin `recuperationId`) | 200, 401 | TS09 |
+| Process Monitoring | `/api/v1/recuperations/{recuperationId}/spray-sessions` | GET | Listar las sesiones de una orden de la organización | 200, 401, 404 | TS09 |
+| Equipment | `/api/v1/hvof-systems/by-organization` | POST | Listar los sistemas HVOF de una organización indicada en el cuerpo | 200, 400 | TS03 |
+| Equipment | `/api/v1/recipes/by-hvof-system` | POST | Listar las recetas de un sistema HVOF indicado en el cuerpo | 200, 400 | TS04 |
+| IAM | `/api/v1/users/by-organization` | POST | Listar los usuarios de la organización indicada en el cuerpo (debe coincidir con la del token) | 200, 400, 403 | US03 |
+
+Los endpoints `POST .../by-organization` y `POST /recipes/by-hvof-system` son consultas que no modifican datos; en una revisión posterior conviene reemplazarlos por `GET` sobre la organización del token o por sub-recursos anidados, como se hizo en Traceability y Process Monitoring, y validar en todos los casos que la organización consultada sea la del token.
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review.
+
+Durante el Sprint 4 no se publicó una nueva versión: los cambios están integrados en la rama `develop` de la REST API y de la Web Application, pero aún no pasan por una rama `release/*` hacia `main`, que es la que despliegan los workflows de GitHub Actions en Azure App Service. Los productos en producción siguen siendo los del Sprint 3:
+
+| Producto | Repositorio | Versión en producción | Estado del Sprint 4 | URL |
+|---|---|:---:|---|---|
+| Landing Page | edgewatch-website | v1.2.0 | Sin cambios | <https://upc-pre-202620-1asi0730-16712-wrunners.github.io/edgewatch-website/> |
+| Web Application | edgewatch-webapp | v2.0.3 | Cambios en `develop`, pendientes de release | <https://edgewatch-webapp-gmbcexdpe0e8a2gv.eastus-01.azurewebsites.net> |
+| REST API | edgewatch-platform | v1.0.1 | Cambios en `develop`, pendientes de release | <https://edgewatch-platform-hdebf3fhabbze2ep.eastus-01.azurewebsites.net> |
+
+<!-- TODO: completar con la versión, fecha y capturas del despliegue cuando se publique el release del Sprint 4. -->
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint.
+
+La siguiente tabla resume la actividad registrada en la rama `develop` de los repositorios durante el Sprint 4, según los commits listados en 5.2.4.4:
+
+| Integrante | Repositorio | Ramas trabajadas | Commits | Merges |
+|---|---|---|:---:|:---:|
+| Alvarez Falen, Esteban Valentino | edgewatch-platform | feature/nest-traceability-collections, feature/nest-spray-sessions-under-recuperations | 2 | 2 |
+| Alvarez Falen, Esteban Valentino | edgewatch-webapp | feature/nest-traceability-collections | 1 | 1 |
+| Catacora Tupa, Jhon Deyner | edgewatch-platform | feature/recuperations-by-organization | 1 | 1 |
+| Catacora Tupa, Jhon Deyner | edgewatch-webapp | feature/recuperations-by-organization, feature/retrieve-users-of-signed-in-organization, feature/nest-recipes-under-hvof-systems | 3 | 3 |
+
+Navarro Aldoradin, Carolina Celeste no registra commits en los repositorios de software durante el Sprint 4.
+
 
 ## 5.3. Validation Interviews.
 
