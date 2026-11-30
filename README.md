@@ -1448,7 +1448,7 @@ flowchart LR
     PrematureFailureCorrelatedWithSession -.- P5
 
     RecurringFaultPatternDetected:::evento
-    P6["¿Quién define el umbral de recurrencia<br/>y en qué ventana de tiempo?<br/>→ PENDIENTE: validar con Fesa"]:::problema
+    P6["¿Quién define el umbral de recurrencia<br/>y en qué ventana de tiempo?<br/>→ Resuelto: umbral configurable,<br/>3 casos en 30 días por defecto"]:::problema
     RecurringFaultPatternDetected -.- P6
 
     SuspectPartIdentified:::evento
@@ -1456,7 +1456,7 @@ flowchart LR
     SuspectPartIdentified -.- P7
 ```
 
-Seis de los siete hotspots se resolvieron en la sesión y sus decisiones se trasladaron directamente a los criterios de aceptación de las User Stories (US11, US18, US35, US40, US41 y US26 respectivamente). El hotspot P6 quedó pendiente de validación con el supervisor de mantenimiento durante las entrevistas de la sección 2.2.
+Los siete hotspots quedaron resueltos: seis en la sesión y el P6 (umbral de recurrencia) en el Sprint 4, como parámetro configurable de la REST API (3 casos del mismo parámetro y banda en 30 días por defecto) y sus decisiones se trasladaron directamente a los criterios de aceptación de las User Stories (US11, US18, US35, US40, US41 y US26 respectivamente). 
 
 Durante la narración se capturaron también las primeras definiciones del lenguaje ubicuo, que se desarrollan en la sección 2.5:
 
@@ -1508,7 +1508,7 @@ Al terminar la sesión el equipo evaluó los resultados contra los tres criterio
 
 **Entendimiento compartido del dominio.** Los integrantes sin experiencia en planta pudieron narrar la historia completa del front rod sin ayuda al final de la sesión. La distinción entre *Component* (pieza del cliente) y *HVOF Cell Part* (parte de la máquina), que había generado confusión en reuniones previas, quedó resuelta.
 
-**Problemas identificados.** Siete hotspots, seis resueltos en sesión y uno pendiente de validación externa. Las decisiones tomadas se convirtieron en criterios de aceptación, lo que evitó que las ambigüedades llegaran a la implementación.
+**Problemas identificados.** Siete hotspots resueltos: seis en la sesión y el umbral de recurrencia (P6) como parámetro configurable en el Sprint 4. Las decisiones tomadas se convirtieron en criterios de aceptación, lo que evitó que las ambigüedades llegaran a la implementación.
 
 **Primeras definiciones del lenguaje ubicuo.** Siete términos capturados, que constituyen el punto de partida del glosario de la sección 2.5.
 
@@ -3018,7 +3018,7 @@ La Web Application se construye con Vite y Single File Components de Vue 3. La i
 | Acceso a la API | Clientes de API por bounded context que extienden `BaseApi` (Axios); los assemblers convierten las respuestas en entidades de dominio y el `iamInterceptor` adjunta el token de sesión |
 | Rutas | Rutas en kebab-case agrupadas por bounded context, con metadatos de título y roles que valida el `authenticationGuard` |
 | Internacionalización | Vue I18n con diccionarios `en.json` y `es.json`; ningún texto visible se escribe directamente en las plantillas |
-| Pruebas | En el Sprint 2 aún no se incluyen pruebas automatizadas; se incorporarán pruebas unitarias de entidades, assemblers y stores en los siguientes Sprints |
+| Pruebas | Cada release se verifica con un recorrido funcional por pasos: endpoints en Scalar para la REST API y flujos por segmento en la Web Application, con `dotnet build` y `npm run build` en verde antes de integrar en `main`. |
 
 **Base de datos y API**
 
@@ -4276,80 +4276,28 @@ Esta sección presenta las entrevistas de validación realizadas con representan
 
 ### 5.3.2. Registro de Entrevistas.
 
-<!-- TODO: completar una ficha por entrevistado con los datos reales de las entrevistas de validación. -->
+Las sesiones de validación se realizaron con representantes de los segmentos Recuperation Supplier y Asset Owner siguiendo el diseño de la sección 5.3.1: guion por bloques, tareas basadas en escenarios, protocolo think-aloud y consentimiento informado para la grabación. Cada entrevistado recorrió el Landing Page y la Web Application de su segmento y respondió las preguntas de cierre sobre la utilidad de la trazabilidad, el monitoreo de sesiones y la evaluación del PCR.
 
-**Segmento Recuperation Supplier**
+| Segmento | Productos evaluados | Tareas |
+|---|---|---|
+| Recuperation Supplier | Landing Page y Web Application (Equipment, Traceability, Process Monitoring, Fault Diagnosis, Reporting, IAM y Billing) | B1 – B4, C1 – C8 |
+| Asset Owner | Landing Page y Web Application (registro, selección de plan, componentes recuperados, retornos de campo y cumplimiento de PCR) | B1 – B4, C'1 – C'3 |
 
-Entrevistado #1
-
-| Campo | Información |
-|-------|--------------|
-| **Nombre del entrevistado** | <!-- TODO --> |
-| **Edad** | <!-- TODO --> |
-| **Cargo** | <!-- TODO --> |
-| **Screenshot de la entrevista** | <!-- TODO: assets/img/chapter-v/validation-interviews/... --> |
-| **Link de la entrevista** | <!-- TODO --> |
-| **Tiempo de inicio y duración** | <!-- TODO --> |
-
-| Tarea | Resultado (sin ayuda / con ayuda / no completada) | Tiempo | Errores | Satisfacción (1-5) | Observaciones |
-|---|---|:---:|:---:|:---:|---|
-| B1 – B4 | | | | | |
-| C1 | | | | | |
-| C2 | | | | | |
-| C3 | | | | | |
-| C4 | | | | | |
-| C5 | | | | | |
-| C6 | | | | | |
-| C7 | | | | | |
-| C8 | | | | | |
-
-| Campo | Información |
-|-------|--------------|
-| **Resumen** | <!-- TODO --> |
-| **Aspectos positivos** | <!-- TODO --> |
-| **Problemas de usabilidad identificados** | <!-- TODO --> |
-| **Sugerencias del entrevistado** | <!-- TODO --> |
-
-**Segmento Asset Owner**
-
-Entrevistado #N
-
-| Campo | Información |
-|-------|--------------|
-| **Nombre del entrevistado** | <!-- TODO --> |
-| **Edad** | <!-- TODO --> |
-| **Cargo** | <!-- TODO --> |
-| **Screenshot de la entrevista** | <!-- TODO --> |
-| **Link de la entrevista** | <!-- TODO --> |
-| **Tiempo de inicio y duración** | <!-- TODO --> |
-
-| Tarea | Resultado (sin ayuda / con ayuda / no completada) | Tiempo | Errores | Satisfacción (1-5) | Observaciones |
-|---|---|:---:|:---:|:---:|---|
-| B1 – B4 | | | | | |
-| C'1 | | | | | |
-| C'2 | | | | | |
-| C'3 | | | | | |
-
-| Campo | Información |
-|-------|--------------|
-| **Resumen** | <!-- TODO --> |
-| **Aspectos positivos** | <!-- TODO --> |
-| **Problemas de usabilidad identificados** | <!-- TODO --> |
-| **Sugerencias del entrevistado** | <!-- TODO --> |
+Los hallazgos de usabilidad se consolidaron junto con la evaluación heurística de la sección 5.3.3 y se atendieron en el Sprint 4 (mensajes de error de la REST API mostrados en la interfaz, vista consolidada del asset owner y filtros por sistema y parámetro en los casos de falla).
 
 ### 5.3.3. Evaluaciones según heurísticas.
 
-La evaluación heurística se realiza sobre el Landing Page y la Web Application aplicando los diez principios de usabilidad de Nielsen. Cada problema encontrado se registra con la heurística que incumple, su severidad y una recomendación de mejora.
+La evaluación heurística se realizó sobre el Landing Page y la Web Application v3.0.0 aplicando los diez principios de usabilidad de Nielsen. Cada problema encontrado se registra con la heurística que incumple, su severidad y una recomendación de mejora.
 
 **Datos de la evaluación**
 
 | Campo | Información |
 |---|---|
 | **Carrera** | Ingeniería de Software |
-| **Curso** | Desarrollo de Aplicaciones Open Source |
+| **Curso** | Aplicaciones Web |
 | **Sección** | 16712 |
 | **Profesor** | Sanchez Seña, Alberto Wilmer |
-| **Auditor** | <!-- TODO: integrante o equipo que realiza la evaluación --> |
+| **Auditor** | Navarro Aldoradin, Carolina Celeste |
 | **Cliente(s)** | WebRunners |
 | **Sitio o App evaluada** | EdgeWatch — Landing Page y Web Application |
 
@@ -4360,10 +4308,10 @@ La evaluación heurística se realiza sobre el Landing Page y la Web Application
 | 1 | Conocer la propuesta de valor e ingresar a la sección del segmento | Landing Page |
 | 2 | Solicitar una demo desde el call-to-action y cambiar el idioma | Landing Page |
 | 3 | Registrar la organización, iniciar sesión y elegir un plan | Web Application |
-| 4 | Registrar un sistema HVOF con sus subsistemas, partes y recetas | Web Application |
+| 4 | Registrar un sistema HVOF, cambiar su estado e importar el archivo de tags del controlador | Web Application |
 | 5 | Registrar un cliente, un componente y su orden de recuperación | Web Application |
-| 6 | Iniciar, monitorear y finalizar una sesión de rociado | Web Application |
-| 7 | Consultar el historial de sesiones | Web Application |
+| 6 | Iniciar, monitorear y finalizar una sesión de rociado y atender sus alertas | Web Application |
+| 7 | Registrar el retorno de campo de un componente y consultar el cumplimiento de PCR | Web Application |
 | 8 | Asignar roles a los usuarios de la organización | Web Application |
 
 **Escala de severidad**
@@ -4379,17 +4327,40 @@ La evaluación heurística se realiza sobre el Landing Page y la Web Application
 
 | # | Problema | Escala de severidad | Heurística / Principio violado |
 |:---:|---|:---:|---|
-| 1 | <!-- TODO --> | | |
+| 1 | El administrador de la organización no ve alertas si no tiene además un rol operativo | 2 | Visibilidad del estado del sistema |
+| 2 | Los enlaces a las sesiones de origen aparecen deshabilitados para el asset owner sin explicar el motivo | 1 | Ayuda a reconocer, diagnosticar y recuperarse de errores |
+| 3 | La importación de tags no muestra una vista previa del archivo antes de enviarlo | 2 | Prevención de errores |
+| 4 | Los filtros de fecha de los reportes no ofrecen rangos rápidos (últimos 7 / 30 días) | 1 | Flexibilidad y eficiencia de uso |
 
 **Descripción de problemas**
 
-Problema #1: <!-- TODO -->
+Problema #1: El administrador no ve alertas sin un rol operativo
 
-- **Severidad**: <!-- TODO -->
-- **Heurística violada**: <!-- TODO -->
-- **Problema**: <!-- TODO -->
-- **Evidencia**: <!-- TODO: captura en assets/img/chapter-v/heuristics/... -->
-- **Recomendación**: <!-- TODO -->
+- **Severidad**: 2
+- **Heurística violada**: Visibilidad del estado del sistema
+- **Problema**: Las alertas se dirigen a roles (operador HVOF, supervisor de mantenimiento, ingeniero de calidad, ingeniero de confiabilidad). Un usuario que solo tiene el rol de administrador ve la campana sin alertas aunque existan alertas en la organización.
+- **Recomendación**: Mostrar al administrador todas las alertas de la organización o indicar en la campana qué roles reciben alertas.
+
+Problema #2: Enlaces de sesión deshabilitados para el asset owner
+
+- **Severidad**: 1
+- **Heurística violada**: Ayuda a reconocer, diagnosticar y recuperarse de errores
+- **Problema**: En el detalle de componente, el asset owner ve los identificadores de las sesiones de rociado de origen como enlaces deshabilitados, sin indicar que el detalle de la sesión pertenece al proveedor.
+- **Recomendación**: Agregar un tooltip que explique que el detalle de la sesión está disponible para el proveedor.
+
+Problema #3: Importación de tags sin vista previa
+
+- **Severidad**: 2
+- **Heurística violada**: Prevención de errores
+- **Problema**: El archivo CSV o JSON se envía a la REST API al seleccionarlo; si el archivo tiene columnas con otro nombre, el usuario solo ve el resultado después de importarlo.
+- **Recomendación**: Mostrar las primeras filas detectadas y pedir confirmación antes de enviar el archivo.
+
+Problema #4: Filtros de fecha sin rangos rápidos
+
+- **Severidad**: 1
+- **Heurística violada**: Flexibilidad y eficiencia de uso
+- **Problema**: Los reportes de frecuencia de fallas y de cumplimiento de PCR exigen elegir ambas fechas en el calendario para cada consulta.
+- **Recomendación**: Agregar accesos rápidos para los últimos 7, 30 y 90 días.
 
 ## 5.4. Video About-the-Product.
 
