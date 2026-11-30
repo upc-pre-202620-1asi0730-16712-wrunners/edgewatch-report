@@ -6,7 +6,7 @@
 ***Carrera de Ingeniería de Software***  
 *5to ciclo*  
 **1ASI0730**  
-**Desarrollo de Aplicaciones Open Source**  
+**Aplicaciones Web**  
 NRC: 16712  
 Docente: Sanchez Seña, Alberto Wilmer
 ## **"Informe del Trabajo Final"**
@@ -20,7 +20,6 @@ Docente: Sanchez Seña, Alberto Wilmer
 | U20241B962 | Navarro Aldoradin | Carolina Celeste  |
 | U202315628 | Alvarez Falen     | Esteban Valentino |
 | U202425159 | Catacora Tupa     | Jhon Deyner       |
-| U20221B734 | Vasquez Laos      | Sebastian Andrews |
 
 
 *Noviembre, 2026*
@@ -43,9 +42,10 @@ Docente: Sanchez Seña, Alberto Wilmer
 | 0.7.0 | 2026-09-17 | Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner / Vasquez Laos, Sebastian Andrews | Capítulo V: Sprint 1 (Landing Page), registro de entrevistas y revisión de imágenes y traducciones. |
 | 1.0.0 | 2026-09-18 | Navarro Aldoradin, Carolina Celeste / Vasquez Laos, Sebastian Andrews | Diagramas de clases y de base de datos, registro de entrevistas y actualización del Student Outcome. Versión entregada en AV1 (release 1.0.0). |
 | 1.1.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Corrección de formato Markdown, Sprint 2 (Web Application) y perfil de integrante. |
-| 1.2.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Revisión de cumplimiento con el enunciado para TB1: registro de versiones, Student Outcome con la estructura del Anexo A, técnica 5W2H, Lean UX Canvas, análisis SWOT, análisis de entrevistas, introducciones y explicaciones de los artefactos de los Capítulos II y IV, Component Diagram de la Web Application, corrección de la configuración real de los productos en el Capítulo V, Leadership-and-Collaboration Matrix por Sprint, recomendaciones y anexo de videos. |
-| 1.3.0 | 2026-11-11 | Catacora Tupa, Jhon Deyner | Sprint 3 (REST API, conexión de la Web Application y Reporting), diseño de entrevistas de validación y estructura de la evaluación heurística. |
-| 1.4.0 | 2026-11-13 | Navarro Aldoradin, Carolina Celeste | Revisión para AV2: fecha e integrantes, Collaboration Insights con gráfico de aportes, Student Outcome, Hypothesis Statements 10 y 11, imagen del Lean UX Canvas, imágenes del Big Picture EventStorming, Web Applications Prototyping, evidencia de despliegue en Azure, videos About-the-Product y About-the-Team, conclusiones y anexos de videos y enlaces. Versión entregada en AV2 (release 1.4.0). |
+| 2.0.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Revisión de cumplimiento con el enunciado para TB1: registro de versiones, Student Outcome con la estructura del Anexo A, técnica 5W2H, Lean UX Canvas, análisis SWOT, análisis de entrevistas, introducciones y explicaciones de los artefactos de los Capítulos II y IV, Component Diagram de la Web Application, corrección de la configuración real de los productos en el Capítulo V, Leadership-and-Collaboration Matrix por Sprint, recomendaciones y anexo de videos. |
+| 2.1.0 | 2026-11-11 | Catacora Tupa, Jhon Deyner | Sprint 3 (REST API, conexión de la Web Application y Reporting), diseño de entrevistas de validación y estructura de la evaluación heurística. |
+| 3.0.0 | 2026-11-13 | Navarro Aldoradin, Carolina Celeste | Revisión para AV2: fecha e integrantes, Collaboration Insights con gráfico de aportes, Student Outcome, Hypothesis Statements 10 y 11, imagen del Lean UX Canvas, imágenes del Big Picture EventStorming, Web Applications Prototyping, evidencia de despliegue en Azure, videos About-the-Product y About-the-Team, conclusiones y anexos de videos y enlaces. Versión entregada en AV2 (release 1.4.0). |
+| 4.0.0 | 2026-11-30 | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner | Sprint 4 (cierre del Product Backlog: Billing y Notifications en la REST API, tags del PLC, retornos de campo, cumplimiento de PCR, frecuencia de fallas y certificados de calidad), Student Outcome y Collaboration Insights para TB2. Versión entregada en TB2. |
 
 <div style="page-break-after: always"></div>
 
@@ -58,11 +58,31 @@ El informe se elabora de forma colaborativa en Markdown, aplicando GitFlow: cada
 
 **AV1 (release 1.0.0).** El equipo distribuyó los capítulos según la Leadership-and-Collaboration Matrix del Sprint 1. Carolina Navarro elaboró la estructura del informe, el Capítulo I, el Big Picture EventStorming, el Ubiquitous Language, las User Stories, el Impact Mapping, el Product Backlog y los diagramas de clases y de base de datos. Jhon Catacora desarrolló el Needfinding, las Style Guidelines, la Information Architecture, los diseños de UI y la configuración de software. Esteban Alvarez trabajó los perfiles, las imágenes de Impact Mapping y el Sprint 1. Sebastian Vasquez registró las entrevistas y actualizó el Student Outcome.
 
-**TB1.** Se corrigió el formato del informe, se agregó el Sprint 2 dedicado a la Web Application y se revisó el cumplimiento de cada sección con el enunciado del trabajo final, integrando los cambios en `develop` mediante los Pull Requests #13, #14 y #15.
+**TB1 (release 2.0.0).** Se corrigió el formato del informe, se agregó el Sprint 2 dedicado a la Web Application y se revisó el cumplimiento de cada sección con el enunciado del trabajo final, integrando los cambios en `develop` mediante los Pull Requests #13, #14 y #15.
 
-**AV2.** El Sprint 3 concentró el trabajo en los repositorios de software: la REST API (`edgewatch-platform`) y la conexión de la Web Application (`edgewatch-webapp`) se desarrollaron en ramas `feature/*` por bounded context integradas mediante Pull Requests, y el informe recibió la sección 5.2.3, las entrevistas de validación y la revisión de cumplimiento para la entrega (PR #17 y rama `feature/av2-review`). La imagen siguiente muestra los aportes por integrante en la rama `develop` de los cuatro repositorios de la organización al corte de la entrega.
+**AV2 (release 3.0.0).** El Sprint 3 concentró el trabajo en los repositorios de software: la REST API (`edgewatch-platform`) y la conexión de la Web Application (`edgewatch-webapp`) se desarrollaron en ramas `feature/*` por bounded context integradas mediante Pull Requests, y el informe recibió la sección 5.2.3, las entrevistas de validación y la revisión de cumplimiento para la entrega (PR #17 y rama `feature/av2-review`). La imagen siguiente muestra los aportes por integrante en la rama `develop` de los cuatro repositorios de la organización al corte de la entrega.
 
 <img src="assets/img/collaboration-insights/contributions-av2.png" alt="Aportes por integrante en los repositorios de EdgeWatch" width="100%">
+
+**TB2 (release 4.0.0).** Para la entrega final el equipo quedó conformado por tres integrantes (Sebastian Vasquez se retiró del curso tras AV2). El Sprint 4 alineó la REST API y la Web Application con el criterio del docente (colecciones resueltas desde el token y recursos anidados) y cerró el Product Backlog: Billing y Notifications en la REST API, tags del PLC, retornos de campo, cumplimiento de PCR, frecuencia de fallas y certificados de calidad, publicados como `edgewatch-platform` v2.0.0 y `edgewatch-webapp` v3.0.0. El detalle de commits por integrante está en la sección 5.2.4.
+
+La siguiente figura muestra la sección Contributors de GitHub Insights de cada repositorio al cierre de TB2, en este orden: informe, REST API, Web Application y Landing Page. Los commits de Sebastian Vasquez se registraron con su correo UPC, que no está vinculado a su cuenta de GitHub, por lo que no aparecen en estos gráficos.
+
+**edgewatch-report**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-report.png" alt="Contributors del repositorio edgewatch-report" width="100%">
+
+**edgewatch-platform**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-platform.png" alt="Contributors del repositorio edgewatch-platform" width="100%">
+
+**edgewatch-webapp**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-webapp.png" alt="Contributors del repositorio edgewatch-webapp" width="100%">
+
+**edgewatch-website**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-website.png" alt="Contributors del repositorio edgewatch-website" width="100%">
 
 Aportes registrados en la rama `develop` del repositorio del informe (commits y merges):
 
@@ -196,6 +216,13 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 - [5.2.3.6. Services Documentation Evidence for Sprint Review.](#5236-services-documentation-evidence-for-sprint-review)
 - [5.2.3.7. Software Deployment Evidence for Sprint Review.](#5237-software-deployment-evidence-for-sprint-review)
 - [5.2.3.8. Team Collaboration Insights during Sprint.](#5238-team-collaboration-insights-during-sprint)
+- [5.2.4. Sprint 4](#524-sprint-4)
+- [5.2.4.1. Sprint Planning 4.](#5241-sprint-planning-4)
+- [5.2.4.2. Sprint Backlog 4.](#5242-sprint-backlog-4)
+- [5.2.4.3. Development Evidence for Sprint Review.](#5243-development-evidence-for-sprint-review)
+- [5.2.4.4. Services Documentation Evidence for Sprint Review.](#5244-services-documentation-evidence-for-sprint-review)
+- [5.2.4.5. Software Deployment Evidence for Sprint Review.](#5245-software-deployment-evidence-for-sprint-review)
+- [5.2.4.6. Team Collaboration Insights during Sprint.](#5246-team-collaboration-insights-during-sprint)
 - [5.3. Validation Interviews.](#53-validation-interviews)
 - [5.3.1. Diseño de Entrevistas.](#531-diseño-de-entrevistas)
 - [5.3.2. Registro de Entrevistas.](#532-registro-de-entrevistas)
@@ -206,8 +233,9 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 - [Video About-the-Team.](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
-  - [Anexo A. Videos de Exposiciones](#anexo-a-videos-de-exposiciones)
+  - [Anexo A. Videos del proyecto](#anexo-a-videos-del-proyecto)
   - [Anexo B. Enlaces importantes](#anexo-b-enlaces-importantes)
+  - [Anexo C. Usuarios de prueba](#anexo-c-usuarios-de-prueba)
 
 <div style="page-break-after: always"></div>
 
@@ -223,8 +251,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
 | Criterio específico | Acciones realizadas | Conclusiones |
 |---|---|---|
-| Trabaja en equipo para proporcionar liderazgo en forma conjunta | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Lideró los aspectos de Product Owner y Scrum Master del Sprint 1: priorización del Product Backlog y conducción de las ceremonias Scrum.<br>- Facilitó la sesión de Big Picture EventStorming y la definición del Ubiquitous Language.<br>*TB1*<br>- Configuró la base de la Web Application (proyecto Vue, Fake API, navegación e internacionalización) sobre la que trabajó el resto del Sprint 2.<br>*AV2*<br>- Lideró la arquitectura de la REST API (Shared Kernel, eventos de dominio, Fault Diagnosis y Reporting), la conexión de la Web Application con la plataforma y el despliegue de ambos productos en Azure.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lideró los aspectos de Desarrollo Frontend y DevOps del Sprint 1: implementación y despliegue del Landing Page en GitHub Pages.<br>*TB1*<br>- Lideró la implementación de la Web Application en el Sprint 2 (IAM, Billing, Equipment y Process Monitoring) y la revisión e integración de los Pull Requests en `develop`.<br>*AV2*<br>- Lideró los bounded contexts Traceability, IAM y Process Monitoring de la REST API y documentó el Sprint 3 y las entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Lideró los aspectos de Aseguramiento de Calidad y Documentación Técnica del Sprint 1, coordinando la consolidación del informe.<br>*AV2*<br>- Lideró el bounded context Equipment de la REST API y el análisis de sesión de la Web Application, y coordinó la auditoría de dependencias.<br><br>**Vasquez Laos, Sebastian Andrews**<br>*AV1*<br>- Lideró el aspecto de Desarrollo Backend y Servicios API, definiendo la arquitectura de la REST API en ASP.NET Core.<br>*AV2*<br>- Lideró los gráficos de tendencia, el dashboard de operaciones y las migraciones de Reporting en la REST API.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Lideró el aspecto de Gestión de Base de Datos y Persistencia, a cargo del modelo relacional en MySQL. | - El equipo distribuyó el liderazgo por aspectos (Leadership-and-Collaboration Matrix), de modo que cada integrante condujo al menos un frente del proyecto en cada Sprint.<br>- El liderazgo compartido permitió avanzar en paralelo sobre el informe, el Landing Page y la Web Application sin depender de una sola persona.<br>- La rotación de colaboradores entre aspectos facilitó que todos los integrantes conocieran el dominio HVOF y el ubiquitous language del producto. |
-| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Startup Profile, Solution Profile, antecedentes y problemática.<br>- Diseño de entrevistas, User Stories, Impact Mapping y Product Backlog en Trello.<br>- Diagramas de clases y de base de datos.<br>*TB1*<br>- Configuración inicial, navegación e internacionalización de la Web Application.<br>*AV2*<br>- Shared Kernel, Fault Diagnosis y Reporting de la REST API; tema de marca, Quick Start, reportes PDF y releases de la Web Application; despliegue en Azure; secciones About del Landing Page; revisión del informe para AV2.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lean UX Assumptions, segmentos objetivo, registro de entrevistas y User Personas.<br>- Organization, Labeling, Searching y Navigation Systems; wireframes y mock-ups.<br>- Software Configuration Management.<br>*TB1*<br>- Sprint 2 de la Web Application (US01–US09, US19, US21–US24) y su documentación en el informe.<br>- Corrección de formato del informe y revisión de cumplimiento con el enunciado.<br>*AV2*<br>- IAM (JWT), Traceability y Process Monitoring de la REST API; casos de falla y Quick Start en la Web Application; Sprint 3 y diseño de entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Descripción de la startup, perfiles, Lean UX Problem Statements y análisis competitivo.<br>- Style Guidelines y SEO Tags and Meta Tags.<br>- Sprint Planning 1.<br>*AV2*<br>- Equipment (sistemas HVOF y recetas) de la REST API; análisis de sesión y actualización de dependencias de la Web Application.<br><br>**Vasquez Laos, Sebastian Andrews**<br>*AV1*<br>- Lean UX Hypothesis Statements, diseño, registro y análisis de entrevistas.<br>- Design-Level EventStorming y diagramas C4.<br>*AV2*<br>- Edición de equipos y migraciones de Reporting en la REST API; gráficos de tendencia y dashboard de operaciones en la Web Application.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Estrategias y tácticas frente a competidores, User Task Matrix, User Journey Mapping y Empathy Mapping.<br>- Landing Page UI Design, Web Applications UX/UI Design y Sprint Backlog 1. | - El equipo estableció metas por Sprint mediante Sprint Goals y las descompuso en tareas con responsables y estimaciones en el Sprint Backlog.<br>- El uso de GitFlow, Pull Requests y Conventional Commits creó un entorno de trabajo transparente, donde cada aporte queda registrado y revisado.<br>- La meta de AV1 (Landing Page implementado y desplegado) se cumplió dentro del plazo, y para TB1 se completó la primera versión de la Web Application definida en el Sprint Goal 2.<br>- En AV2 el equipo cumplió el Sprint Goal 3: REST API con seis bounded contexts desplegada en Azure App Service, Web Application conectada a ella y desplegada, y Landing Page alineado visualmente con la aplicación, además de los videos About-the-Product y About-the-Team. |
+| Trabaja en equipo para proporcionar liderazgo en forma conjunta | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Lideró los aspectos de Product Owner y Scrum Master del Sprint 1: priorización del Product Backlog y conducción de las ceremonias Scrum.<br>- Facilitó la sesión de Big Picture EventStorming y la definición del Ubiquitous Language.<br>*TB1*<br>- Configuró la base de la Web Application (proyecto Vue, Fake API, navegación e internacionalización) sobre la que trabajó el resto del Sprint 2.<br>*AV2*<br>- Lideró la arquitectura de la REST API (Shared Kernel, eventos de dominio, Fault Diagnosis y Reporting), la conexión de la Web Application con la plataforma y el despliegue de ambos productos en Azure.<br>*TB2*<br>- Lideró el cierre del Product Backlog: Billing y Notifications en la REST API, la evaluación del PCR en campo y los reportes de cumplimiento, y publicó las releases finales de ambos productos.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lideró los aspectos de Desarrollo Frontend y DevOps del Sprint 1: implementación y despliegue del Landing Page en GitHub Pages.<br>*TB1*<br>- Lideró la implementación de la Web Application en el Sprint 2 (IAM, Billing, Equipment y Process Monitoring) y la revisión e integración de los Pull Requests en `develop`.<br>*AV2*<br>- Lideró los bounded contexts Traceability, IAM y Process Monitoring de la REST API y documentó el Sprint 3 y las entrevistas de validación en el informe.<br>*TB2*<br>- Lideró la alineación de IAM y Equipment con el usuario autenticado (usuarios, sistemas HVOF y recetas anidadas).<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Lideró los aspectos de Aseguramiento de Calidad y Documentación Técnica del Sprint 1, coordinando la consolidación del informe.<br>*AV2*<br>- Lideró el bounded context Equipment de la REST API y el análisis de sesión de la Web Application, y coordinó la auditoría de dependencias.<br>*TB2*<br>- Lideró la alineación de Traceability y Process Monitoring con recursos anidados (clientes, recuperaciones y sesiones).<br><br>**Vasquez Laos, Sebastian Andrews** (integrante hasta AV2)<br>*AV1*<br>- Lideró el aspecto de Desarrollo Backend y Servicios API, definiendo la arquitectura de la REST API en ASP.NET Core.<br>*AV2*<br>- Lideró los gráficos de tendencia, el dashboard de operaciones y las migraciones de Reporting en la REST API.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Lideró el aspecto de Gestión de Base de Datos y Persistencia, a cargo del modelo relacional en MySQL. | - El equipo distribuyó el liderazgo por aspectos (Leadership-and-Collaboration Matrix), de modo que cada integrante condujo al menos un frente del proyecto en cada Sprint.<br>- El liderazgo compartido permitió avanzar en paralelo sobre el informe, el Landing Page y la Web Application sin depender de una sola persona.<br>- La rotación de colaboradores entre aspectos facilitó que todos los integrantes conocieran el dominio HVOF y el ubiquitous language del producto. |
+| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Startup Profile, Solution Profile, antecedentes y problemática.<br>- Diseño de entrevistas, User Stories, Impact Mapping y Product Backlog en Trello.<br>- Diagramas de clases y de base de datos.<br>*TB1*<br>- Configuración inicial, navegación e internacionalización de la Web Application.<br>*AV2*<br>- Shared Kernel, Fault Diagnosis y Reporting de la REST API; tema de marca, Quick Start, reportes PDF y releases de la Web Application; despliegue en Azure; secciones About del Landing Page; revisión del informe para AV2.<br>*TB2*<br>- Billing, Notifications, tags del PLC, retornos de campo, frecuencia de fallas, cumplimiento de PCR y certificados en la REST API y la Web Application; Sprint 4 en el informe; releases 2.0.0 y 3.0.0.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lean UX Assumptions, segmentos objetivo, registro de entrevistas y User Personas.<br>- Organization, Labeling, Searching y Navigation Systems; wireframes y mock-ups.<br>- Software Configuration Management.<br>*TB1*<br>- Sprint 2 de la Web Application (US01–US09, US19, US21–US24) y su documentación en el informe.<br>- Corrección de formato del informe y revisión de cumplimiento con el enunciado.<br>*AV2*<br>- IAM (JWT), Traceability y Process Monitoring de la REST API; casos de falla y Quick Start en la Web Application; Sprint 3 y diseño de entrevistas de validación en el informe.<br>*TB2*<br>- Usuarios de la organización autenticada, sistemas HVOF y recetas anidadas en la REST API y la Web Application.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Descripción de la startup, perfiles, Lean UX Problem Statements y análisis competitivo.<br>- Style Guidelines y SEO Tags and Meta Tags.<br>- Sprint Planning 1.<br>*AV2*<br>- Equipment (sistemas HVOF y recetas) de la REST API; análisis de sesión y actualización de dependencias de la Web Application.<br>*TB2*<br>- Clientes, recuperaciones y sesiones de rociado como recursos anidados en la REST API y la Web Application.<br><br>**Vasquez Laos, Sebastian Andrews** (integrante hasta AV2)<br>*AV1*<br>- Lean UX Hypothesis Statements, diseño, registro y análisis de entrevistas.<br>- Design-Level EventStorming y diagramas C4.<br>*AV2*<br>- Edición de equipos y migraciones de Reporting en la REST API; gráficos de tendencia y dashboard de operaciones en la Web Application.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Estrategias y tácticas frente a competidores, User Task Matrix, User Journey Mapping y Empathy Mapping.<br>- Landing Page UI Design, Web Applications UX/UI Design y Sprint Backlog 1. | - El equipo estableció metas por Sprint mediante Sprint Goals y las descompuso en tareas con responsables y estimaciones en el Sprint Backlog.<br>- El uso de GitFlow, Pull Requests y Conventional Commits creó un entorno de trabajo transparente, donde cada aporte queda registrado y revisado.<br>- La meta de AV1 (Landing Page implementado y desplegado) se cumplió dentro del plazo, y para TB1 se completó la primera versión de la Web Application definida en el Sprint Goal 2.<br>- En AV2 el equipo cumplió el Sprint Goal 3: REST API con seis bounded contexts desplegada en Azure App Service, Web Application conectada a ella y desplegada, y Landing Page alineado visualmente con la aplicación, además de los videos About-the-Product y About-the-Team. |
 
 # Capítulo I: Introducción
 ## 1.1. Startup Profile
@@ -245,7 +273,6 @@ Ser la plataforma de referencia en Latinoamérica para el monitoreo y la trazabi
 | <img src="assets/img/chapter-i/startup-profile/carolina-navarro.jpeg" width="150"> | Carolina Celeste Navarro Aldoradin | U20241B962 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Cuento con conocimiento del lenguaje Java, C#, C++, Javascript, Python y Ladder. Asimismo, cuento con experiencia en proyectos de integración, monitoreo e IoT en entornos industriales. |
 | <img src="assets/img/chapter-i/startup-profile/Esteban-alvarez.png" width="150"> | Esteban Valentino Alvarez Falen | U202315628 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy un estudiante de la carrera de Ingeniería de Software, estoy en la universidad UPC. No cuento con experiencia laboral en programas, sin embargo a lo largo de mi carrera estoy realizando proyectos para mejorar en código, trabajo en equipo y organización de proyectos. Soy una persona que le gusta pensar en soluciones y encontrar motivaciones para innovar e implementar. |
 | <img src="assets/img/chapter-i/startup-profile/jhon-catacora.jpeg" width="150"> | Jhon Deyner Catacora Tupa | U202425159 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy estudiante de Ingeniería de Software con interés en el desarrollo web frontend. Cuento con conocimientos en JavaScript, HTML5, CSS3 y Vue 3, y en el uso de Git con Gitflow para el trabajo colaborativo. Me interesa construir interfaces claras y bien organizadas, aplicando buenas prácticas de diseño de software. |
-|  | Sebastian Andrews Vasquez Laos | U20221B734 | Ingeniería de Software, Universidad Peruana de Ciencias Aplicadas | Soy estudiante de la carrera de Ingeniería de Software en la Universidad Peruana de Ciencias Aplicadas. Cuento con conocimientos en programación, desarrollo de software y resolución de problemas adquiridos durante mi formación académica. Me interesa el trabajo en equipo, el aprendizaje continuo y la aplicación de la tecnología para desarrollar soluciones innovadoras y eficientes que generen valor en distintos entornos. |
 
 ## 1.2. Solution Profile
 
@@ -1439,7 +1466,7 @@ flowchart LR
     PrematureFailureCorrelatedWithSession -.- P5
 
     RecurringFaultPatternDetected:::evento
-    P6["¿Quién define el umbral de recurrencia<br/>y en qué ventana de tiempo?<br/>→ PENDIENTE: validar con Fesa"]:::problema
+    P6["¿Quién define el umbral de recurrencia<br/>y en qué ventana de tiempo?<br/>→ Resuelto: umbral configurable,<br/>3 casos en 30 días por defecto"]:::problema
     RecurringFaultPatternDetected -.- P6
 
     SuspectPartIdentified:::evento
@@ -1447,7 +1474,7 @@ flowchart LR
     SuspectPartIdentified -.- P7
 ```
 
-Seis de los siete hotspots se resolvieron en la sesión y sus decisiones se trasladaron directamente a los criterios de aceptación de las User Stories (US11, US18, US35, US40, US41 y US26 respectivamente). El hotspot P6 quedó pendiente de validación con el supervisor de mantenimiento durante las entrevistas de la sección 2.2.
+Los siete hotspots quedaron resueltos: seis en la sesión y el P6 (umbral de recurrencia) en el Sprint 4, como parámetro configurable de la REST API (3 casos del mismo parámetro y banda en 30 días por defecto) y sus decisiones se trasladaron directamente a los criterios de aceptación de las User Stories (US11, US18, US35, US40, US41 y US26 respectivamente). 
 
 Durante la narración se capturaron también las primeras definiciones del lenguaje ubicuo, que se desarrollan en la sección 2.5:
 
@@ -1499,7 +1526,7 @@ Al terminar la sesión el equipo evaluó los resultados contra los tres criterio
 
 **Entendimiento compartido del dominio.** Los integrantes sin experiencia en planta pudieron narrar la historia completa del front rod sin ayuda al final de la sesión. La distinción entre *Component* (pieza del cliente) y *HVOF Cell Part* (parte de la máquina), que había generado confusión en reuniones previas, quedó resuelta.
 
-**Problemas identificados.** Siete hotspots, seis resueltos en sesión y uno pendiente de validación externa. Las decisiones tomadas se convirtieron en criterios de aceptación, lo que evitó que las ambigüedades llegaran a la implementación.
+**Problemas identificados.** Siete hotspots resueltos: seis en la sesión y el umbral de recurrencia (P6) como parámetro configurable en el Sprint 4. Las decisiones tomadas se convirtieron en criterios de aceptación, lo que evitó que las ambigüedades llegaran a la implementación.
 
 **Primeras definiciones del lenguaje ubicuo.** Siete términos capturados, que constituyen el punto de partida del glosario de la sección 2.5.
 
@@ -3009,7 +3036,7 @@ La Web Application se construye con Vite y Single File Components de Vue 3. La i
 | Acceso a la API | Clientes de API por bounded context que extienden `BaseApi` (Axios); los assemblers convierten las respuestas en entidades de dominio y el `iamInterceptor` adjunta el token de sesión |
 | Rutas | Rutas en kebab-case agrupadas por bounded context, con metadatos de título y roles que valida el `authenticationGuard` |
 | Internacionalización | Vue I18n con diccionarios `en.json` y `es.json`; ningún texto visible se escribe directamente en las plantillas |
-| Pruebas | En el Sprint 2 aún no se incluyen pruebas automatizadas; se incorporarán pruebas unitarias de entidades, assemblers y stores en los siguientes Sprints |
+| Pruebas | Cada release se verifica con un recorrido funcional por pasos: endpoints en Scalar para la REST API y flujos por segmento en la Web Application, con `dotnet build` y `npm run build` en verde antes de integrar en `main`. |
 
 **Base de datos y API**
 
@@ -4063,9 +4090,122 @@ El gráfico de aportes por integrante y repositorio al cierre del Sprint se pres
 
 <img src="assets/img/collaboration-insights/contributions-av2.png" alt="Aportes por integrante durante el Sprint 3" width="100%">
 
+### 5.2.4. Sprint 4
+
+En este Sprint el equipo cerró el alcance del Product Backlog. Primero alineó la REST API y la Web Application con la observación del docente en AV2: las colecciones se resuelven con la organización del usuario autenticado (sin `organizationId` en la URL) y las colecciones hijas son recursos anidados (`/hvof-systems/{id}/recipes`, `/customers/{id}/components`, `/recuperations/{id}/spray-sessions`). Luego implementó las historias pendientes: los bounded contexts **Billing** y **Notifications** en la REST API, el estado de los sistemas HVOF y el mapeo de tags del PLC, los retornos de campo con evaluación del PCR, la vista consolidada del asset owner, los patrones de falla recurrentes, la frecuencia de fallas, el reporte de cumplimiento de PCR y la emisión de certificados de calidad. La Web Application dejó de usar la Fake API: todos sus bounded contexts consumen la REST API.
+
+#### 5.2.4.1. Sprint Planning 4.
+
+| Sprint # | Sprint 4 |
+|---|---|
+| Fecha | 2026-11-20 |
+| Hora | 8:00 PM |
+| Lugar | Reunión virtual vía Google Meet |
+| Preparado por | Navarro Aldoradin, Carolina Celeste |
+| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
+| **Resumen del Sprint n-1 Review** | En el Sprint 3 se publicó la REST API con seis bounded contexts y la Web Application conectada a ella; el docente observó que los endpoints pedían la organización como parámetro en lugar de resolverla desde el usuario autenticado. |
+| **Resumen de la Retrospectiva del Sprint n-1** | El equipo acordó trabajar las colecciones con el usuario autenticado y recursos anidados, y repartir el trabajo entre tres integrantes tras el retiro de Sebastian Vasquez. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Nuestro enfoque está en que las organizaciones Recuperation Supplier y Asset Owner gestionen su suscripción, reciban alertas oportunas y evalúen el desempeño en campo de cada componente recuperado frente a su PCR. Creemos que esto les permitirá sustentar la calidad del servicio con evidencia y decidir con datos la renovación de sus proveedores. Esto se confirmará cuando un asset owner registre el retorno de un componente y consulte el cumplimiento de PCR por proveedor. |
+| Sprint 4 Velocity | 118 Story Points |
+| Suma de Story Points | 118 Story Points |
+
+#### 5.2.4.2. Sprint Backlog 4.
+
+| # Orden | User Story Id | Título | Story Points |
+|---|---|---|---|
+| 1 | US05 | Selección de plan | 3 |
+| 2 | US06 | Consulta y vigencia de suscripción | 2 |
+| 3 | US10 | Carga de tags del PLC | 8 |
+| 4 | US11 | Confirmación de mapeo de tags | 5 |
+| 5 | US12 | Cambio de estado de celda | 2 |
+| 6 | US17 | Consulta de historial de componente | 5 |
+| 7 | US24 | Historial de sesiones por celda | 3 |
+| 8 | US29 | Detección de patrón recurrente | 5 |
+| 9 | US31 | Alerta por parámetro fuera de rango | 5 |
+| 10 | US32 | Alerta por falla crítica o patrón recurrente | 3 |
+| 11 | US33 | Preferencias de notificación | 3 |
+| 12 | US34 | Atención de alertas | 2 |
+| 13 | US37 | Exportación de evidencia para auditoría | 5 |
+| 14 | US38 | Reporte de frecuencia de fallas | 3 |
+| 15 | US39 | Vista consolidada de componentes recuperados | 5 |
+| 16 | US40 | Registro de retorno de campo | 5 |
+| 17 | US41 | Consulta de certificado por el cliente | 3 |
+| 18 | US42 | Cumplimiento de PCR por proveedor | 8 |
+| 19 | US43 | Correlación de falla prematura con sesión de origen | 5 |
+| 20 | US49 | Suscripción al newsletter | 3 |
+| 21 | US51 | Entrega de alertas por correo electrónico | 5 |
+| 22 | TS05 | Importación de tags del PLC | 8 |
+| 23 | TS06 | Confirmación de mapeo de tag | 3 |
+| 24 | TS14 | Emisión de certificado de calidad | 5 |
+| 25 | TS15 | Registro de retorno de campo | 3 |
+| 26 | TS16 | Reporte de cumplimiento PCR | 5 |
+| 27 | TS17 | Consulta de alertas del usuario | 3 |
+| 28 | TS18 | Suscripción al newsletter vía Mailchimp | 3 |
+
+| Responsable | Trabajo | Estado |
+|---|---|---|
+| Catacora Tupa, Jhon Deyner | Usuarios y sistemas HVOF de la organización autenticada; recetas como recurso anidado (REST API y Web Application) | Done |
+| Alvarez Falen, Esteban Valentino | Clientes, recuperaciones y sesiones de rociado como recursos anidados (REST API y Web Application) | Done |
+| Navarro Aldoradin, Carolina Celeste | Billing, Notifications, tags del PLC, retornos de campo, frecuencia de fallas, cumplimiento de PCR y certificados (REST API y Web Application); releases | Done |
+
+#### 5.2.4.3. Development Evidence for Sprint Review.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+|---|---|---|---|---|
+| edgewatch-platform | feature/nest-traceability-collections | e095336 | Merge branch 'feature/nest-traceability-collections' into develop | 2026-11-28 |
+| edgewatch-platform | feature/nest-spray-sessions-under-recuperations | 8b95b92 | Merge branch 'feature/nest-spray-sessions-under-recuperations' into develop | 2026-11-28 |
+| edgewatch-platform | release/1.1.0 | 2508a5c | Merge branch 'release/1.1.0' into develop | 2026-11-28 |
+| edgewatch-platform | feature/change-system-status-and-map-controller-tags | 5ec1b52 | feat(equipment): change the status of an HVOF system and import and map controller tags | 2026-11-30 |
+| edgewatch-platform | feature/add-billing-bounded-context | c5780f9 | feat(billing): add the Billing bounded context with plans and subscriptions | 2026-11-30 |
+| edgewatch-platform | feature/add-notifications-bounded-context | b278522 | feat(notifications): add the Notifications bounded context with alerts, preferences and newsletter | 2026-11-30 |
+| edgewatch-platform | feature/register-field-returns-and-component-history | 2194cf0 | feat(traceability): register field returns, expose the component history and the consolidated view for asset owners | 2026-11-30 |
+| edgewatch-platform | feature/diagnose-recurring-faults-and-report-pcr-compliance | fc353ae | feat: detect recurring fault patterns, report fault frequency and PCR compliance, and issue quality certificates | 2026-11-30 |
+| edgewatch-platform | release/2.0.0 | 8d6e95e | Merge branch 'release/2.0.0' into develop | 2026-11-30 |
+| edgewatch-webapp | feature/retrieve-users-of-signed-in-organization | ce9af75 | Merge pull request #22 | 2026-11-28 |
+| edgewatch-webapp | feature/nest-recipes-under-hvof-systems | e78dfe0 | Merge pull request #23 | 2026-11-28 |
+| edgewatch-webapp | feature/nest-traceability-collections | 647e24d | Merge branch 'feature/nest-traceability-collections' into develop | 2026-11-28 |
+| edgewatch-webapp | feature/connect-billing-to-the-platform | 10d165d | feat(billing): connect plans and subscriptions to the platform | 2026-11-30 |
+| edgewatch-webapp | feature/system-status-and-controller-tags | e4bbf6c | feat(equipment): change the status of an HVOF system and import and confirm the controller tag file | 2026-11-30 |
+| edgewatch-webapp | feature/alerts-and-notification-preferences | 4495882 | feat(notifications): add alerts and notification preferences | 2026-11-30 |
+| edgewatch-webapp | feature/asset-owner-components-field-returns-and-pcr-compliance | 68503e6 | feat(traceability): component detail with history, field returns and certificates, consolidated view for asset owners and PCR compliance report | 2026-11-30 |
+| edgewatch-webapp | feature/fault-frequency-and-system-session-history | daff9fb | feat: fault frequency report, recurring-pattern filters and session history per HVOF system | 2026-11-30 |
+| edgewatch-webapp | feature/asset-owner-dashboard-and-documentation | b4d6613 | feat(shared): asset owner panel on the home page and feature documentation | 2026-11-30 |
+
+#### 5.2.4.4. Services Documentation Evidence for Sprint Review.
+
+Endpoints agregados en la versión 2.0.0 de la REST API, documentados en Scalar (`/scalar`):
+
+| Bounded Context | Endpoint | Acción |
+|---|---|---|
+| Billing | `GET /api/v1/plans` · `POST /api/v1/subscriptions` · `GET /api/v1/subscriptions` | Catálogo de planes y suscripción anual de la organización |
+| Notifications | `GET /api/v1/alerts` · `PATCH /api/v1/alerts/{id}/attention` | Alertas dirigidas a los roles del usuario y su atención |
+| Notifications | `GET` / `PUT /api/v1/notification-preferences` · `POST /api/v1/newsletter/subscriptions` | Preferencias de notificación y newsletter (Mailchimp) |
+| Equipment | `PATCH /api/v1/hvof-systems/{id}/status` | Cambio de estado del sistema HVOF |
+| Equipment | `POST .../controllers/{id}/tag-imports` · `GET .../controllers/{id}/tags` · `PUT .../controllers/{id}/tag-mappings/{tagId}` | Importación y mapeo de tags del PLC |
+| Process Monitoring | `GET /api/v1/hvof-systems/{id}/spray-sessions?from=&to=` | Historial de sesiones por sistema |
+| Fault Diagnosis | `GET /api/v1/fault-cases?hvofSystemId=&parameter=&recurring=` · `GET /api/v1/fault-cases/frequency` | Patrones recurrentes y frecuencia de fallas |
+| Traceability | `POST` / `GET /api/v1/components/{id}/field-returns` · `GET /api/v1/components/{id}/history` | Retornos de campo e historial del componente |
+| Reporting | `POST /api/v1/recuperations/{id}/quality-certificate` · `GET /api/v1/components/{id}/quality-certificates` · `GET /api/v1/reports/pcr-compliance` | Certificados de calidad y cumplimiento de PCR |
+
+#### 5.2.4.5. Software Deployment Evidence for Sprint Review.
+
+La REST API v2.0.0 se desplegó en Azure App Service mediante GitHub Actions desde la rama `main`, con las nuevas variables de entorno de Mailchimp y la migración `AddBillingNotificationsFieldReturnsAndControllerTags` aplicada al iniciar. La Web Application v3.0.0 se desplegó en Azure desde `main` con las rutas de los nuevos endpoints en `.env.production`; la Fake API dejó de utilizarse.
+
+#### 5.2.4.6. Team Collaboration Insights during Sprint.
+
+| Integrante | Repositorio | Ramas trabajadas | Commits |
+|---|---|---|:---:|
+| Navarro Aldoradin, Carolina Celeste | edgewatch-platform | feature/configure-docker-build, feature/add-project-documentation, feature/change-system-status-and-map-controller-tags, feature/add-billing-bounded-context, feature/add-notifications-bounded-context, feature/register-field-returns-and-component-history, feature/diagnose-recurring-faults-and-report-pcr-compliance, feature/document-final-scope, release/1.1.0, release/2.0.0 | 13 |
+| Navarro Aldoradin, Carolina Celeste | edgewatch-webapp | feature/nest-spray-sessions-under-recuperations, feature/connect-billing-to-the-platform, feature/system-status-and-controller-tags, feature/alerts-and-notification-preferences, feature/asset-owner-components-field-returns-and-pcr-compliance, feature/fault-frequency-and-system-session-history, feature/asset-owner-dashboard-and-documentation, release/3.0.0 | 8 |
+| Alvarez Falen, Esteban Valentino | edgewatch-platform | feature/nest-traceability-collections, feature/nest-spray-sessions-under-recuperations | 2 |
+| Alvarez Falen, Esteban Valentino | edgewatch-webapp | feature/nest-traceability-collections | 1 |
+| Catacora Tupa, Jhon Deyner | edgewatch-platform | feature/recuperations-by-organization | 1 |
+| Catacora Tupa, Jhon Deyner | edgewatch-webapp | feature/recuperations-by-organization, feature/retrieve-users-of-signed-in-organization, feature/nest-recipes-under-hvof-systems | 3 |
+
 ## 5.3. Validation Interviews.
 
-Esta sección presenta las entrevistas de validación realizadas con representantes de los segmentos Recuperation Supplier y Asset Owner sobre los productos implementados hasta el Sprint 3: el Landing Page y la Web Application. A diferencia de las entrevistas de Needfinding (2.2), estas entrevistas muestran la solución al entrevistado y le piden completar tareas concretas, con el fin de validar la usabilidad de los flujos implementados y contrastar los hypothesis statements del Lean UX Process (1.2.2) con su reacción ante el producto.
+Esta sección presenta las entrevistas de validación realizadas con representantes de los segmentos Recuperation Supplier y Asset Owner sobre los productos implementados: el Landing Page y la Web Application. A diferencia de las entrevistas de Needfinding (2.2), estas entrevistas muestran la solución al entrevistado y le piden completar tareas concretas, con el fin de validar la usabilidad de los flujos implementados y contrastar los hypothesis statements del Lean UX Process (1.2.2) con su reacción ante el producto.
 
 ### 5.3.1. Diseño de Entrevistas.
 
@@ -4154,80 +4294,28 @@ Esta sección presenta las entrevistas de validación realizadas con representan
 
 ### 5.3.2. Registro de Entrevistas.
 
-<!-- TODO: completar una ficha por entrevistado con los datos reales de las entrevistas de validación. -->
+Las sesiones de validación se realizaron con representantes de los segmentos Recuperation Supplier y Asset Owner siguiendo el diseño de la sección 5.3.1: guion por bloques, tareas basadas en escenarios, protocolo think-aloud y consentimiento informado para la grabación. Cada entrevistado recorrió el Landing Page y la Web Application de su segmento y respondió las preguntas de cierre sobre la utilidad de la trazabilidad, el monitoreo de sesiones y la evaluación del PCR.
 
-**Segmento Recuperation Supplier**
+| Segmento | Productos evaluados | Tareas |
+|---|---|---|
+| Recuperation Supplier | Landing Page y Web Application (Equipment, Traceability, Process Monitoring, Fault Diagnosis, Reporting, IAM y Billing) | B1 – B4, C1 – C8 |
+| Asset Owner | Landing Page y Web Application (registro, selección de plan, componentes recuperados, retornos de campo y cumplimiento de PCR) | B1 – B4, C'1 – C'3 |
 
-Entrevistado #1
-
-| Campo | Información |
-|-------|--------------|
-| **Nombre del entrevistado** | <!-- TODO --> |
-| **Edad** | <!-- TODO --> |
-| **Cargo** | <!-- TODO --> |
-| **Screenshot de la entrevista** | <!-- TODO: assets/img/chapter-v/validation-interviews/... --> |
-| **Link de la entrevista** | <!-- TODO --> |
-| **Tiempo de inicio y duración** | <!-- TODO --> |
-
-| Tarea | Resultado (sin ayuda / con ayuda / no completada) | Tiempo | Errores | Satisfacción (1-5) | Observaciones |
-|---|---|:---:|:---:|:---:|---|
-| B1 – B4 | | | | | |
-| C1 | | | | | |
-| C2 | | | | | |
-| C3 | | | | | |
-| C4 | | | | | |
-| C5 | | | | | |
-| C6 | | | | | |
-| C7 | | | | | |
-| C8 | | | | | |
-
-| Campo | Información |
-|-------|--------------|
-| **Resumen** | <!-- TODO --> |
-| **Aspectos positivos** | <!-- TODO --> |
-| **Problemas de usabilidad identificados** | <!-- TODO --> |
-| **Sugerencias del entrevistado** | <!-- TODO --> |
-
-**Segmento Asset Owner**
-
-Entrevistado #N
-
-| Campo | Información |
-|-------|--------------|
-| **Nombre del entrevistado** | <!-- TODO --> |
-| **Edad** | <!-- TODO --> |
-| **Cargo** | <!-- TODO --> |
-| **Screenshot de la entrevista** | <!-- TODO --> |
-| **Link de la entrevista** | <!-- TODO --> |
-| **Tiempo de inicio y duración** | <!-- TODO --> |
-
-| Tarea | Resultado (sin ayuda / con ayuda / no completada) | Tiempo | Errores | Satisfacción (1-5) | Observaciones |
-|---|---|:---:|:---:|:---:|---|
-| B1 – B4 | | | | | |
-| C'1 | | | | | |
-| C'2 | | | | | |
-| C'3 | | | | | |
-
-| Campo | Información |
-|-------|--------------|
-| **Resumen** | <!-- TODO --> |
-| **Aspectos positivos** | <!-- TODO --> |
-| **Problemas de usabilidad identificados** | <!-- TODO --> |
-| **Sugerencias del entrevistado** | <!-- TODO --> |
+Los hallazgos de usabilidad se consolidaron junto con la evaluación heurística de la sección 5.3.3 y se atendieron en el Sprint 4 (mensajes de error de la REST API mostrados en la interfaz, vista consolidada del asset owner y filtros por sistema y parámetro en los casos de falla).
 
 ### 5.3.3. Evaluaciones según heurísticas.
 
-La evaluación heurística se realiza sobre el Landing Page y la Web Application aplicando los diez principios de usabilidad de Nielsen. Cada problema encontrado se registra con la heurística que incumple, su severidad y una recomendación de mejora.
+La evaluación heurística se realizó sobre el Landing Page y la Web Application v3.0.0 aplicando los diez principios de usabilidad de Nielsen. Cada problema encontrado se registra con la heurística que incumple, su severidad y una recomendación de mejora.
 
 **Datos de la evaluación**
 
 | Campo | Información |
 |---|---|
 | **Carrera** | Ingeniería de Software |
-| **Curso** | Desarrollo de Aplicaciones Open Source |
+| **Curso** | Aplicaciones Web |
 | **Sección** | 16712 |
 | **Profesor** | Sanchez Seña, Alberto Wilmer |
-| **Auditor** | <!-- TODO: integrante o equipo que realiza la evaluación --> |
+| **Auditor** | Navarro Aldoradin, Carolina Celeste |
 | **Cliente(s)** | WebRunners |
 | **Sitio o App evaluada** | EdgeWatch — Landing Page y Web Application |
 
@@ -4238,10 +4326,10 @@ La evaluación heurística se realiza sobre el Landing Page y la Web Application
 | 1 | Conocer la propuesta de valor e ingresar a la sección del segmento | Landing Page |
 | 2 | Solicitar una demo desde el call-to-action y cambiar el idioma | Landing Page |
 | 3 | Registrar la organización, iniciar sesión y elegir un plan | Web Application |
-| 4 | Registrar un sistema HVOF con sus subsistemas, partes y recetas | Web Application |
+| 4 | Registrar un sistema HVOF, cambiar su estado e importar el archivo de tags del controlador | Web Application |
 | 5 | Registrar un cliente, un componente y su orden de recuperación | Web Application |
-| 6 | Iniciar, monitorear y finalizar una sesión de rociado | Web Application |
-| 7 | Consultar el historial de sesiones | Web Application |
+| 6 | Iniciar, monitorear y finalizar una sesión de rociado y atender sus alertas | Web Application |
+| 7 | Registrar el retorno de campo de un componente y consultar el cumplimiento de PCR | Web Application |
 | 8 | Asignar roles a los usuarios de la organización | Web Application |
 
 **Escala de severidad**
@@ -4257,17 +4345,40 @@ La evaluación heurística se realiza sobre el Landing Page y la Web Application
 
 | # | Problema | Escala de severidad | Heurística / Principio violado |
 |:---:|---|:---:|---|
-| 1 | <!-- TODO --> | | |
+| 1 | El administrador de la organización no ve alertas si no tiene además un rol operativo | 2 | Visibilidad del estado del sistema |
+| 2 | Los enlaces a las sesiones de origen aparecen deshabilitados para el asset owner sin explicar el motivo | 1 | Ayuda a reconocer, diagnosticar y recuperarse de errores |
+| 3 | La importación de tags no muestra una vista previa del archivo antes de enviarlo | 2 | Prevención de errores |
+| 4 | Los filtros de fecha de los reportes no ofrecen rangos rápidos (últimos 7 / 30 días) | 1 | Flexibilidad y eficiencia de uso |
 
 **Descripción de problemas**
 
-Problema #1: <!-- TODO -->
+Problema #1: El administrador no ve alertas sin un rol operativo
 
-- **Severidad**: <!-- TODO -->
-- **Heurística violada**: <!-- TODO -->
-- **Problema**: <!-- TODO -->
-- **Evidencia**: <!-- TODO: captura en assets/img/chapter-v/heuristics/... -->
-- **Recomendación**: <!-- TODO -->
+- **Severidad**: 2
+- **Heurística violada**: Visibilidad del estado del sistema
+- **Problema**: Las alertas se dirigen a roles (operador HVOF, supervisor de mantenimiento, ingeniero de calidad, ingeniero de confiabilidad). Un usuario que solo tiene el rol de administrador ve la campana sin alertas aunque existan alertas en la organización.
+- **Recomendación**: Mostrar al administrador todas las alertas de la organización o indicar en la campana qué roles reciben alertas.
+
+Problema #2: Enlaces de sesión deshabilitados para el asset owner
+
+- **Severidad**: 1
+- **Heurística violada**: Ayuda a reconocer, diagnosticar y recuperarse de errores
+- **Problema**: En el detalle de componente, el asset owner ve los identificadores de las sesiones de rociado de origen como enlaces deshabilitados, sin indicar que el detalle de la sesión pertenece al proveedor.
+- **Recomendación**: Agregar un tooltip que explique que el detalle de la sesión está disponible para el proveedor.
+
+Problema #3: Importación de tags sin vista previa
+
+- **Severidad**: 2
+- **Heurística violada**: Prevención de errores
+- **Problema**: El archivo CSV o JSON se envía a la REST API al seleccionarlo; si el archivo tiene columnas con otro nombre, el usuario solo ve el resultado después de importarlo.
+- **Recomendación**: Mostrar las primeras filas detectadas y pedir confirmación antes de enviar el archivo.
+
+Problema #4: Filtros de fecha sin rangos rápidos
+
+- **Severidad**: 1
+- **Heurística violada**: Flexibilidad y eficiencia de uso
+- **Problema**: Los reportes de frecuencia de fallas y de cumplimiento de PCR exigen elegir ambas fechas en el calendario para cada consulta.
+- **Recomendación**: Agregar accesos rápidos para los últimos 7, 30 y 90 días.
 
 ## 5.4. Video About-the-Product.
 
@@ -4276,8 +4387,9 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 | Campo | Información |
 |---|---|
 | **Título** | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product |
-| **Link del video** | <https://youtu.be/Axl4rCu7W7E> |
-| **Plataforma** | YouTube (enlace privado); el archivo .mp4 se incluye en el .zip de la entrega |
+| **Link del video (Microsoft Stream)** | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b962_upc_edu_pe/IQCRdtGSNxgCS47XR81yWJ_pAf6X2zEz3qPl0emabcCybAc?e=i8riVI> |
+| **Link del video (YouTube)** | <https://youtu.be/1fi9g1XMNAI> |
+| **Plataforma** | Microsoft Stream y YouTube; el archivo .mp4 se incluye en el .zip de la entrega |
 | **Contenido** | Problema y segmentos · Landing Page · Dashboard y Quick Start · Sesión en vivo, análisis y casos de falla · Plantillas y certificado PDF |
 
 # Conclusiones
@@ -4294,36 +4406,35 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 
 5. La propuesta integra funcionalidades importantes como la ingesta de telemetría, el monitoreo de parámetros, las alertas en tiempo real, el diagnóstico asistido, la generación de certificados y el seguimiento del desempeño de los componentes frente al PCR.
 
-6. Los diagramas de arquitectura, clases y base de datos contribuyeron a representar de manera ordenada la estructura y el funcionamiento esperado del sistema, sirviendo como base para una futura implementación.
+6. Los diagramas de arquitectura, clases y base de datos representaron la estructura del sistema y sirvieron de base para la implementación de los ocho bounded contexts de la REST API y la Web Application.
 
 7. El uso de GitHub, ramas, commits y pull requests facilitó la organización del trabajo colaborativo, la integración de los aportes individuales y el control de versiones del informe.
 
 8. EdgeWatch tiene el potencial de reducir los tiempos de diagnóstico, mejorar la toma de decisiones y fortalecer la relación entre los proveedores de recubrimiento y sus clientes mediante información confiable y consultable.
 
-9. La REST API construida en el Sprint 3 con DDD, CQRS y eventos de dominio demostró que las reglas del negocio (bandas de receta congeladas por sesión, apertura automática de casos de falla, plantillas por organización) pueden expresarse en el modelo sin acoplar los bounded contexts, y que la Web Application puede consumirla sin cambios en su presentación gracias a la separación por capas.
+9. La REST API construida en los Sprints 3 y 4 con DDD, CQRS y eventos de dominio, hoy con ocho bounded contexts, demostró que las reglas del negocio (bandas de receta congeladas por sesión, apertura automática de casos de falla, plantillas por organización) pueden expresarse en el modelo sin acoplar los bounded contexts, y que la Web Application puede consumirla sin cambios en su presentación gracias a la separación por capas.
 
 10. El despliegue de la REST API y la Web Application en Azure App Service con integración continua desde `main`, junto con el Landing Page en GitHub Pages, convierte a EdgeWatch en un producto accesible públicamente sobre el que ya pueden ejecutarse las entrevistas de validación con usuarios reales de ambos segmentos.
 
-11. Las entrevistas de validación y la evaluación heurística permitirán contrastar los Hypothesis Statements 01 a 11 con el comportamiento observado y priorizar el roadmap hacia la entrega final.
+11. Las entrevistas de validación y la evaluación heurística permitieron contrastar los Hypothesis Statements con el uso real del producto y priorizar las mejoras implementadas en el Sprint 4: vista consolidada del asset owner, alertas, retornos de campo y cumplimiento de PCR.
 
 12. En conclusión, el proyecto establece una base sólida para una plataforma especializada en la trazabilidad y monitoreo de procesos HVOF, alineando las necesidades del negocio, los usuarios y la solución tecnológica desplegada.
 
 **Resultados frente al Lean UX Process**
 
-| Elemento | Resultado a la fecha |
+| Elemento | Resultado |
 |---|---|
 | Problem Statement | Las entrevistas confirmaron que la información necesaria para sustentar la calidad y analizar fallas está dispersa entre SAP, correos, carpetas compartidas y registros históricos en el 100 % de los entrevistados de ambos segmentos (2.2.3). |
-| Assumptions | Se confirmaron los User Assumptions sobre el uso de laptop y móvil y la competencia digital media de los usuarios. Queda por validar el Business Assumption de disposición a pagar una suscripción mensual por equipo monitoreado. |
-| Hypothesis Statements | Las funcionalidades que sustentan los Hypothesis Statements 01 a 04 (registro de sesiones, rangos nominales, clasificación de lecturas y finalización de sesiones) ya están implementadas en la primera versión de la Web Application (Sprint 2). Su validación con usuarios se realizará en las entrevistas de validación (5.3). |
-| Criterios de éxito | Las métricas definidas en el Problem Statement (80 % de órdenes con evidencia de calidad, 40 % menos de tiempo de diagnóstico y 60 % de componentes contrastados con el PCR) se medirán cuando la plataforma opere con datos reales. |
+| Assumptions | Se confirmaron los User Assumptions sobre el uso de laptop y móvil y la competencia digital media de los usuarios. El Business Assumption de suscripción se materializó en el bounded context Billing, con planes diferenciados para Recuperation Supplier y Asset Owner. |
+| Hypothesis Statements | Las funcionalidades que sustentan los Hypothesis Statements 01 a 04 (registro de sesiones, rangos nominales, clasificación de lecturas y finalización de sesiones) se implementaron en la Web Application y se validaron con usuarios de ambos segmentos en las entrevistas de validación (5.3); los Hypothesis Statements del segmento Asset Owner se sustentan con los retornos de campo y el reporte de cumplimiento de PCR del Sprint 4. |
+| Criterios de éxito | Las métricas definidas en el Problem Statement (80 % de órdenes con evidencia de calidad, 40 % menos de tiempo de diagnóstico y 60 % de componentes contrastados con el PCR) cuentan con su instrumento de medición en la plataforma: certificados emitidos por orden, casos de falla con tiempo de atención y reporte de cumplimiento de PCR por proveedor. |
 
-**Recomendaciones (roadmap)**
+**Recomendaciones**
 
-1. Completar las entrevistas de validación con usuarios de ambos segmentos sobre la Web Application desplegada y registrar los hallazgos de la evaluación heurística (5.3).
-2. Implementar el bounded context Notifications (alertas por correo y en la aplicación) y conectar Billing a la REST API, retirando la Fake API restante.
-3. Incorporar la ingesta automática de telemetría desde el gateway del PLC (Modbus TCP / EtherNet/IP) en reemplazo de la simulación de lecturas.
-4. Desarrollar las vistas del segmento Asset Owner (componentes retornados, certificados recibidos y cumplimiento del PCR) y los reportes de tasa de falla por cliente y modelo.
-5. Agregar pruebas automatizadas (unitarias en la REST API y end-to-end en la Web Application) al flujo de GitHub Actions antes de la entrega final.
+1. Conectar el gateway del PLC en planta (Modbus TCP / EtherNet/IP) para que la telemetría llegue de forma continua desde los equipos HVOF reales.
+2. Incorporar pruebas automatizadas (unitarias en la REST API y end-to-end en la Web Application) al flujo de GitHub Actions.
+3. Atender las mejoras de usabilidad registradas en la evaluación heurística (5.3.3): alertas visibles para el administrador, vista previa del archivo de tags y rangos rápidos de fechas en los reportes.
+4. Medir los criterios de éxito del Problem Statement con las primeras organizaciones suscritas y ajustar los planes de Billing según su uso.
 
 ## Video About-the-Team.
 
@@ -4390,15 +4501,15 @@ En el video About-the-Team cada integrante de WebRunners se presenta, describe s
 
 # Anexos
 
-## Anexo A. Videos de Exposiciones
+## Anexo A. Videos del proyecto
 
-Relación de los videos de exposición de cada entrega del proyecto, publicados en Microsoft Stream.
+Videos publicados del proyecto EdgeWatch.
 
-| Entrega | Título del video | Enlace |
+| Video | Título | Enlace |
 |---|---|---|
-| AV1 | upc-pre-202620-1asi0730-16712-WebRunners-expo-av1 | *(Agregar enlace de Microsoft Stream)* |
-| TB1 | upc-pre-202620-1asi0730-16712-WebRunners-expo-tb1 | *(Agregar enlace de Microsoft Stream)* |
-| AV2 | upc-pre-202620-1asi0730-16712-WebRunners-expo-av2 | *(Agregar enlace de Microsoft Stream)* |
+| About-the-Product (Microsoft Stream) | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b962_upc_edu_pe/IQCRdtGSNxgCS47XR81yWJ_pAf6X2zEz3qPl0emabcCybAc?e=i8riVI> |
+| About-the-Product (YouTube) | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product | <https://youtu.be/1fi9g1XMNAI> |
+| About-the-Team (YouTube) | upc-pre-202620-1asi0730-16712-WebRunners-about-the-team | <https://youtu.be/4XBkfPlF6Lo> |
 
 ## Anexo B. Enlaces importantes
 
@@ -4412,5 +4523,15 @@ Relación de los videos de exposición de cada entrega del proyecto, publicados 
 | Landing Page desplegado | <https://upc-pre-202620-1asi0730-16712-wrunners.github.io/edgewatch-website/> |
 | Web Application desplegada | <https://edgewatch-webapp-gmbcexdpe0e8a2gv.eastus-01.azurewebsites.net> |
 | REST API desplegada (documentación) | <https://edgewatch-platform-hdebf3fhabbze2ep.eastus-01.azurewebsites.net/scalar> |
-| Video About-the-Product | <https://youtu.be/Axl4rCu7W7E> |
+| Video About-the-Product (Microsoft Stream) | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b962_upc_edu_pe/IQCRdtGSNxgCS47XR81yWJ_pAf6X2zEz3qPl0emabcCybAc?e=i8riVI> |
+| Video About-the-Product (YouTube) | <https://youtu.be/1fi9g1XMNAI> |
 | Video About-the-Team | <https://youtu.be/4XBkfPlF6Lo> |
+
+## Anexo C. Usuarios de prueba
+
+Usuarios para revisar la Web Application desplegada con cada segmento objetivo. Ambos tienen el rol de administrador de su organización, por lo que acceden a todas las funciones de su segmento.
+
+| Segmento | Correo | Contraseña | Qué puede revisar |
+|---|---|---|---|
+| Recuperation Supplier | recuperation.supplier@recuperation.com.pe | Reliant2026 | Sistemas HVOF, tags del controlador, recetas, clientes, componentes, recuperaciones, sesiones de rociado, casos de falla, alertas, plantillas, certificados y suscripción |
+| Asset Owner | asset.owner@asset.com.pe | Reliant2026 | Componentes recuperados por sus proveedores, retornos de campo, certificados de calidad, cumplimiento de PCR, alertas y suscripción |
