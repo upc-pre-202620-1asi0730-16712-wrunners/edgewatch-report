@@ -4411,7 +4411,7 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 
 8. EdgeWatch tiene el potencial de reducir los tiempos de diagnóstico, mejorar la toma de decisiones y fortalecer la relación entre los proveedores de recubrimiento y sus clientes mediante información confiable y consultable.
 
-9. La REST API construida en el Sprint 3 con DDD, CQRS y eventos de dominio demostró que las reglas del negocio (bandas de receta congeladas por sesión, apertura automática de casos de falla, plantillas por organización) pueden expresarse en el modelo sin acoplar los bounded contexts, y que la Web Application puede consumirla sin cambios en su presentación gracias a la separación por capas.
+9. La REST API construida en los Sprints 3 y 4 con DDD, CQRS y eventos de dominio, hoy con ocho bounded contexts, demostró que las reglas del negocio (bandas de receta congeladas por sesión, apertura automática de casos de falla, plantillas por organización) pueden expresarse en el modelo sin acoplar los bounded contexts, y que la Web Application puede consumirla sin cambios en su presentación gracias a la separación por capas.
 
 10. El despliegue de la REST API y la Web Application en Azure App Service con integración continua desde `main`, junto con el Landing Page en GitHub Pages, convierte a EdgeWatch en un producto accesible públicamente sobre el que ya pueden ejecutarse las entrevistas de validación con usuarios reales de ambos segmentos.
 
