@@ -45,6 +45,7 @@ Docente: Sanchez Seña, Alberto Wilmer
 | 1.2.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Revisión de cumplimiento con el enunciado para TB1: registro de versiones, Student Outcome con la estructura del Anexo A, técnica 5W2H, Lean UX Canvas, análisis SWOT, análisis de entrevistas, introducciones y explicaciones de los artefactos de los Capítulos II y IV, Component Diagram de la Web Application, corrección de la configuración real de los productos en el Capítulo V, Leadership-and-Collaboration Matrix por Sprint, recomendaciones y anexo de videos. |
 | 1.3.0 | 2026-11-11 | Catacora Tupa, Jhon Deyner | Sprint 3 (REST API, conexión de la Web Application y Reporting), diseño de entrevistas de validación y estructura de la evaluación heurística. |
 | 1.4.0 | 2026-11-13 | Navarro Aldoradin, Carolina Celeste | Revisión para AV2: fecha e integrantes, Collaboration Insights con gráfico de aportes, Student Outcome, Hypothesis Statements 10 y 11, imagen del Lean UX Canvas, imágenes del Big Picture EventStorming, Web Applications Prototyping, evidencia de despliegue en Azure, videos About-the-Product y About-the-Team, conclusiones y anexos de videos y enlaces. Versión entregada en AV2 (release 1.4.0). |
+| 1.5.0 | 2026-11-29 | Catacora Tupa, Jhon Deyner | Enlaces de los videos About-the-Product y About-the-Team; retiro de los integrantes que dejaron el equipo con reasignación de sus liderazgos y tareas; corrección de inconsistencias: versiones del stack (.NET 10, Scalar, MySql.EntityFrameworkCore, Node 22), despliegue de la Web Application en Azure App Service, alcance real del Sprint 1 (US49 y TS18 vuelven al Product Backlog), inicio de la documentación OpenAPI y conteo de Epics. |
 
 <div style="page-break-after: always"></div>
 
@@ -1713,7 +1714,7 @@ En este capítulo se especifican los requisitos de los productos digitales de Ed
 
 A continuación se presenta el conjunto de Epics, User Stories y Technical Stories identificados a partir del análisis de entrevistas de Needfinding, el Big Picture Event Storming y los Hypothesis Statements del Lean UX Process, para los segmentos objetivo Recuperation Supplier y Asset Owner de la plataforma EdgeWatch, desarrollada por WebRunners.
 
-Las Epics E01 a E09 corresponden a los ocho bounded contexts del dominio: IAM, Billing, Equipment, Traceability, Process Monitoring, Fault Diagnosis, Notifications y Reporting, apoyados por un Shared Kernel transversal. La Epic E10 agrupa las User Stories del sitio web estático (rol visitante); la Epic E11 cubre la integración con servicios de terceros (Mailchimp para correo y newsletter, y el gateway de telemetría del PLC); y la Epic E12 agrupa las Technical Stories del RESTful API (rol developer).
+Las Epics E01 a E08 corresponden a los ocho bounded contexts del dominio: IAM, Billing, Equipment, Traceability, Process Monitoring, Fault Diagnosis, Notifications y Reporting, apoyados por un Shared Kernel transversal; la Epic E09 agrupa las historias de desempeño en campo y evaluación de proveedores, que combinan Traceability y Reporting. La Epic E10 agrupa las User Stories del sitio web estático (rol visitante); la Epic E11 cubre la integración con servicios de terceros (Mailchimp para correo y newsletter, y el gateway de telemetría del PLC); y la Epic E12 agrupa las Technical Stories del RESTful API (rol developer).
 
 Los Criterios de Aceptación se redactan en formato Gherkin (Given-When-Then), en tiempo presente y tercera persona, sin referencia a detalles de interfaz de usuario. Cada User Story incluye al menos dos escenarios: el flujo principal y un flujo alternativo o de excepción. Las Technical Stories especifican el recurso, el verbo HTTP y la URL en inglés, siguiendo el estilo arquitectónico RESTful con versionado bajo el prefijo `/api/v1` y respuestas basadas en códigos de estado HTTP estándar.
 
@@ -2617,7 +2618,7 @@ Usuario["Ingeniero de Calidad /\nJefe de Mantenimiento"]:::person
 subgraph EW["EdgeWatch"]
   LP["Landing Page\n[HTML5, CSS3, JavaScript]"]:::container
   SPA["Web Application\n[Vue 3, Vite, PrimeVue]"]:::container
-  API["REST API\n[.NET 8 / ASP.NET Core]"]:::container
+  API["REST API\n[.NET 10 / ASP.NET Core]"]:::container
   DB[("Base de Datos\n[MySQL]")]:::container
   FILES[("Almacenamiento de Certificados\n[Object Storage]")]:::container
 end
@@ -2652,7 +2653,7 @@ flowchart TB
 classDef component fill:#85BBF0,stroke:#5D82A8,color:#000000
 classDef external fill:#999999,stroke:#6B6B6B,color:#FFFFFF
 
-subgraph API["REST API [.NET 8 / ASP.NET Core]"]
+subgraph API["REST API [.NET 10 / ASP.NET Core]"]
   SessionCtrl["SessionController"]:::component
   AlertCtrl["AlertController"]:::component
   DiagCtrl["DiagnosticController"]:::component
@@ -2824,7 +2825,7 @@ En este capítulo se explica y evidencia el proceso de implementación, validaci
 
 ## 5.1. Software Configuration Management.
 
-La configuración de EdgeWatch se organiza alrededor de los contenedores definidos en el diagrama de arquitectura (4.6.3): Landing Page y Web Application en Vue, hosteadas en Firebase Hosting, y una única REST API en C# / ASP.NET Core que concentra la ingesta de telemetría y el envío de notificaciones como módulos internos, respaldada por una base de datos MySQL.  Esta sección documenta el entorno de desarrollo, el control de versiones, las convenciones de código y el esquema de despliegue que sostienen la implementación descrita en 5.2.
+La configuración de EdgeWatch se organiza alrededor de los contenedores definidos en el diagrama de arquitectura (4.6.3): Landing Page estático en HTML5, CSS3 y JavaScript publicado en GitHub Pages, Web Application en Vue 3 publicada en Azure App Service (en Firebase Hosting durante el Sprint 2), y una única REST API en C# / ASP.NET Core que concentra la ingesta de telemetría y el envío de notificaciones como módulos internos, respaldada por una base de datos MySQL.  Esta sección documenta el entorno de desarrollo, el control de versiones, las convenciones de código y el esquema de despliegue que sostienen la implementación descrita en 5.2.
 
 ### 5.1.1. Software Development Environment Configuration.
 
@@ -2842,32 +2843,33 @@ La configuración de EdgeWatch se organiza alrededor de los contenedores definid
 | Software Development | JetBrains WebStorm | IDE alternativo para el frontend | <https://www.jetbrains.com/webstorm/download> |
 | Software Development | JetBrains Rider / Visual Studio 2022 | IDE del backend en C# | <https://www.jetbrains.com/rider/download> / <https://visualstudio.microsoft.com/downloads> |
 | Software Development | Node.js 20 LTS y npm | Ejecución de Vite y de la Fake API (json-server) de la Web Application | <https://nodejs.org/en/download> |
-| Software Development | .NET 8 SDK | Compilación y ejecución de la REST API | <https://dotnet.microsoft.com/download/dotnet/8.0> |
+| Software Development | .NET 10 SDK | Compilación y ejecución de la REST API | <https://dotnet.microsoft.com/download/dotnet/10.0> |
 | Software Development | MySQL Server 8.0 y MySQL Workbench | Base de datos relacional y su administración | <https://dev.mysql.com/downloads> |
 | Software Development | Postman | Pruebas manuales de los endpoints de la API | <https://www.postman.com/downloads> |
 | Software Development | Git y GitHub | Control de versiones con GitFlow y colaboración mediante Pull Requests | <https://git-scm.com/downloads> / <https://github.com> |
 | Software Deployment | GitHub Pages | Publicación del Landing Page | <https://pages.github.com> |
-| Software Deployment | Firebase Hosting | Publicación de la Web Application | <https://firebase.google.com/products/hosting> |
+| Software Deployment | Firebase Hosting | Publicación de la Web Application durante el Sprint 2 (desde el Sprint 3 se publica en Azure App Service) | <https://firebase.google.com/products/hosting> |
 | Software Deployment | Microsoft Azure | App Service y Azure Database for MySQL para la REST API | <https://azure.microsoft.com> |
 | Software Documentation | Markdown en GitHub | Elaboración colaborativa del Project Report | <https://github.com/upc-pre-202620-1asi0730-16712-wrunners/edgewatch-report> |
-| Software Documentation | Swagger / OpenAPI | Documentación de los endpoints de la REST API | <https://swagger.io/specification> |
+| Software Documentation | OpenAPI + Scalar | Documentación de los endpoints de la REST API | <https://scalar.com> |
 
 **Herramientas y versiones**
 
 | Componente | Herramienta | Versión |
 |---|---|---|
-| Backend (REST API) | .NET SDK | 8.0 LTS |
-| Backend | ASP.NET Core | 8.0 |
-| Backend | Entity Framework Core + Pomelo.EntityFrameworkCore.MySql | 8.0.x |
+| Backend (REST API) | .NET SDK | 10.0 LTS |
+| Backend | ASP.NET Core | 10.0 |
+| Backend | Entity Framework Core + MySql.EntityFrameworkCore | 10.0.x |
+| Backend | Scalar.AspNetCore (documentación OpenAPI) | 2.x |
 | Landing Page | HTML5, CSS3 y JavaScript | — |
-| Web Application | Node.js | 20 LTS |
+| Web Application | Node.js | 22 LTS |
 | Web Application | Vue | 3.5.x (Single File Components compilados con Vite) |
 | Web Application | Vite | 8.x |
 | Web Application | PrimeVue, PrimeFlex y PrimeIcons | 5.x / 4.x / 8.x |
 | Web Application | Pinia, Vue Router y Vue I18n | 4.x / 5.x / 11.x |
 | Web Application | Axios | 1.x |
 | Web Application | json-server (Fake API de desarrollo) | 0.17.x |
-| Web Application | Firebase CLI | 13.x |
+| Web Application | Firebase CLI (solo Sprint 2) | 13.x |
 | Base de datos | MySQL Server (Community) | 8.0.x |
 | IDE backend | Visual Studio 2022 / JetBrains Rider | — |
 | IDE frontend | Visual Studio Code + extensión ESLint / JetBrains WebStorm | — |
@@ -2896,9 +2898,9 @@ FE["npm run dev (Vite)\nWeb Application\n:5173"] -->|"Axios /api/v1"| API
 | `appsettings.json` + `appsettings.{Environment}.json` (`Development`, `Staging`, `Production`) | Configuración por entorno del backend (cadena de conexión a MySQL, niveles de log, credenciales de Mailchimp/proveedor de email) |
 | `dotnet user-secrets` | Secretos del backend en desarrollo local (cadena de conexión real, API key de Mailchimp), fuera del control de versiones y sin depender de un archivo `.env` |
 | `.env.development` y `.env.production` de Vite | Definen la URL base de la API (`VITE_EDGEWATCH_API_URL`) y la ruta de cada endpoint (`VITE_*_ENDPOINT_PATH`) para cada entorno de la Web Application. No contienen secretos, ya que Vite incorpora estas variables en el código que se entrega al navegador |
-| `firebase.json` / `.firebaserc` (versionados) | Configuración de *hosting* de Firebase: directorio público, *rewrites* de SPA para la Web Application, proyecto por entorno (`edgewatch-staging`, `edgewatch-prod`) |
+| `firebase.json` / `.firebaserc` (versionados, usados en el Sprint 2) | Configuración de *hosting* de Firebase: directorio público, *rewrites* de SPA para la Web Application, proyecto por entorno (`edgewatch-staging`, `edgewatch-prod`) |
 | Application Settings de Azure App Service | Variables de entorno de producción (cadena de conexión, credenciales), inyectadas por el pipeline sin quedar escritas en `appsettings.Production.json` |
-| GitHub Actions Secrets | Credenciales inyectadas en CI/CD (ver 5.1.4): cadena de conexión de producción, clave de cuenta de servicio de Firebase, credenciales de publicación de Azure |
+| GitHub Actions Secrets | Credenciales inyectadas en CI/CD (ver 5.1.4): cadena de conexión de producción, credenciales de publicación de Azure (identidad administrada) |
 
 Ningún valor de credencial se incluye en un commit: los `appsettings.{Environment}.json` con datos reales quedan excluidos vía `.gitignore`, los secretos locales del backend viven en el almacén de `dotnet user-secrets` (fuera del repositorio) y las claves de servicio externo se inyectan solo en tiempo de ejecución, siguiendo la mitigación de exposición de datos descrita en el análisis de amenazas (2.1.2).
 
@@ -2960,10 +2962,10 @@ Se usa Conventional Commits, ya aplicado en el historial de este informe (`feat(
 | Organización de namespaces | *Feature folders* alineados a los bounded contexts del Event Storming (4.6.1): `WebRunners.EdgeWatch.Sessions`, `.Alerts`, `.Diagnostics`, `.Certificates`, `.Pcr` |
 | Arquitectura por módulo | Capas `Api` (controllers, DTOs) → `Application` (application services, casos de uso) → `Domain` (entidades, value objects, reglas) → `Infrastructure` (repositorios EF Core, clientes externos), reflejando el diagrama de componentes de 4.6.4 |
 | Nomenclatura de clases | PascalCase, coincide con el Ubiquitous Language (2.5) y el diagrama de clases (4.7.1): `SpraySession`, `FaultCase`, `NominalRange`, `QualityCertificate`, nunca sinónimos genéricos como `Record` o `Item` |
-| Acceso a datos | Entity Framework Core con proveedor Pomelo.EntityFrameworkCore.MySql; migraciones versionadas con `dotnet ef migrations` |
+| Acceso a datos | Entity Framework Core con proveedor MySql.EntityFrameworkCore; migraciones versionadas con `dotnet ef migrations` |
 | Inyección de dependencias | Contenedor de DI nativo de ASP.NET Core (`builder.Services.AddScoped<...>()`), sin contenedores de terceros |
 | Pruebas | xUnit + Moq para unitarias; para integración de repositorios se usa una base de datos MySQL de pruebas dedicada (esquema `edgewatch_test`, referenciada por una cadena de conexión propia en CI). |
-| Documentación de API | Swashbuckle (Swagger/OpenAPI); cada endpoint del Product Backlog (p. ej. `POST /api/v1/spray-sessions`) queda documentado en Swagger UI |
+| Documentación de API | Microsoft.AspNetCore.OpenApi genera el documento OpenAPI y Scalar lo publica en `/scalar`; cada endpoint del Product Backlog (p. ej. `POST /api/v1/spray-sessions`) queda documentado ahí |
 
 **Landing Page (HTML5, CSS3 y JavaScript)**
 
@@ -3010,12 +3012,12 @@ Tablas y columnas en `snake_case`, nombradas de forma idéntica al diagrama enti
 | Contenedor | Plataforma de despliegue | Empaquetado |
 |---|---|---|
 | Landing Page (HTML5, CSS3 y JavaScript) | GitHub Pages del repositorio `edgewatch-website` | Sin build: GitHub Pages publica directamente los archivos estáticos (`index.html`, `js/`, `styles/`, `sections/`, `assets/`) de la rama `main` |
-| Web Application (Vue 3, Vite) | Firebase Hosting (proyecto `edgewatch-webapp`) | `npm run build` genera la carpeta `dist` con Vite y `firebase deploy --only hosting` la publica, con *rewrite* `"source": "**", "destination": "/index.html"` en `firebase.json` para las rutas de Vue Router |
+| Web Application (Vue 3, Vite) | Azure App Service (Node 22 + pm2); en el Sprint 2 se usó Firebase Hosting | `npm run build` genera la carpeta `dist` con Vite y GitHub Actions la sube con `azure/webapps-deploy@v3`; pm2 sirve la SPA con *fallback* a `index.html` para las rutas de Vue Router |
 | REST API (ASP.NET Core, incluye ingesta y notificaciones) | Azure App Service (Linux, plan Basic/B1) | Despliegue nativo de código, **sin contenedor**: `dotnet publish` genera el artefacto y GitHub Actions lo sube con `azure/webapps-deploy@v3` |
 | MySQL | Azure Database for MySQL – Flexible Server | Instancia gestionada con backups automáticos diarios |
 | Almacenamiento de certificados | Azure Blob Storage | Acceso vía SDK `Azure.Storage.Blobs` desde `CertificateApplicationService` (4.6.4) |
 
-El servidor de desarrollo de Vite y la Fake API descritos en 5.1.1 se usan solo en desarrollo local: en producción, Firebase Hosting sirve los archivos generados por `npm run build` directamente desde su CDN, sin un proceso Node corriendo. El backend tampoco corre en contenedor en ningún entorno: Azure App Service ejecuta el artefacto de `dotnet publish` de forma nativa. Esta combinación consolida el backend en un solo proveedor cloud (Azure), coherente con el Business Assumption de operar sin costos de licenciamiento que comprometan el margen (1.2.2.2).
+El servidor de desarrollo de Vite y la Fake API descritos en 5.1.1 se usan solo en desarrollo local: en producción, Azure App Service sirve con pm2 los archivos generados por `npm run build`. El backend tampoco corre en contenedor en ningún entorno: Azure App Service ejecuta el artefacto de `dotnet publish` de forma nativa. Esta combinación consolida el backend en un solo proveedor cloud (Azure), coherente con el Business Assumption de operar sin costos de licenciamiento que comprometan el margen (1.2.2.2).
 
 **Pipeline de CI/CD (GitHub Actions)**
 
@@ -3031,17 +3033,17 @@ BUILD --> TEST["Tests\n(Jest-Cypress / xUnit contra MySQL de pruebas)"]:::stage
 TEST --> GATE{"¿Todo en verde?"}:::gate
 GATE -- "No" --> FAIL["PR bloqueada"]
 GATE -- "Sí, PR a develop" --> STAGING["Deploy automático\na Staging"]:::deploy
-GATE -- "Sí, merge a main (frontend)" --> DEPLOYFE["firebase deploy\n--only hosting"]:::deploy
+GATE -- "Sí, merge a main (frontend)" --> DEPLOYFE["azure/webapps-deploy\na Azure App Service"]:::deploy
 GATE -- "Sí, merge a main (backend)" --> PUBLISH["dotnet publish"]:::stage
 PUBLISH --> PROD["azure/webapps-deploy\na Azure App Service"]:::deploy
 ```
 
-Cada repositorio de servicio incluye su propio workflow (`.github/workflows/ci.yml`), y las credenciales de despliegue (clave de cuenta de servicio de Firebase, perfil de publicación de Azure, cadena de conexión de MySQL) se gestionan como GitHub Actions Secrets a nivel de repositorio, nunca en archivos versionados, conforme a lo indicado en 5.1.1.
+Cada repositorio de servicio incluye su propio workflow (`.github/workflows/main_edgewatch-webapp.yml` y `.github/workflows/main_edgewatch-platform.yml`), y las credenciales de despliegue (identidad administrada de Azure y cadena de conexión de MySQL) se gestionan como GitHub Actions Secrets a nivel de repositorio, nunca en archivos versionados, conforme a lo indicado en 5.1.1.
 
 ## 5.2. Landing Page, Services & Applications Implementation.
 ### 5.2.1. Sprint 1
 
-En este Sprint el equipo se enfocó en construir y desplegar la primera versión del Landing Page de EdgeWatch, cumpliendo con lo exigido para la entrega AV1. El alcance del Sprint corresponde a las historias que encabezan el Product Backlog (3.3): las historias de usuario del sitio web estático (E10) y la historia técnica de integración con el servicio externo de newsletter (TS18), dado que constituyen el canal de captación de los segmentos Recuperation Supplier y Asset Owner y deben estar disponibles antes que cualquier otra funcionalidad de la plataforma.
+En este Sprint el equipo se enfocó en construir y desplegar la primera versión del Landing Page de EdgeWatch, cumpliendo con lo exigido para la entrega AV1. El alcance del Sprint corresponde a las historias que encabezan el Product Backlog (3.3): las historias de usuario del sitio web estático (E10), dado que constituyen el canal de captación de los segmentos Recuperation Supplier y Asset Owner y deben estar disponibles antes que cualquier otra funcionalidad de la plataforma. Las historias de suscripción al newsletter (US49 y TS18) dependen de la REST API, por lo que quedan en el Product Backlog para un Sprint posterior.
 
 #### 5.2.1.1. Sprint Planning 1.
 
@@ -3058,9 +3060,9 @@ Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del 
 | **Resumen del Sprint n-1 Review** | No aplica. Es el primer Sprint. |
 | **Resumen de la Retrospectiva del Sprint n-1** | No aplica. Al ser el primer Sprint, el equipo no cuenta con una retrospectiva previa. |
 | **Sprint Goal & User Stories** | |
-| Sprint 1 Goal | Nuestro enfoque está en ofrecer a los visitantes de ambos segmentos objetivo (Recuperation Supplier y Asset Owner) un primer punto de contacto claro con la propuesta de valor de EdgeWatch. Creemos que esto entrega confianza inicial y facilidad para decidir si la solución es relevante, a los visitantes del Landing Page. Esto se confirmará cuando un visitante pueda conocer la propuesta de valor, acceder a la información de su segmento, suscribirse al newsletter y llegar desde el call-to-action correspondiente hasta la vista de registro de la Web Application. |
-| Sprint 1 Velocity | 19 Story Points |
-| Suma de Story Points | 19 Story Points |
+| Sprint 1 Goal | Nuestro enfoque está en ofrecer a los visitantes de ambos segmentos objetivo (Recuperation Supplier y Asset Owner) un primer punto de contacto claro con la propuesta de valor de EdgeWatch. Creemos que esto entrega confianza inicial y facilidad para decidir si la solución es relevante, a los visitantes del Landing Page. Esto se confirmará cuando un visitante pueda conocer la propuesta de valor, acceder a la información de su segmento, consultar los Términos y Condiciones y llegar desde el call-to-action correspondiente hasta la vista de registro de la Web Application. |
+| Sprint 1 Velocity | 13 Story Points |
+| Suma de Story Points | 13 Story Points |
 
 **Historias de usuario incluidas en el Sprint 1**
 
@@ -3072,8 +3074,6 @@ Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del 
 | 4 | US47 | Registro desde call-to-action segmentado | 2 |
 | 5 | US48 | Cambio de idioma | 3 |
 | 6 | US50 | Acceso a Términos y Condiciones | 1 |
-| 7 | US49 | Suscripción al newsletter | 3 |
-| 8 | TS18 | Suscripción al newsletter vía Mailchimp | 3 |
 
 #### 5.2.1.2. Aspect Leaders and Collaborators.
 
@@ -3084,10 +3084,10 @@ A continuación, se detalla la asignación de roles, responsabilidades, líderes
 | Aspecto / Rol | Descripción de Responsabilidades | Líder (Aspect Leader) | Colaboradores (Collaborators) |
 |---|---|---|---|
 | **Product Owner & Gestión de Requisitos** | Definición y refinamiento del Product Backlog y Sprint Backlog, especificación de historias de usuario con criterios de aceptación Gherkin y priorización del alcance de cara a los segmentos Recuperation Supplier y Asset Owner. | Navarro Aldoradin, Carolina Celeste | Alvarez Falen, Esteban Valentino<br>Catacora Tupa, Jhon Deyner |
-| **Scrum Master & Gestión Ágil** | Facilitación y conducción de las ceremonias Scrum (Planning, Daily Stand-ups, Review y Retrospectiva), remoción de impedimentos operativos y monitoreo de la velocidad del equipo (19 Story Points planificados para el Sprint 1). | Navarro Aldoradin, Carolina Celeste | — |
-| **Desarrollo Frontend & UI/UX** | Diseño e implementación de la interfaz del Landing Page (Vue 3, HTML5 semántico, CSS3 moderno), estructuración de layout responsivo multidispositivo, interactividad de componentes y sistema de internacionalización (i18n inglés/español). | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
-| **Desarrollo Backend & Servicios API** | Arquitectura del servicio REST API en ASP.NET Core (.NET 8), definición de contratos y endpoints en Swagger/OpenAPI, diseño de la ingesta de telemetría y desarrollo de la integración con el servicio externo de newsletter vía Mailchimp (TS18). | Navarro Aldoradin, Carolina Celeste | — |
-| **Gestión de Base de Datos y Persistencia** | Modelado lógico y físico de la base de datos relacional en MySQL 8.0, gestión de migraciones mediante Entity Framework Core (Pomelo), aplicación de convenciones snake_case y optimización de persistencia para trazabilidad y telemetría. | Navarro Aldoradin, Carolina Celeste | — |
+| **Scrum Master & Gestión Ágil** | Facilitación y conducción de las ceremonias Scrum (Planning, Daily Stand-ups, Review y Retrospectiva), remoción de impedimentos operativos y monitoreo de la velocidad del equipo (13 Story Points planificados para el Sprint 1). | Navarro Aldoradin, Carolina Celeste | — |
+| **Desarrollo Frontend & UI/UX** | Diseño e implementación de la interfaz del Landing Page (HTML5 semántico, CSS3 y JavaScript), estructuración de layout responsivo multidispositivo, interactividad de componentes y sistema de internacionalización (i18n inglés/español). | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
+| **Desarrollo Backend & Servicios API** | Sin implementación en este Sprint: definición preliminar de la arquitectura de la REST API en ASP.NET Core y de sus contratos, que se implementa en el Sprint 3. | Navarro Aldoradin, Carolina Celeste | — |
+| **Gestión de Base de Datos y Persistencia** | Sin implementación en este Sprint: modelado lógico de la base de datos relacional en MySQL (4.8), cuya persistencia con Entity Framework Core se implementa en el Sprint 3. | Navarro Aldoradin, Carolina Celeste | — |
 | **DevOps, SCM & Despliegue Continuo** | Administración del repositorio central y flujos de trabajo en Gitflow, definición de políticas de ramas y revisión de Pull Requests, orquestación de pipelines de CI/CD con GitHub Actions y gestión de despliegues en Firebase Hosting y Azure. | Catacora Tupa, Jhon Deyner | Alvarez Falen, Esteban Valentino |
 | **Aseguramiento de Calidad (QA) & Accesibilidad** | Planificación de casos de prueba funcional, verificación cross-browser y responsive, y aseguramiento de estándares de accesibilidad digital WCAG 2.1 nivel AA (roles ARIA, contraste cromático, etiquetado descriptivo y navegación por teclado). | Alvarez Falen, Esteban Valentino | Catacora Tupa, Jhon Deyner |
 | **Documentación Técnica & Trazabilidad** | Redacción y mantenimiento del Project Report según los estándares académicos de la UPC, trazabilidad de evidencias de sprint, diagramación arquitectónica en Mermaid y consolidación bibliográfica bajo normas APA. | Alvarez Falen, Esteban Valentino | Navarro Aldoradin, Carolina Celeste |
@@ -3118,6 +3118,7 @@ El Sprint Backlog 1 desglosa las historias de usuario priorizadas en tareas téc
 | US48 | Cambio de idioma | TSK-LP-10 | Creación de diccionarios de traducción (ES / EN) | Elaboración de diccionarios estructurados con todos los textos, títulos y etiquetas del Landing Page en español e inglés. | 4h | Jhon Deyner Catacora Tupa | Done |
 | US48 | Cambio de idioma | TSK-LP-11 | Motor de internacionalización (i18n engine) | Implementación del script en JavaScript plano para conmutación dinámica del DOM según `data-i18n` y persistencia en LocalStorage. | 4h | Jhon Deyner Catacora Tupa | Done |
 | US48 | Cambio de idioma | TSK-LP-12 | Conmutador visual de idioma (Language Switcher) | Integración de botones interactivos de selección EN/ES en el header de escritorio y menú drawer móvil con estados activos. | 2h | Jhon Deyner Catacora Tupa | Done |
+| US50 | Acceso a Términos y Condiciones | TSK-LP-15 | Pie de página con enlaces legales | Pie de página con enlaces a Términos y Condiciones y Política de Privacidad, redes sociales y aviso legal, traducido en ES / EN. | 1h | Jhon Deyner Catacora Tupa | Done |
 
 #### 5.2.1.4. Development Evidence for Sprint Review.
 
@@ -3141,7 +3142,7 @@ A continuación, se presenta el registro consolidado de la evidencia de desarrol
 | upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | 1e51489 | feat: add real-time alerts section | Bloque explicativo del sistema de alertas en tiempo real y componentes críticos. | 2026-09-12 |
 | upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | 69e3e3b | feat: add plans section | Tabla comparativa de planes de suscripción mensual según volumen de celdas. | 2026-09-12 |
 | upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | fff6dda | feat: add FAQ section | Componente interactivo tipo acordeón con preguntas y respuestas frecuentes. | 2026-09-12 |
-| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | 6204245 | feat: add site footer | Pie de página con formulario de newsletter, enlaces a redes y aviso legal. | 2026-09-12 |
+| upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | 6204245 | feat: add site footer | Pie de página con enlaces a Términos y Condiciones, redes sociales y aviso legal. | 2026-09-12 |
 | upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | d1374ba | feat: add demo request modal | Modal emergente con formulario de contacto y solicitud de demostración. | 2026-09-12 |
 | upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | feature/landing-page | 5138ba5 | feat: wire up landing page interactivity | Scripts JavaScript nativos para animaciones, control de modales y toggles. | 2026-09-12 |
 | upc-pre-202620-1asi0730-16712-wrunners/edgewatch-website | develop | 3f5b837 | Merge pull request #1 from feature/landing-page | Fusión formal de la rama de maquetación e interactividad en la rama develop. | 2026-09-12 |
@@ -3171,14 +3172,15 @@ A continuación, se documenta la evidencia de ejecución del Landing Page implem
 | ID | User Story | Evidencia en Landing Page |
 |:---:|---|---|
 | **US44** | Conocer la propuesta de valor | Visualización de la **Hero Section** con el titular de impacto (*"Stop chasing the data that your own team already generates"*), subtítulo explicativo enfocado en procesos térmicos HVOF, botones de llamada a la acción (*Request demo* y *See how it works*), visual del producto y despliegue de las secciones **The Problem** y **The Solution** con tarjetas explicativas de valor. |
-| **US45** | Información para Recuperation Supplier | Despliegue de la sección dedicada **Recuperation Providers**, detallando los dolores operativos resueltos: trazabilidad de parámetros de rociado vinculados a órdenes de trabajo (OF/WO), detección de desvíos en cabina y emisión de respaldo documental para clientes mineros. |
+| **US45** | Información para Recuperation Supplier | Despliegue de la sección dedicada al segmento Recuperation Supplier (titulada **Recuperation Providers** en el Landing Page), detallando los dolores operativos resueltos: trazabilidad de parámetros de rociado vinculados a órdenes de trabajo (OF/WO), detección de desvíos en cabina y emisión de respaldo documental para clientes mineros. |
 | **US46** | Información para Asset Owner | Presentación de la sección orientada a **Mining & Industrial Plants**, resaltando la mitigación del costo de paradas no programadas, visibilidad consolidada de componentes recubiertos y monitoreo del cumplimiento de vida útil en campo contra el PCR (*Planned Component Replacement*). |
 | **US47** | Registro desde call-to-action segmentado | Integración de botones **Call-to-Action (CTA)** en la barra de navegación, hero banner y tabla de planes. Al interactuar, se despliega el **Modal de Solicitud de Demostración** con formulario accesible de contacto para derivar al usuario al registro según su perfil de organización. |
 | **US48** | Cambio de idioma | Funcionamiento del componente interactivo **Language Switcher** en navbar superior y menú móvil (EN/ES). La activación conmuta de forma instantánea todo el DOM mediante el motor i18n sin refrescar la ventana y persiste la preferencia de idioma del visitante en `localStorage`. |
+| **US50** | Acceso a Términos y Condiciones | El **pie de página** muestra los enlaces *Terms & Conditions* y *Privacy Policy*, traducidos por el motor i18n, que dirigen a la página de términos de la Web Application. |
 
 #### 5.2.1.6. Services Documentation Evidence for Sprint Review.
 
-Durante el Sprint 1 no se trabajaron endpoints documentados, ya que el alcance se centró exclusivamente en el desarrollo del Landing Page. La documentación OpenAPI comenzará en el Sprint 2.
+Durante el Sprint 1 no se trabajaron endpoints documentados, ya que el alcance se centró exclusivamente en el desarrollo del Landing Page. La documentación OpenAPI comienza en el Sprint 3, junto con la implementación de la REST API.
 
 #### 5.2.1.7. Software Deployment Evidence for Sprint Review.
 
@@ -3210,7 +3212,7 @@ Resumen de la reunión de Sprint Planning realizada por el equipo al inicio del 
 | Lugar | Reunión virtual vía Google Meet |
 | Preparado por | Navarro Aldoradin, Carolina Celeste |
 | Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
-| **Resumen del Sprint n-1 Review** | En el Sprint 1 se implementó y desplegó en GitHub Pages la primera versión del Landing Page (`edgewatch-website`), con las secciones de propuesta de valor, información por segmento, call-to-action segmentado y cambio de idioma (US44 a US48), integradas en develop mediante tres Pull Requests y publicadas como versión v1.0.0. |
+| **Resumen del Sprint n-1 Review** | En el Sprint 1 se implementó y desplegó en GitHub Pages la primera versión del Landing Page (`edgewatch-website`), con las secciones de propuesta de valor, información por segmento, call-to-action segmentado, cambio de idioma y acceso a Términos y Condiciones (US44 a US48 y US50), integradas en develop mediante tres Pull Requests y publicadas como versión v1.0.0. |
 | **Resumen de la Retrospectiva del Sprint n-1** | El equipo acordó mantener el modelo Gitflow, los Pull Requests por funcionalidad y el estándar Conventional Commits, que facilitaron la revisión y la trazabilidad de los cambios. Como punto de mejora, se decidió nombrar cada rama feature según la User Story que implementa y referenciar el ID de la historia en el título del Pull Request. |
 | **Sprint Goal & User Stories** | |
 | Sprint 2 Goal | Nuestro enfoque está en ofrecer a las organizaciones del segmento Recuperation Supplier una Web Application en la que puedan registrarse, gestionar el acceso de su equipo, configurar sus celdas HVOF con sus rangos nominales, registrar los clientes, componentes y órdenes de recuperación que atienden, y ejecutar sesiones de rociado monitoreando sus parámetros en vivo. Creemos que esto entrega control y visibilidad del proceso de recubrimiento a los Ingenieros de Calidad, Supervisores y Operadores HVOF. Esto se confirmará cuando un administrador pueda registrar su organización, elegir un plan y asignar roles, y un operador pueda registrar un componente con su orden de recuperación, iniciar una sesión sobre una celda configurada, ver la clasificación de cada parámetro frente a su receta, finalizar o abortar la sesión y consultarla en el historial. |
@@ -4252,7 +4254,7 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 |---|---|
 | **Título** | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product |
 | **Link del video** | <https://youtu.be/Axl4rCu7W7E> |
-| **Plataforma** | YouTube (enlace privado); el archivo .mp4 se incluye en el .zip de la entrega |
+| **Plataforma** | YouTube (video no listado); el archivo .mp4 se incluye en el .zip de la entrega |
 | **Contenido** | Problema y segmentos · Landing Page · Dashboard y Quick Start · Sesión en vivo, análisis y casos de falla · Plantillas y certificado PDF |
 
 # Conclusiones
@@ -4269,7 +4271,7 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 
 5. La propuesta integra funcionalidades importantes como la ingesta de telemetría, el monitoreo de parámetros, las alertas en tiempo real, el diagnóstico asistido, la generación de certificados y el seguimiento del desempeño de los componentes frente al PCR.
 
-6. Los diagramas de arquitectura, clases y base de datos contribuyeron a representar de manera ordenada la estructura y el funcionamiento esperado del sistema, sirviendo como base para una futura implementación.
+6. Los diagramas de arquitectura, clases y base de datos contribuyeron a representar de manera ordenada la estructura y el funcionamiento esperado del sistema, sirviendo como base para la implementación realizada en los Sprints 2 y 3.
 
 7. El uso de GitHub, ramas, commits y pull requests facilitó la organización del trabajo colaborativo, la integración de los aportes individuales y el control de versiones del informe.
 
@@ -4289,7 +4291,7 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 |---|---|
 | Problem Statement | Las entrevistas confirmaron que la información necesaria para sustentar la calidad y analizar fallas está dispersa entre SAP, correos, carpetas compartidas y registros históricos en el 100 % de los entrevistados de ambos segmentos (2.2.3). |
 | Assumptions | Se confirmaron los User Assumptions sobre el uso de laptop y móvil y la competencia digital media de los usuarios. Queda por validar el Business Assumption de disposición a pagar una suscripción mensual por equipo monitoreado. |
-| Hypothesis Statements | Las funcionalidades que sustentan los Hypothesis Statements 01 a 04 (registro de sesiones, rangos nominales, clasificación de lecturas y finalización de sesiones) ya están implementadas en la primera versión de la Web Application (Sprint 2). Su validación con usuarios se realizará en las entrevistas de validación (5.3). |
+| Hypothesis Statements | Las funcionalidades que sustentan los Hypothesis Statements 01 a 04 (registro de sesiones, rangos nominales, clasificación de lecturas y finalización de sesiones) se implementaron en la Web Application (Sprint 2) y, desde el Sprint 3, persisten en la REST API desplegada en Azure. Su validación con usuarios se realizará en las entrevistas de validación (5.3). |
 | Criterios de éxito | Las métricas definidas en el Problem Statement (80 % de órdenes con evidencia de calidad, 40 % menos de tiempo de diagnóstico y 60 % de componentes contrastados con el PCR) se medirán cuando la plataforma opere con datos reales. |
 
 **Recomendaciones (roadmap)**
@@ -4308,7 +4310,7 @@ En el video About-the-Team cada integrante de WebRunners se presenta, describe s
 |---|---|
 | **Título** | upc-pre-202620-1asi0730-16712-WebRunners-about-the-team |
 | **Link del video** | <https://youtu.be/4XBkfPlF6Lo> |
-| **Plataforma** | YouTube (enlace privado); el archivo .mp4 se incluye en el .zip de la entrega |
+| **Plataforma** | YouTube (video no listado); el archivo .mp4 se incluye en el .zip de la entrega |
 | **Participantes** | Navarro Aldoradin, Carolina Celeste · Alvarez Falen, Esteban Valentino · Catacora Tupa, Jhon Deyner |
 
 # Bibliografía
