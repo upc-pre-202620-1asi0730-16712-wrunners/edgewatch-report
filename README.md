@@ -20,7 +20,6 @@ Docente: Sanchez Seña, Alberto Wilmer
 | U20241B962 | Navarro Aldoradin | Carolina Celeste  |
 | U202315628 | Alvarez Falen     | Esteban Valentino |
 | U202425159 | Catacora Tupa     | Jhon Deyner       |
-| U20221B734 | Vasquez Laos      | Sebastian Andrews |
 
 
 *Noviembre, 2026*
@@ -45,6 +44,7 @@ Docente: Sanchez Seña, Alberto Wilmer
 | 1.1.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Corrección de formato Markdown, Sprint 2 (Web Application) y perfil de integrante. |
 | 1.2.0 | 2026-10-05 | Catacora Tupa, Jhon Deyner | Revisión de cumplimiento con el enunciado para TB1: registro de versiones, Student Outcome con la estructura del Anexo A, técnica 5W2H, Lean UX Canvas, análisis SWOT, análisis de entrevistas, introducciones y explicaciones de los artefactos de los Capítulos II y IV, Component Diagram de la Web Application, corrección de la configuración real de los productos en el Capítulo V, Leadership-and-Collaboration Matrix por Sprint, recomendaciones y anexo de videos. |
 | 1.3.0 | 2026-11-11 | Catacora Tupa, Jhon Deyner | Sprint 3 (REST API, conexión de la Web Application y Reporting), diseño de entrevistas de validación y estructura de la evaluación heurística. |
+| 2.0.0 | 2026-11-30 | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner | Sprint 4 (cierre del Product Backlog: Billing y Notifications en la REST API, tags del PLC, retornos de campo, cumplimiento de PCR, frecuencia de fallas y certificados de calidad), Student Outcome y Collaboration Insights para TB2. Versión entregada en TB2. |
 | 1.4.0 | 2026-11-13 | Navarro Aldoradin, Carolina Celeste | Revisión para AV2: fecha e integrantes, Collaboration Insights con gráfico de aportes, Student Outcome, Hypothesis Statements 10 y 11, imagen del Lean UX Canvas, imágenes del Big Picture EventStorming, Web Applications Prototyping, evidencia de despliegue en Azure, videos About-the-Product y About-the-Team, conclusiones y anexos de videos y enlaces. Versión entregada en AV2 (release 1.4.0). |
 
 <div style="page-break-after: always"></div>
@@ -63,6 +63,8 @@ El informe se elabora de forma colaborativa en Markdown, aplicando GitFlow: cada
 **AV2.** El Sprint 3 concentró el trabajo en los repositorios de software: la REST API (`edgewatch-platform`) y la conexión de la Web Application (`edgewatch-webapp`) se desarrollaron en ramas `feature/*` por bounded context integradas mediante Pull Requests, y el informe recibió la sección 5.2.3, las entrevistas de validación y la revisión de cumplimiento para la entrega (PR #17 y rama `feature/av2-review`). La imagen siguiente muestra los aportes por integrante en la rama `develop` de los cuatro repositorios de la organización al corte de la entrega.
 
 <img src="assets/img/collaboration-insights/contributions-av2.png" alt="Aportes por integrante en los repositorios de EdgeWatch" width="100%">
+
+**TB2.** Para la entrega final el equipo quedó conformado por tres integrantes (Sebastian Vasquez se retiró del curso tras AV2). El Sprint 4 alineó la REST API y la Web Application con el criterio del docente (colecciones resueltas desde el token y recursos anidados) y cerró el Product Backlog: Billing y Notifications en la REST API, tags del PLC, retornos de campo, cumplimiento de PCR, frecuencia de fallas y certificados de calidad, publicados como `edgewatch-platform` v2.0.0 y `edgewatch-webapp` v3.0.0. El detalle de commits por integrante está en la sección 5.2.4.
 
 Aportes registrados en la rama `develop` del repositorio del informe (commits y merges):
 
@@ -196,6 +198,13 @@ Aportes en los repositorios de software (rama `develop`, commits sin merges / me
 - [5.2.3.6. Services Documentation Evidence for Sprint Review.](#5236-services-documentation-evidence-for-sprint-review)
 - [5.2.3.7. Software Deployment Evidence for Sprint Review.](#5237-software-deployment-evidence-for-sprint-review)
 - [5.2.3.8. Team Collaboration Insights during Sprint.](#5238-team-collaboration-insights-during-sprint)
+- [5.2.4. Sprint 4](#524-sprint-4)
+- [5.2.4.1. Sprint Planning 4.](#5241-sprint-planning-4)
+- [5.2.4.2. Sprint Backlog 4.](#5242-sprint-backlog-4)
+- [5.2.4.3. Development Evidence for Sprint Review.](#5243-development-evidence-for-sprint-review)
+- [5.2.4.4. Services Documentation Evidence for Sprint Review.](#5244-services-documentation-evidence-for-sprint-review)
+- [5.2.4.5. Software Deployment Evidence for Sprint Review.](#5245-software-deployment-evidence-for-sprint-review)
+- [5.2.4.6. Team Collaboration Insights during Sprint.](#5246-team-collaboration-insights-during-sprint)
 - [5.3. Validation Interviews.](#53-validation-interviews)
 - [5.3.1. Diseño de Entrevistas.](#531-diseño-de-entrevistas)
 - [5.3.2. Registro de Entrevistas.](#532-registro-de-entrevistas)
@@ -223,8 +232,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
 | Criterio específico | Acciones realizadas | Conclusiones |
 |---|---|---|
-| Trabaja en equipo para proporcionar liderazgo en forma conjunta | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Lideró los aspectos de Product Owner y Scrum Master del Sprint 1: priorización del Product Backlog y conducción de las ceremonias Scrum.<br>- Facilitó la sesión de Big Picture EventStorming y la definición del Ubiquitous Language.<br>*TB1*<br>- Configuró la base de la Web Application (proyecto Vue, Fake API, navegación e internacionalización) sobre la que trabajó el resto del Sprint 2.<br>*AV2*<br>- Lideró la arquitectura de la REST API (Shared Kernel, eventos de dominio, Fault Diagnosis y Reporting), la conexión de la Web Application con la plataforma y el despliegue de ambos productos en Azure.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lideró los aspectos de Desarrollo Frontend y DevOps del Sprint 1: implementación y despliegue del Landing Page en GitHub Pages.<br>*TB1*<br>- Lideró la implementación de la Web Application en el Sprint 2 (IAM, Billing, Equipment y Process Monitoring) y la revisión e integración de los Pull Requests en `develop`.<br>*AV2*<br>- Lideró los bounded contexts Traceability, IAM y Process Monitoring de la REST API y documentó el Sprint 3 y las entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Lideró los aspectos de Aseguramiento de Calidad y Documentación Técnica del Sprint 1, coordinando la consolidación del informe.<br>*AV2*<br>- Lideró el bounded context Equipment de la REST API y el análisis de sesión de la Web Application, y coordinó la auditoría de dependencias.<br><br>**Vasquez Laos, Sebastian Andrews**<br>*AV1*<br>- Lideró el aspecto de Desarrollo Backend y Servicios API, definiendo la arquitectura de la REST API en ASP.NET Core.<br>*AV2*<br>- Lideró los gráficos de tendencia, el dashboard de operaciones y las migraciones de Reporting en la REST API.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Lideró el aspecto de Gestión de Base de Datos y Persistencia, a cargo del modelo relacional en MySQL. | - El equipo distribuyó el liderazgo por aspectos (Leadership-and-Collaboration Matrix), de modo que cada integrante condujo al menos un frente del proyecto en cada Sprint.<br>- El liderazgo compartido permitió avanzar en paralelo sobre el informe, el Landing Page y la Web Application sin depender de una sola persona.<br>- La rotación de colaboradores entre aspectos facilitó que todos los integrantes conocieran el dominio HVOF y el ubiquitous language del producto. |
-| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Startup Profile, Solution Profile, antecedentes y problemática.<br>- Diseño de entrevistas, User Stories, Impact Mapping y Product Backlog en Trello.<br>- Diagramas de clases y de base de datos.<br>*TB1*<br>- Configuración inicial, navegación e internacionalización de la Web Application.<br>*AV2*<br>- Shared Kernel, Fault Diagnosis y Reporting de la REST API; tema de marca, Quick Start, reportes PDF y releases de la Web Application; despliegue en Azure; secciones About del Landing Page; revisión del informe para AV2.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lean UX Assumptions, segmentos objetivo, registro de entrevistas y User Personas.<br>- Organization, Labeling, Searching y Navigation Systems; wireframes y mock-ups.<br>- Software Configuration Management.<br>*TB1*<br>- Sprint 2 de la Web Application (US01–US09, US19, US21–US24) y su documentación en el informe.<br>- Corrección de formato del informe y revisión de cumplimiento con el enunciado.<br>*AV2*<br>- IAM (JWT), Traceability y Process Monitoring de la REST API; casos de falla y Quick Start en la Web Application; Sprint 3 y diseño de entrevistas de validación en el informe.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Descripción de la startup, perfiles, Lean UX Problem Statements y análisis competitivo.<br>- Style Guidelines y SEO Tags and Meta Tags.<br>- Sprint Planning 1.<br>*AV2*<br>- Equipment (sistemas HVOF y recetas) de la REST API; análisis de sesión y actualización de dependencias de la Web Application.<br><br>**Vasquez Laos, Sebastian Andrews**<br>*AV1*<br>- Lean UX Hypothesis Statements, diseño, registro y análisis de entrevistas.<br>- Design-Level EventStorming y diagramas C4.<br>*AV2*<br>- Edición de equipos y migraciones de Reporting en la REST API; gráficos de tendencia y dashboard de operaciones en la Web Application.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Estrategias y tácticas frente a competidores, User Task Matrix, User Journey Mapping y Empathy Mapping.<br>- Landing Page UI Design, Web Applications UX/UI Design y Sprint Backlog 1. | - El equipo estableció metas por Sprint mediante Sprint Goals y las descompuso en tareas con responsables y estimaciones en el Sprint Backlog.<br>- El uso de GitFlow, Pull Requests y Conventional Commits creó un entorno de trabajo transparente, donde cada aporte queda registrado y revisado.<br>- La meta de AV1 (Landing Page implementado y desplegado) se cumplió dentro del plazo, y para TB1 se completó la primera versión de la Web Application definida en el Sprint Goal 2.<br>- En AV2 el equipo cumplió el Sprint Goal 3: REST API con seis bounded contexts desplegada en Azure App Service, Web Application conectada a ella y desplegada, y Landing Page alineado visualmente con la aplicación, además de los videos About-the-Product y About-the-Team. |
+| Trabaja en equipo para proporcionar liderazgo en forma conjunta | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Lideró los aspectos de Product Owner y Scrum Master del Sprint 1: priorización del Product Backlog y conducción de las ceremonias Scrum.<br>- Facilitó la sesión de Big Picture EventStorming y la definición del Ubiquitous Language.<br>*TB1*<br>- Configuró la base de la Web Application (proyecto Vue, Fake API, navegación e internacionalización) sobre la que trabajó el resto del Sprint 2.<br>*AV2*<br>- Lideró la arquitectura de la REST API (Shared Kernel, eventos de dominio, Fault Diagnosis y Reporting), la conexión de la Web Application con la plataforma y el despliegue de ambos productos en Azure.<br>*TB2*<br>- Lideró el cierre del Product Backlog: Billing y Notifications en la REST API, la evaluación del PCR en campo y los reportes de cumplimiento, y publicó las releases finales de ambos productos.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lideró los aspectos de Desarrollo Frontend y DevOps del Sprint 1: implementación y despliegue del Landing Page en GitHub Pages.<br>*TB1*<br>- Lideró la implementación de la Web Application en el Sprint 2 (IAM, Billing, Equipment y Process Monitoring) y la revisión e integración de los Pull Requests en `develop`.<br>*AV2*<br>- Lideró los bounded contexts Traceability, IAM y Process Monitoring de la REST API y documentó el Sprint 3 y las entrevistas de validación en el informe.<br>*TB2*<br>- Lideró la alineación de IAM y Equipment con el usuario autenticado (usuarios, sistemas HVOF y recetas anidadas).<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Lideró los aspectos de Aseguramiento de Calidad y Documentación Técnica del Sprint 1, coordinando la consolidación del informe.<br>*AV2*<br>- Lideró el bounded context Equipment de la REST API y el análisis de sesión de la Web Application, y coordinó la auditoría de dependencias.<br>*TB2*<br>- Lideró la alineación de Traceability y Process Monitoring con recursos anidados (clientes, recuperaciones y sesiones).<br><br>**Vasquez Laos, Sebastian Andrews** (integrante hasta AV2)<br>*AV1*<br>- Lideró el aspecto de Desarrollo Backend y Servicios API, definiendo la arquitectura de la REST API en ASP.NET Core.<br>*AV2*<br>- Lideró los gráficos de tendencia, el dashboard de operaciones y las migraciones de Reporting en la REST API.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Lideró el aspecto de Gestión de Base de Datos y Persistencia, a cargo del modelo relacional en MySQL. | - El equipo distribuyó el liderazgo por aspectos (Leadership-and-Collaboration Matrix), de modo que cada integrante condujo al menos un frente del proyecto en cada Sprint.<br>- El liderazgo compartido permitió avanzar en paralelo sobre el informe, el Landing Page y la Web Application sin depender de una sola persona.<br>- La rotación de colaboradores entre aspectos facilitó que todos los integrantes conocieran el dominio HVOF y el ubiquitous language del producto. |
+| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **Navarro Aldoradin, Carolina Celeste**<br>*AV1*<br>- Startup Profile, Solution Profile, antecedentes y problemática.<br>- Diseño de entrevistas, User Stories, Impact Mapping y Product Backlog en Trello.<br>- Diagramas de clases y de base de datos.<br>*TB1*<br>- Configuración inicial, navegación e internacionalización de la Web Application.<br>*AV2*<br>- Shared Kernel, Fault Diagnosis y Reporting de la REST API; tema de marca, Quick Start, reportes PDF y releases de la Web Application; despliegue en Azure; secciones About del Landing Page; revisión del informe para AV2.<br>*TB2*<br>- Billing, Notifications, tags del PLC, retornos de campo, frecuencia de fallas, cumplimiento de PCR y certificados en la REST API y la Web Application; Sprint 4 en el informe; releases 2.0.0 y 3.0.0.<br><br>**Catacora Tupa, Jhon Deyner**<br>*AV1*<br>- Lean UX Assumptions, segmentos objetivo, registro de entrevistas y User Personas.<br>- Organization, Labeling, Searching y Navigation Systems; wireframes y mock-ups.<br>- Software Configuration Management.<br>*TB1*<br>- Sprint 2 de la Web Application (US01–US09, US19, US21–US24) y su documentación en el informe.<br>- Corrección de formato del informe y revisión de cumplimiento con el enunciado.<br>*AV2*<br>- IAM (JWT), Traceability y Process Monitoring de la REST API; casos de falla y Quick Start en la Web Application; Sprint 3 y diseño de entrevistas de validación en el informe.<br>*TB2*<br>- Usuarios de la organización autenticada, sistemas HVOF y recetas anidadas en la REST API y la Web Application.<br><br>**Alvarez Falen, Esteban Valentino**<br>*AV1*<br>- Descripción de la startup, perfiles, Lean UX Problem Statements y análisis competitivo.<br>- Style Guidelines y SEO Tags and Meta Tags.<br>- Sprint Planning 1.<br>*AV2*<br>- Equipment (sistemas HVOF y recetas) de la REST API; análisis de sesión y actualización de dependencias de la Web Application.<br>*TB2*<br>- Clientes, recuperaciones y sesiones de rociado como recursos anidados en la REST API y la Web Application.<br><br>**Vasquez Laos, Sebastian Andrews** (integrante hasta AV2)<br>*AV1*<br>- Lean UX Hypothesis Statements, diseño, registro y análisis de entrevistas.<br>- Design-Level EventStorming y diagramas C4.<br>*AV2*<br>- Edición de equipos y migraciones de Reporting en la REST API; gráficos de tendencia y dashboard de operaciones en la Web Application.<br><br>**Yopla Romero, Jonathan Alberto** (integrante hasta AV1)<br>*AV1*<br>- Estrategias y tácticas frente a competidores, User Task Matrix, User Journey Mapping y Empathy Mapping.<br>- Landing Page UI Design, Web Applications UX/UI Design y Sprint Backlog 1. | - El equipo estableció metas por Sprint mediante Sprint Goals y las descompuso en tareas con responsables y estimaciones en el Sprint Backlog.<br>- El uso de GitFlow, Pull Requests y Conventional Commits creó un entorno de trabajo transparente, donde cada aporte queda registrado y revisado.<br>- La meta de AV1 (Landing Page implementado y desplegado) se cumplió dentro del plazo, y para TB1 se completó la primera versión de la Web Application definida en el Sprint Goal 2.<br>- En AV2 el equipo cumplió el Sprint Goal 3: REST API con seis bounded contexts desplegada en Azure App Service, Web Application conectada a ella y desplegada, y Landing Page alineado visualmente con la aplicación, además de los videos About-the-Product y About-the-Team. |
 
 # Capítulo I: Introducción
 ## 1.1. Startup Profile
@@ -4062,6 +4071,119 @@ La siguiente tabla resume la actividad registrada en la rama develop de los tres
 El gráfico de aportes por integrante y repositorio al cierre del Sprint se presenta en la sección Project Report Collaboration Insights.
 
 <img src="assets/img/collaboration-insights/contributions-av2.png" alt="Aportes por integrante durante el Sprint 3" width="100%">
+
+### 5.2.4. Sprint 4
+
+En este Sprint el equipo cerró el alcance del Product Backlog. Primero alineó la REST API y la Web Application con la observación del docente en AV2: las colecciones se resuelven con la organización del usuario autenticado (sin `organizationId` en la URL) y las colecciones hijas son recursos anidados (`/hvof-systems/{id}/recipes`, `/customers/{id}/components`, `/recuperations/{id}/spray-sessions`). Luego implementó las historias pendientes: los bounded contexts **Billing** y **Notifications** en la REST API, el estado de los sistemas HVOF y el mapeo de tags del PLC, los retornos de campo con evaluación del PCR, la vista consolidada del asset owner, los patrones de falla recurrentes, la frecuencia de fallas, el reporte de cumplimiento de PCR y la emisión de certificados de calidad. La Web Application dejó de usar la Fake API: todos sus bounded contexts consumen la REST API.
+
+#### 5.2.4.1. Sprint Planning 4.
+
+| Sprint # | Sprint 4 |
+|---|---|
+| Fecha | 2026-11-20 |
+| Hora | 8:00 PM |
+| Lugar | Reunión virtual vía Google Meet |
+| Preparado por | Navarro Aldoradin, Carolina Celeste |
+| Asistentes (a la reunión de planning) | Navarro Aldoradin, Carolina Celeste / Alvarez Falen, Esteban Valentino / Catacora Tupa, Jhon Deyner |
+| **Resumen del Sprint n-1 Review** | En el Sprint 3 se publicó la REST API con seis bounded contexts y la Web Application conectada a ella; el docente observó que los endpoints pedían la organización como parámetro en lugar de resolverla desde el usuario autenticado. |
+| **Resumen de la Retrospectiva del Sprint n-1** | El equipo acordó trabajar las colecciones con el usuario autenticado y recursos anidados, y repartir el trabajo entre tres integrantes tras el retiro de Sebastian Vasquez. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Nuestro enfoque está en que las organizaciones Recuperation Supplier y Asset Owner gestionen su suscripción, reciban alertas oportunas y evalúen el desempeño en campo de cada componente recuperado frente a su PCR. Creemos que esto les permitirá sustentar la calidad del servicio con evidencia y decidir con datos la renovación de sus proveedores. Esto se confirmará cuando un asset owner registre el retorno de un componente y consulte el cumplimiento de PCR por proveedor. |
+| Sprint 4 Velocity | 118 Story Points |
+| Suma de Story Points | 118 Story Points |
+
+#### 5.2.4.2. Sprint Backlog 4.
+
+| # Orden | User Story Id | Título | Story Points |
+|---|---|---|---|
+| 1 | US05 | Selección de plan | 3 |
+| 2 | US06 | Consulta y vigencia de suscripción | 2 |
+| 3 | US10 | Carga de tags del PLC | 8 |
+| 4 | US11 | Confirmación de mapeo de tags | 5 |
+| 5 | US12 | Cambio de estado de celda | 2 |
+| 6 | US17 | Consulta de historial de componente | 5 |
+| 7 | US24 | Historial de sesiones por celda | 3 |
+| 8 | US29 | Detección de patrón recurrente | 5 |
+| 9 | US31 | Alerta por parámetro fuera de rango | 5 |
+| 10 | US32 | Alerta por falla crítica o patrón recurrente | 3 |
+| 11 | US33 | Preferencias de notificación | 3 |
+| 12 | US34 | Atención de alertas | 2 |
+| 13 | US37 | Exportación de evidencia para auditoría | 5 |
+| 14 | US38 | Reporte de frecuencia de fallas | 3 |
+| 15 | US39 | Vista consolidada de componentes recuperados | 5 |
+| 16 | US40 | Registro de retorno de campo | 5 |
+| 17 | US41 | Consulta de certificado por el cliente | 3 |
+| 18 | US42 | Cumplimiento de PCR por proveedor | 8 |
+| 19 | US43 | Correlación de falla prematura con sesión de origen | 5 |
+| 20 | US49 | Suscripción al newsletter | 3 |
+| 21 | US51 | Entrega de alertas por correo electrónico | 5 |
+| 22 | TS05 | Importación de tags del PLC | 8 |
+| 23 | TS06 | Confirmación de mapeo de tag | 3 |
+| 24 | TS14 | Emisión de certificado de calidad | 5 |
+| 25 | TS15 | Registro de retorno de campo | 3 |
+| 26 | TS16 | Reporte de cumplimiento PCR | 5 |
+| 27 | TS17 | Consulta de alertas del usuario | 3 |
+| 28 | TS18 | Suscripción al newsletter vía Mailchimp | 3 |
+
+| Responsable | Trabajo | Estado |
+|---|---|---|
+| Catacora Tupa, Jhon Deyner | Usuarios y sistemas HVOF de la organización autenticada; recetas como recurso anidado (REST API y Web Application) | Done |
+| Alvarez Falen, Esteban Valentino | Clientes, recuperaciones y sesiones de rociado como recursos anidados (REST API y Web Application) | Done |
+| Navarro Aldoradin, Carolina Celeste | Billing, Notifications, tags del PLC, retornos de campo, frecuencia de fallas, cumplimiento de PCR y certificados (REST API y Web Application); releases | Done |
+
+#### 5.2.4.3. Development Evidence for Sprint Review.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+|---|---|---|---|---|
+| edgewatch-platform | feature/nest-traceability-collections | e095336 | Merge branch 'feature/nest-traceability-collections' into develop | 2026-11-28 |
+| edgewatch-platform | feature/nest-spray-sessions-under-recuperations | 8b95b92 | Merge branch 'feature/nest-spray-sessions-under-recuperations' into develop | 2026-11-28 |
+| edgewatch-platform | release/1.1.0 | 2508a5c | Merge branch 'release/1.1.0' into develop | 2026-11-28 |
+| edgewatch-platform | feature/change-system-status-and-map-controller-tags | 5ec1b52 | feat(equipment): change the status of an HVOF system and import and map controller tags | 2026-11-30 |
+| edgewatch-platform | feature/add-billing-bounded-context | c5780f9 | feat(billing): add the Billing bounded context with plans and subscriptions | 2026-11-30 |
+| edgewatch-platform | feature/add-notifications-bounded-context | b278522 | feat(notifications): add the Notifications bounded context with alerts, preferences and newsletter | 2026-11-30 |
+| edgewatch-platform | feature/register-field-returns-and-component-history | 2194cf0 | feat(traceability): register field returns, expose the component history and the consolidated view for asset owners | 2026-11-30 |
+| edgewatch-platform | feature/diagnose-recurring-faults-and-report-pcr-compliance | fc353ae | feat: detect recurring fault patterns, report fault frequency and PCR compliance, and issue quality certificates | 2026-11-30 |
+| edgewatch-platform | release/2.0.0 | 8d6e95e | Merge branch 'release/2.0.0' into develop | 2026-11-30 |
+| edgewatch-webapp | feature/retrieve-users-of-signed-in-organization | ce9af75 | Merge pull request #22 | 2026-11-28 |
+| edgewatch-webapp | feature/nest-recipes-under-hvof-systems | e78dfe0 | Merge pull request #23 | 2026-11-28 |
+| edgewatch-webapp | feature/nest-traceability-collections | 647e24d | Merge branch 'feature/nest-traceability-collections' into develop | 2026-11-28 |
+| edgewatch-webapp | feature/connect-billing-to-the-platform | 10d165d | feat(billing): connect plans and subscriptions to the platform | 2026-11-30 |
+| edgewatch-webapp | feature/system-status-and-controller-tags | e4bbf6c | feat(equipment): change the status of an HVOF system and import and confirm the controller tag file | 2026-11-30 |
+| edgewatch-webapp | feature/alerts-and-notification-preferences | 4495882 | feat(notifications): add alerts and notification preferences | 2026-11-30 |
+| edgewatch-webapp | feature/asset-owner-components-field-returns-and-pcr-compliance | 68503e6 | feat(traceability): component detail with history, field returns and certificates, consolidated view for asset owners and PCR compliance report | 2026-11-30 |
+| edgewatch-webapp | feature/fault-frequency-and-system-session-history | daff9fb | feat: fault frequency report, recurring-pattern filters and session history per HVOF system | 2026-11-30 |
+| edgewatch-webapp | feature/asset-owner-dashboard-and-documentation | b4d6613 | feat(shared): asset owner panel on the home page and feature documentation | 2026-11-30 |
+
+#### 5.2.4.4. Services Documentation Evidence for Sprint Review.
+
+Endpoints agregados en la versión 2.0.0 de la REST API, documentados en Scalar (`/scalar`):
+
+| Bounded Context | Endpoint | Acción |
+|---|---|---|
+| Billing | `GET /api/v1/plans` · `POST /api/v1/subscriptions` · `GET /api/v1/subscriptions` | Catálogo de planes y suscripción anual de la organización |
+| Notifications | `GET /api/v1/alerts` · `PATCH /api/v1/alerts/{id}/attention` | Alertas dirigidas a los roles del usuario y su atención |
+| Notifications | `GET` / `PUT /api/v1/notification-preferences` · `POST /api/v1/newsletter/subscriptions` | Preferencias de notificación y newsletter (Mailchimp) |
+| Equipment | `PATCH /api/v1/hvof-systems/{id}/status` | Cambio de estado del sistema HVOF |
+| Equipment | `POST .../controllers/{id}/tag-imports` · `GET .../controllers/{id}/tags` · `PUT .../controllers/{id}/tag-mappings/{tagId}` | Importación y mapeo de tags del PLC |
+| Process Monitoring | `GET /api/v1/hvof-systems/{id}/spray-sessions?from=&to=` | Historial de sesiones por sistema |
+| Fault Diagnosis | `GET /api/v1/fault-cases?hvofSystemId=&parameter=&recurring=` · `GET /api/v1/fault-cases/frequency` | Patrones recurrentes y frecuencia de fallas |
+| Traceability | `POST` / `GET /api/v1/components/{id}/field-returns` · `GET /api/v1/components/{id}/history` | Retornos de campo e historial del componente |
+| Reporting | `POST /api/v1/recuperations/{id}/quality-certificate` · `GET /api/v1/components/{id}/quality-certificates` · `GET /api/v1/reports/pcr-compliance` | Certificados de calidad y cumplimiento de PCR |
+
+#### 5.2.4.5. Software Deployment Evidence for Sprint Review.
+
+La REST API v2.0.0 se desplegó en Azure App Service mediante GitHub Actions desde la rama `main`, con las nuevas variables de entorno de Mailchimp y la migración `AddBillingNotificationsFieldReturnsAndControllerTags` aplicada al iniciar. La Web Application v3.0.0 se desplegó en Azure desde `main` con las rutas de los nuevos endpoints en `.env.production`; la Fake API dejó de utilizarse.
+
+#### 5.2.4.6. Team Collaboration Insights during Sprint.
+
+| Integrante | Repositorio | Ramas trabajadas | Commits |
+|---|---|---|:---:|
+| Navarro Aldoradin, Carolina Celeste | edgewatch-platform | feature/configure-docker-build, feature/add-project-documentation, feature/change-system-status-and-map-controller-tags, feature/add-billing-bounded-context, feature/add-notifications-bounded-context, feature/register-field-returns-and-component-history, feature/diagnose-recurring-faults-and-report-pcr-compliance, feature/document-final-scope, release/1.1.0, release/2.0.0 | 13 |
+| Navarro Aldoradin, Carolina Celeste | edgewatch-webapp | feature/nest-spray-sessions-under-recuperations, feature/connect-billing-to-the-platform, feature/system-status-and-controller-tags, feature/alerts-and-notification-preferences, feature/asset-owner-components-field-returns-and-pcr-compliance, feature/fault-frequency-and-system-session-history, feature/asset-owner-dashboard-and-documentation, release/3.0.0 | 8 |
+| Alvarez Falen, Esteban Valentino | edgewatch-platform | feature/nest-traceability-collections, feature/nest-spray-sessions-under-recuperations | 2 |
+| Alvarez Falen, Esteban Valentino | edgewatch-webapp | feature/nest-traceability-collections | 1 |
+| Catacora Tupa, Jhon Deyner | edgewatch-platform | feature/recuperations-by-organization | 1 |
+| Catacora Tupa, Jhon Deyner | edgewatch-webapp | feature/recuperations-by-organization, feature/retrieve-users-of-signed-in-organization, feature/nest-recipes-under-hvof-systems | 3 |
 
 ## 5.3. Validation Interviews.
 
