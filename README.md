@@ -2489,7 +2489,7 @@ El recorrido narrado del prototipo, para ambos segmentos objetivo, se encuentra 
 
 | Campo | Información |
 |---|---|
-| **Video del prototipo** | <https://youtu.be/Axl4rCu7W7E> |
+| **Video del prototipo** | <https://youtu.be/1fi9g1XMNAI> |
 | **Aplicación desplegada** | <https://edgewatch-webapp-gmbcexdpe0e8a2gv.eastus-01.azurewebsites.net> |
 | **Flujos cubiertos** | Sign up / Sign in · Dashboard · Quick Start · Equipos y recetas · Clientes, componentes y órdenes · Sesión en vivo y análisis · Casos y reglas de falla · Plantillas y reportes PDF · Usuarios y roles |
 
@@ -4431,7 +4431,7 @@ El video About-the-Product presenta EdgeWatch a los segmentos Recuperation Suppl
 | Campo | Información |
 |---|---|
 | **Título** | upc-pre-202620-1asi0730-16712-WebRunners-about-the-product |
-| **Link del video** | <https://youtu.be/Axl4rCu7W7E> |
+| **Link del video** | <https://youtu.be/1fi9g1XMNAI> |
 | **Plataforma** | YouTube (video no listado); el archivo .mp4 se incluye en el .zip de la entrega |
 | **Contenido** | Problema y segmentos · Landing Page · Dashboard y Quick Start · Sesión en vivo, análisis y casos de falla · Plantillas y certificado PDF |
 
@@ -4567,5 +4567,5 @@ Relación de los videos de exposición de cada entrega del proyecto, publicados 
 | Landing Page desplegado | <https://upc-pre-202620-1asi0730-16712-wrunners.github.io/edgewatch-website/> |
 | Web Application desplegada | <https://edgewatch-webapp-gmbcexdpe0e8a2gv.eastus-01.azurewebsites.net> |
 | REST API desplegada (documentación) | <https://edgewatch-platform-hdebf3fhabbze2ep.eastus-01.azurewebsites.net/scalar> |
-| Video About-the-Product | <https://youtu.be/Axl4rCu7W7E> |
+| Video About-the-Product | <https://youtu.be/1fi9g1XMNAI> |
 | Video About-the-Team | <https://youtu.be/4XBkfPlF6Lo> |
