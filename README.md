@@ -66,6 +66,24 @@ El informe se elabora de forma colaborativa en Markdown, aplicando GitFlow: cada
 
 **TB2 (release 4.0.0).** Para la entrega final el equipo quedó conformado por tres integrantes (Sebastian Vasquez se retiró del curso tras AV2). El Sprint 4 alineó la REST API y la Web Application con el criterio del docente (colecciones resueltas desde el token y recursos anidados) y cerró el Product Backlog: Billing y Notifications en la REST API, tags del PLC, retornos de campo, cumplimiento de PCR, frecuencia de fallas y certificados de calidad, publicados como `edgewatch-platform` v2.0.0 y `edgewatch-webapp` v3.0.0. El detalle de commits por integrante está en la sección 5.2.4.
 
+La siguiente figura muestra la sección Contributors de GitHub Insights de cada repositorio al cierre de TB2, en este orden: informe, REST API, Web Application y Landing Page. Los commits de Sebastian Vasquez se registraron con su correo UPC, que no está vinculado a su cuenta de GitHub, por lo que no aparecen en estos gráficos.
+
+**edgewatch-report**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-report.png" alt="Contributors del repositorio edgewatch-report" width="100%">
+
+**edgewatch-platform**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-platform.png" alt="Contributors del repositorio edgewatch-platform" width="100%">
+
+**edgewatch-webapp**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-webapp.png" alt="Contributors del repositorio edgewatch-webapp" width="100%">
+
+**edgewatch-website**
+
+<img src="assets/img/collaboration-insights/contributors-tb2-website.png" alt="Contributors del repositorio edgewatch-website" width="100%">
+
 Aportes registrados en la rama `develop` del repositorio del informe (commits y merges):
 
 | Integrante | Usuario de GitHub | Commits | Merges | Total |
